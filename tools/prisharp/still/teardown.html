@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8" /><link rel="stylesheet" href="v2.css" />
+<body data-waves="1220,420,0">
+  <div
+    class="shot browser"
+    data-guide
+    id="b"
+    style="left: 150px; top: 170px; width: 1040px; height: 620px"
+  >
+    <div class="bar">
+      <span class="dots"><i></i><i></i><i></i></span><span class="url" id="u"></span
+      ><span class="ext"><i data-mark></i></span>
+    </div>
+    <img id="page" />
+  </div>
+  <img class="shot" id="pop" />
+  <script>
+    const q = new URLSearchParams(location.search),
+      n = q.get("n");
+    document.getElementById("u").textContent = q.get("url");
+    document.getElementById("page").src = `${n}-page.png`;
+    const pop = document.getElementById("pop");
+    pop.onload = () => {
+      const h = pop.naturalHeight / 2,
+        s = Math.min(1.1, 800 / h),
+        w = 352 * s,
+        hh = h * s;
+      Object.assign(pop.style, {
+        width: `${w}px`,
+        left: `${1190 - w + 120}px`,
+        top: `${Math.max(50, Math.min(206, 900 - 50 - hh))}px`,
+      });
+      document.body.dataset.ready = "1";
+    };
+    pop.src = `${n}-pop.png`;
+  </script>
+  <script src="v2.js"></script>
+</body>

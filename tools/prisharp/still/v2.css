@@ -1,0 +1,110 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url(instrument-serif.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Geist Mono Variable";
+  src: url(geist-mono.woff2) format("woff2-variations");
+  font-weight: 100 900;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+body {
+  width: 1600px;
+  height: 900px;
+  overflow: hidden;
+  position: relative;
+  background: #f3f4f7;
+}
+svg.layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.brand {
+  position: absolute;
+  left: 56px;
+  top: 48px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  font: 34px/1.5 "Instrument Serif";
+  letter-spacing: -0.025em;
+  color: #101218;
+  z-index: 3;
+}
+.brand svg {
+  width: 28.33px;
+  height: 34px;
+}
+.shot {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  background: #fff;
+  border: 1px solid #c7cbd5;
+  box-shadow:
+    0 1px 0 rgb(16 18 24 / 0.04),
+    0 30px 60px -20px rgb(16 18 24 / 0.28),
+    0 10px 20px -10px rgb(16 18 24 / 0.14);
+}
+.browser {
+  overflow: hidden;
+}
+.browser .bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 44px;
+  padding: 0 16px;
+  border-bottom: 1px solid #e0e2e8;
+  background: #f7f8fa;
+  font: 13px "Geist Mono Variable";
+  color: #5b6070;
+}
+.browser .dots {
+  display: flex;
+  gap: 7px;
+}
+.browser .dots i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #c7cbd5;
+}
+.browser .url {
+  flex: 1;
+  max-width: 460px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: #fff;
+  border: 1px solid #e0e2e8;
+}
+.browser .ext {
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: rgb(43 68 255 / 0.12);
+}
+.browser .ext svg {
+  width: 14px;
+  height: 17px;
+}
+.browser img {
+  display: block;
+  width: 100%;
+  height: calc(100% - 44px);
+  object-fit: cover;
+  object-position: top;
+}

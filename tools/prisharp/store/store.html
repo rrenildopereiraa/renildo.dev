@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8" /><link rel="stylesheet" href="v2.css" />
+<style>
+  body {
+    width: 1280px;
+    height: 800px;
+  }
+  #pop {
+    border-color: #d5d8e0;
+  }
+</style>
+<body data-waves="900,380,0">
+  <div
+    class="shot browser"
+    data-guide
+    id="b"
+    style="left: 64px; top: 80px; width: 1152px; height: 680px"
+  >
+    <div class="bar">
+      <span class="dots"><i></i><i></i><i></i></span><span class="url" id="u"></span
+      ><span class="ext"><i data-mark></i></span>
+    </div>
+    <img id="page" />
+  </div>
+  <img class="shot" id="pop" />
+  <script>
+    // The popup hangs from the Prisharp button in the toolbar, as in Chrome.
+    const q = new URLSearchParams(location.search),
+      n = q.get("n");
+    document.getElementById("u").textContent = q.get("url");
+    document.getElementById("page").src = `${n}-page.png`;
+    const pop = document.getElementById("pop");
+    pop.onload = () => {
+      const s = 1.04;
+      Object.assign(pop.style, {
+        width: `${352 * s}px`,
+        left: `${64 + 1152 - 12 - 352 * s}px`,
+        top: `${80 + 44 + 4}px`,
+      });
+      document.body.dataset.ready = "1";
+    };
+    pop.src = `${n}-pop.png`;
+  </script>
+  <script src="v2.js"></script>
+</body>

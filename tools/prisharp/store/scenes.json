@@ -1,0 +1,7 @@
+[
+  { "site": "https://supabase.com/" },
+  { "site": "https://nextjs.org/", "open": "Next.js" },
+  { "site": "https://nextjs.org/", "open": "Radix UI", "inspect": true },
+  { "site": "https://railway.com/", "theme": "dark" },
+  { "site": "https://stripe.com/", "settings": true, "showCopy": true }
+]

@@ -1,0 +1,311 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>stage</title>
+<style>
+  @font-face {
+    font-family: "Instrument Serif";
+    src: url(assets/fonts/instrument-serif.woff2) format("woff2");
+  }
+  @font-face {
+    font-family: "Geist Mono Variable";
+    src: url(assets/fonts/geist-mono.woff2) format("woff2-variations");
+    font-weight: 100 900;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    margin: 0;
+  }
+  body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    position: relative;
+    background: #f3f4f7;
+    font-family: "Geist Mono Variable", monospace;
+    color: #101218;
+  }
+  svg.layer {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+  }
+  .brand {
+    position: absolute;
+    left: 68px;
+    top: 58px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font: 40px/1.5 "Instrument Serif";
+    letter-spacing: -0.025em;
+    z-index: 20;
+  }
+  .brand svg {
+    width: 33.33px;
+    height: 40px;
+  }
+  .shot {
+    position: absolute;
+    background: #fff;
+    border: 1px solid #c7cbd5;
+    box-shadow:
+      0 1px 0 rgb(16 18 24 / 0.04),
+      0 36px 72px -24px rgb(16 18 24 / 0.28),
+      0 12px 24px -12px rgb(16 18 24 / 0.14);
+  }
+  .browser {
+    left: 150px;
+    top: 170px;
+    width: 1360px;
+    height: 800px;
+    overflow: hidden;
+    z-index: 2;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    height: 52px;
+    padding: 0 18px;
+    border-bottom: 1px solid #e0e2e8;
+    background: #f7f8fa;
+    font-size: 15px;
+    color: #5b6070;
+  }
+  .dots {
+    display: flex;
+    gap: 8px;
+  }
+  .dots i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #c7cbd5;
+  }
+  .url {
+    flex: 1;
+    max-width: 560px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    background: #fff;
+    border: 1px solid #e0e2e8;
+  }
+  .ext {
+    margin-left: auto;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+  }
+  .ext.on {
+    background: rgb(43 68 255 / 0.12);
+  }
+  .ext svg {
+    width: 17px;
+    height: 20px;
+  }
+  .browser > img {
+    display: block;
+    width: 100%;
+    height: calc(100% - 52px);
+    object-fit: cover;
+    object-position: top;
+  }
+  #pop {
+    position: absolute;
+    z-index: 5;
+    left: 1150px;
+    top: 230px;
+    width: 352px;
+    height: 0;
+    border: 0;
+    background: #fff;
+    opacity: 0;
+  }
+  #popwrap {
+    position: absolute;
+    z-index: 5;
+    left: 1150px;
+    top: 230px;
+    width: 354px;
+    overflow: hidden;
+    opacity: 0;
+    transform-origin: top right;
+  }
+  #popwrap iframe {
+    display: block;
+    width: 352px;
+    border: 0;
+  }
+  .editor {
+    left: 230px;
+    top: 300px;
+    width: 860px;
+    height: 600px;
+    z-index: 6;
+    opacity: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .tabs {
+    display: flex;
+    gap: 0;
+    height: 48px;
+    border-bottom: 1px solid #e0e2e8;
+    padding: 0 12px;
+    align-items: flex-end;
+    font-size: 15px;
+    color: #5b6070;
+  }
+  .tabs .file {
+    margin-right: auto;
+    align-self: center;
+    color: #101218;
+  }
+  .tabs span.t {
+    padding: 10px 16px;
+    border-bottom: 2px solid transparent;
+  }
+  .tabs span.t.on {
+    color: #101218;
+    border-color: #2b44ff;
+  }
+  .area {
+    flex: 1;
+    padding: 26px 30px;
+    font: 17px/1.7 "Geist Mono Variable";
+    white-space: pre-wrap;
+    overflow: hidden;
+  }
+  .area .caret {
+    display: inline-block;
+    width: 2px;
+    height: 22px;
+    background: #2b44ff;
+    vertical-align: -4px;
+  }
+  .prev {
+    flex: 1;
+    padding: 26px 34px;
+    font:
+      17px/1.75 system-ui,
+      -apple-system,
+      "Segoe UI",
+      sans-serif;
+    overflow: hidden;
+    display: none;
+  }
+  .prev p {
+    margin: 0 0 12px;
+  }
+  .prev ul {
+    margin: 0;
+    padding-left: 22px;
+  }
+  .prev a {
+    color: #2b44ff;
+    text-decoration: none;
+  }
+  .prev code {
+    font: 15px "Geist Mono Variable";
+    color: #5b6070;
+  }
+  .keys {
+    position: absolute;
+    z-index: 30;
+    left: 50%;
+    bottom: 64px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    opacity: 0;
+  }
+  .keys kbd {
+    min-width: 54px;
+    height: 54px;
+    padding: 0 14px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    border: 1px solid #c7cbd5;
+    font: 22px "Geist Mono Variable";
+    color: #101218;
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 1px 0 rgb(16 18 24 / 0.1),
+      0 2px 4px -1px rgb(16 18 24 / 0.08);
+  }
+  #cam {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: 0 0;
+    z-index: 2;
+  }
+  #cursor {
+    position: absolute;
+    z-index: 40;
+    left: 0;
+    top: 0;
+    width: 26px;
+    height: 26px;
+    pointer-events: none;
+  }
+  #cursor svg {
+    width: 26px;
+    height: 26px;
+    display: block;
+    transform-origin: 4px 3px;
+  }
+  #cursor path {
+    fill: #101218;
+    stroke: #fff;
+    stroke-width: 1.5;
+  }
+  #ring {
+    position: absolute;
+    z-index: 39;
+    width: 44px;
+    height: 44px;
+    margin: -22px 0 0 -22px;
+    border-radius: 50%;
+    border: 2px solid #2b44ff;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+<body>
+  <div id="cam">
+    <div class="shot browser" data-guide id="browser">
+      <div class="bar">
+        <span class="dots"><i></i><i></i><i></i></span><span class="url" id="url">nextjs.org</span
+        ><span class="ext" id="ext"><i data-mark></i></span>
+      </div>
+      <img id="site" />
+    </div>
+    <div class="shot" id="popwrap"><iframe id="frame"></iframe></div>
+    <div class="shot editor" id="editor">
+      <div class="tabs">
+        <span class="file">README.md</span><span class="t on" id="tw">Write</span
+        ><span class="t" id="tp">Preview</span>
+      </div>
+      <div class="area" id="area"><span class="caret" id="caret"></span></div>
+      <div class="prev" id="prev"></div>
+    </div>
+  </div>
+  <div class="keys" id="keys"><kbd>⌘</kbd><kbd>V</kbd></div>
+  <div id="ring"></div>
+  <div id="cursor">
+    <svg viewBox="0 0 26 26"><path d="M4 3 21 13l-7.4 1.8L9.8 22z" /></svg>
+  </div>
+  <script src="stage.js"></script>
+</body>

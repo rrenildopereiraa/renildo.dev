@@ -1,0 +1,88 @@
+<!doctype html> <meta charset="utf-8" /> <link rel="stylesheet" href="v2.css" />
+<!-- The store's promotional tiles: ?size=small is 440×280, ?size=large is
+1400×560 with the real popup from capture.cjs (scene ?pop=<n>). -->
+<style>
+  @font-face {
+    font-family: "Instrument Serif";
+    font-style: italic;
+    src: url(instrument-serif-italic.woff2) format("woff2");
+  }
+  h1 {
+    position: absolute;
+    z-index: 3;
+    margin: 0;
+    font: 400 64px/1 "Instrument Serif";
+    letter-spacing: -0.02em;
+    color: #101218;
+  }
+  h1 em {
+    color: #2b44ff;
+  }
+  .brand {
+    z-index: 3;
+  }
+  body.small {
+    width: 440px;
+    height: 280px;
+  }
+  .small .brand {
+    left: 28px;
+    top: 24px;
+    gap: 10px;
+    font-size: 24px;
+  }
+  .small .brand svg {
+    width: 20px;
+    height: 24px;
+  }
+  .small h1 {
+    left: 28px;
+    bottom: 30px;
+    font-size: 44px;
+  }
+  body.large {
+    width: 1400px;
+    height: 560px;
+  }
+  .large .brand {
+    left: 72px;
+    top: 30px;
+  }
+  .large h1 {
+    left: 72px;
+    bottom: 80px;
+    font-size: 80px;
+  }
+  #pop {
+    width: 380px;
+    left: 880px;
+    top: 112px;
+    border-color: #d5d8e0;
+  }
+</style>
+<body>
+  <div class="brand"><i data-mark></i>Prisharp</div>
+  <h1 id="h"></h1>
+  <script>
+    const q = new URLSearchParams(location.search),
+      size = q.get("size");
+    document.body.className = size;
+    const h = document.getElementById("h");
+    if (size === "small") {
+      document.body.dataset.waves = "250,150,0";
+      h.innerHTML = "What is this site<br />built <em>with</em>?";
+      document.body.dataset.ready = "1";
+    } else {
+      document.body.dataset.waves = "1180,300,0";
+      h.innerHTML = "Every framework, library<br />and host, <em>with proof</em>.";
+      const pop = document.createElement("img");
+      pop.id = "pop";
+      pop.className = "shot";
+      pop.dataset.guide = "";
+      pop.onload = () => (document.body.dataset.ready = "1");
+      pop.src = `${q.get("pop") ?? 0}-pop.png`;
+      document.body.append(pop);
+    }
+  </script>
+  <script src="v2.js"></script>
+</body>
