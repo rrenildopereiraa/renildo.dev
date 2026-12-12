@@ -15,7 +15,7 @@ void (async () => {
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(300);
     await p.screenshot({
-      path: `${dir}/teardown-${url.replace(/\W+/g, "-")}.png`,
+      path: `${dir}/teardown-${url.replace(/\W+/g, "-")}.jpg`,
     });
   }
   await b.close();
