@@ -10,7 +10,7 @@ void (async () => {
     deviceScaleFactor: 2,
   });
   for (const [n, url] of items) {
-    await p.goto(`file://${dir}/teardown.html?n=${n}&url=${url}`);
+    await p.goto(`${require("node:url").pathToFileURL(dir).href}/teardown.html?n=${n}&url=${url}`);
     await p.waitForSelector("body[data-ready]");
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(300);
