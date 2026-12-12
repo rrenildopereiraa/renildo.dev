@@ -1,0 +1,12 @@
+{
+  "name": "stylecent-promo",
+  "private": true,
+  "description": "Promo videos and images of components, built with Stylecent alone.",
+  "scripts": {
+    "build": "stylecent build",
+    "lint": "stylecent lint --allow \"swap,first,second,sweep,sweep-in,slot,digit\""
+  },
+  "devDependencies": {
+    "stylecentcss": "1.0.0"
+  }
+}

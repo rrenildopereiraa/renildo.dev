@@ -1,0 +1,239 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- four cells split by hairlines; each holds one part at one depth -->
+    <main class="d:g gtc:2 gtr:2 g:px w:160 h:160 bg:line">
+      <!-- bs-o:key: button, secondary -->
+      <section class="p:r d:f ai:c jc:c bg:page">
+        <button
+          class="ow:0 oc:focus/40 fv:os:s fv:ow:3 fv:oo:0 fv:bc:focus d:if ai:c jc:c g:2 bw:1 fw:500 ws:nw us:none tp:t tdu:150 ttf:out-quart a:s:98 wc:s @prm:tp:none @prm:a:s:100 bg:raised bs-o:key bc:rim c:label h:bg:well h:9 px:4 fs:sm br:lg c:p"
+        >
+          Cancel
+        </button>
+        <code class="p:a l:5 b:5 ff:m fs:xs c:hint">bs-o:key</code>
+      </section>
+
+      <!-- bs-o:key-fill: button, primary -->
+      <section class="p:r d:f ai:c jc:c bg:page">
+        <button
+          class="ow:0 oc:focus/40 fv:os:s fv:ow:3 fv:oo:0 fv:bc:focus d:if ai:c jc:c g:2 bw:1 fw:500 ws:nw us:none tp:t tdu:150 ttf:out-quart a:s:98 wc:s @prm:tp:none @prm:a:s:100 bg:fill bc:edge c:on-fill bs-o:key-fill h:o:90 h:9 px:4 fs:sm br:lg c:p"
+        >
+          <span class="d:f fs:0"
+            ><svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M3 21v-4a3 3 0 0 1 3 -3h5" />
+              <path d="M8 17l3 -3l-3 -3" />
+              <path d="M3 11v-5a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-8" /></svg
+          ></span>
+          Transfer
+        </button>
+        <code class="p:a l:5 b:5 ff:m fs:xs c:hint">bs-o:key-fill</code>
+      </section>
+
+      <!-- bs-o:sunk: toggle group; the pressed toggle draws the key the group slides when it moves -->
+      <section class="p:r d:f ai:c jc:c bg:page">
+        <div class="d:f fd:c ai:c g:2">
+          <span class="c:label fs:sm fw:500 us:none">View as</span>
+          <div class="p:r d:f w:fc bg:well bs-o:sunk br:xl">
+            <button
+              class="ow:0 oc:focus/40 fv:os:s fv:ow:3 fv:oo:0 fv:bc:focus d:f ai:c jc:c us:none c:p h:9 px:3 g:2 fs:sm fw:500 br:xl bw:1 bg:transparent bc:transparent c:hint h:c:label tp:t tdu:200 ttf:eo a:s:98 wc:s @prm:tp:none @prm:a:s:100"
+            >
+              <span class="d:f"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M9 6l11 0" />
+                  <path d="M9 12l11 0" />
+                  <path d="M9 18l11 0" />
+                  <path d="M5 6l0 .01" />
+                  <path d="M5 12l0 .01" />
+                  <path d="M5 18l0 .01" /></svg></span
+              >List
+            </button>
+            <button
+              class="ow:0 oc:focus/40 fv:os:s fv:ow:3 fv:oo:0 fv:bc:focus d:f ai:c jc:c us:none c:p h:9 px:3 g:2 fs:sm fw:500 br:xl bw:1 bg:raised bs-o:key bc:rim c:label tp:t tdu:200 ttf:eo a:s:98 wc:s @prm:tp:none @prm:a:s:100"
+            >
+              <span class="d:f"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                  />
+                  <path
+                    d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                  />
+                  <path
+                    d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                  />
+                  <path
+                    d="M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4"
+                  /></svg></span
+              >Grid
+            </button>
+            <button
+              class="ow:0 oc:focus/40 fv:os:s fv:ow:3 fv:oo:0 fv:bc:focus d:f ai:c jc:c us:none c:p h:9 px:3 g:2 fs:sm fw:500 br:xl bw:1 bg:transparent bc:transparent c:hint h:c:label tp:t tdu:200 ttf:eo a:s:98 wc:s @prm:tp:none @prm:a:s:100"
+            >
+              <span class="d:f"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M3 4a1 1 0 0 1 1 -1h16a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-16"
+                  />
+                  <path d="M9 3v18" />
+                  <path d="M15 3v18" /></svg></span
+              >Columns
+            </button>
+          </div>
+        </div>
+        <code class="p:a l:5 b:5 ff:m fs:xs c:hint">bs-o:sunk</code>
+      </section>
+
+      <!-- bs-o:pop: menu, open -->
+      <section class="p:r d:f ai:c jc:c bg:page">
+        <div class="d:f fd:c o:h bg:raised bc:line c:label bw:1 os:none bs-o:pop min-w:52 br:xl">
+          <div class="p:r d:f fd:c min-h:0 min-w:0 f:1">
+            <div class="f:1 min-h:0 os:none py:1 ob:c">
+              <div
+                class="d:f ai:c g:2 us:none c:p mx:1 fw:400 os:none bw:1 bc:transparent h:8 pl:2 pr:3 fs:sm jc:sb br:md bg:transparent"
+              >
+                <span class="d:f fs:0 c:hint"
+                  ><svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+                    <path d="M13.5 6.5l4 4" /></svg
+                ></span>
+                <span class="fg:1">Rename</span>
+                <kbd class="ml:auto pl:6 fs:xs fw:400 lh:4 ff:d o:60">F2</kbd>
+              </div>
+              <div
+                class="d:f ai:c g:2 us:none c:p mx:1 fw:400 os:none bw:1 bc:transparent h:8 pl:2 pr:3 fs:sm jc:sb br:md bg:transparent"
+              >
+                <span class="d:f fs:0 c:hint"
+                  ><svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"
+                    />
+                    <path
+                      d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"
+                    /></svg
+                ></span>
+                <span class="fg:1">Duplicate</span>
+                <kbd class="ml:auto pl:6 fs:xs fw:400 lh:4 ff:d o:60">Ctrl D</kbd>
+              </div>
+              <div
+                class="d:f ai:c g:2 us:none c:p mx:1 fw:400 os:none bw:1 bc:transparent h:8 pl:2 pr:3 fs:sm br:md bg:transparent"
+              >
+                <span class="d:f fs:0 c:hint"
+                  ><svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M12 17.75l-6.172 3.245l1.179 -6.873l-5 -4.867l6.9 -1l3.086 -6.253l3.086 6.253l6.9 1l-5 4.867l1.179 6.873l-6.158 -3.245"
+                    /></svg
+                ></span>
+                Add to favorites
+              </div>
+              <div
+                class="d:f ai:c g:2 us:none c:p mx:1 fw:400 os:none bw:1 bc:transparent h:8 pl:2 pr:3 fs:sm br:md bg:transparent"
+              >
+                <span class="d:f fs:0 c:hint"
+                  ><svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6"
+                    />
+                    <path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" />
+                    <path d="M8 11v-4a4 4 0 1 1 8 0v4" /></svg
+                ></span>
+                Lock
+              </div>
+              <div class="my:1 w:100% h:0 btw:1 bc:line"></div>
+              <div
+                class="d:f ai:c g:2 us:none c:p mx:1 fw:400 os:none bw:1 bc:transparent h:8 pl:2 pr:3 fs:sm jc:sb br:md c:red bg:transparent"
+              >
+                <span class="d:f fs:0"
+                  ><svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M4 7l16 0" />
+                    <path d="M10 11l0 6" />
+                    <path d="M14 11l0 6" />
+                    <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                    <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg
+                ></span>
+                <span class="fg:1">Move to Trash</span>
+                <kbd class="ml:auto pl:6 fs:xs fw:400 lh:4 ff:d o:60">Del</kbd>
+              </div>
+            </div>
+          </div>
+        </div>
+        <code class="p:a l:5 b:5 ff:m fs:xs c:hint">bs-o:pop</code>
+      </section>
+    </main>
+  </body>
+</html>

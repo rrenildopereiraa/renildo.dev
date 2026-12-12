@@ -1,0 +1,117 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <main class="w:100 h:100 d:f ai:c jc:c">
+      <!-- card -->
+      <div class="d:f fd:c g:4 p:5 bw:1 bc:rim bg:raised bs-o:key c:label br:xl w:80">
+        <div class="d:f fd:c g:1">
+          <span class="fw:600">Delete project</span>
+          <span class="c:hint fs:sm">Every deployment, domain and log goes with it.</span>
+        </div>
+        <div class="d:f jc:fe g:2">
+          <!-- button, secondary -->
+          <button
+            class="ow:0 oc:focus/40 fv:os:s fv:ow:3 fv:oo:0 fv:bc:focus d:if ai:c jc:c g:2 bw:1 fw:500 ws:nw us:none tp:t tdu:150 ttf:out-quart a:s:98 wc:s @prm:tp:none @prm:a:s:100 bg:raised bs-o:key bc:rim c:label h:bg:well h:9 px:4 fs:sm br:lg c:p"
+          >
+            Cancel
+          </button>
+          <!-- button, danger, hold -->
+          <button
+            id="hold"
+            class="ow:0 fv:os:s fv:ow:3 fv:oo:0 oc:red-2/60 fv:bc:red-3 d:if ai:c jc:c g:2 bw:1 fw:500 ws:nw us:none p:r o:h ta:none tp:t tdu:150 ttf:out-quart a:s:98 wc:s @prm:tp:none @prm:a:s:100 bg:red bc:red-9 c:white bs-o:key-fill h:bg:red-8 h:bc:red-8 h:9 px:4 fs:sm br:lg c:p"
+          >
+            <span class="d:f fs:0"
+              ><svg
+                class="w:4 h:4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M4 7l16 0" />
+                <path d="M10 11l0 6" />
+                <path d="M14 11l0 6" />
+                <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+                <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg
+            ></span>
+            <span class="swap d:ig ji:c o:h"
+              ><span class="first gcs:1 grs:1 tp:ot tdu:200 ttf:eo @prm:tp:none">Delete</span
+              ><span class="second gcs:1 grs:1 tp:ot tdu:200 ttf:eo @prm:tp:none o:0 tty:100%"
+                >Deleted</span
+              ></span
+            >
+            <!-- the stronger red sweeps in from the left; its content holds still against it -->
+            <span aria-hidden="true" class="p:a i:0 o:h pe:none">
+              <span class="sweep p:a i:0 bg:red-9 c:white tp:t ttx:-100%">
+                <span class="sweep-in p:a i:0 d:f ai:c jc:c g:2 tp:t ttx:100%"></span>
+              </span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </main>
+    <script>
+      const button = document.getElementById("hold");
+      const sweeps = [button.querySelector(".sweep"), button.querySelector(".sweep-in")];
+      // the fill carries the same icon and label as the button
+      sweeps[1].innerHTML = button.children[0].outerHTML + button.children[1].outerHTML;
+      const FILLING = ["tdu:1000", "ttf:l"],
+        DRAINING = ["tdu:350", "ttf:out-quart"];
+      const set = (el, on, off) => {
+        el.classList.remove(...off);
+        el.classList.add(...on);
+      };
+      // the recorder slows the page clock; timers follow it
+      const wait = (fn, ms) => setTimeout(fn, ms * (window.SLOW || 1));
+      let phase = "idle",
+        timer;
+      function fill(full, holding) {
+        set(
+          sweeps[0],
+          [full ? "ttx:0" : "ttx:-100%", ...(holding ? FILLING : DRAINING)],
+          ["ttx:0", "ttx:-100%", ...FILLING, ...DRAINING],
+        );
+        set(
+          sweeps[1],
+          [full ? "ttx:0" : "ttx:100%", ...(holding ? FILLING : DRAINING)],
+          ["ttx:0", "ttx:100%", ...FILLING, ...DRAINING],
+        );
+      }
+      function swap(on) {
+        for (const s of button.querySelectorAll(".swap")) {
+          set(s.querySelector(".first"), on ? ["o:0", "tty:-100%"] : [], ["o:0", "tty:-100%"]);
+          set(s.querySelector(".second"), on ? [] : ["o:0", "tty:100%"], ["o:0", "tty:100%"]);
+        }
+      }
+      button.addEventListener("pointerdown", (e) => {
+        if (phase !== "idle") return;
+        button.setPointerCapture(e.pointerId);
+        phase = "holding";
+        fill(true, true);
+        timer = wait(() => {
+          phase = "done";
+          swap(true);
+          timer = wait(() => {
+            phase = "idle";
+            fill(false, false);
+            swap(false);
+          }, 2400);
+        }, 1000);
+      });
+      const stop = () => {
+        if (phase !== "holding") return;
+        clearTimeout(timer);
+        phase = "idle";
+        fill(false, false);
+      };
+      button.addEventListener("pointerup", stop);
+      button.addEventListener("lostpointercapture", stop);
+    </script>
+  </body>
+</html>
