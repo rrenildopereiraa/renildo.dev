@@ -1,0 +1,54 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- a confirm card; both buttons shrink to 96% while pressed -->
+    <main class="w:100 h:100 d:f ai:c jc:c">
+      <div class="d:f fd:c g:5 p:6 w:88 bw:1 bc:rim bg:raised bs-o:key br:xl">
+        <div class="d:f fd:c g:1">
+          <span class="fw:600 fs:lg">Publish changes?</span>
+          <span class="c:hint fs:sm">Everyone with the link sees the new version.</span>
+        </div>
+        <div class="d:f jc:fe g:3">
+          <span class="p:r d:if">
+            <button
+              class="ow:0 d:if ai:c jc:c g:2 bw:1 fw:500 ws:nw us:none h:11 px:5 fs:md br:lg c:p bg:raised bs-o:key bc:rim c:label h:bg:well tp:t tdu:150 ttf:out-quart a:s:96 wc:s @prm:tp:none @prm:a:s:100"
+            >
+              Cancel
+            </button>
+            <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+              <rect
+                width="100%"
+                height="100%"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="3 2"
+              />
+            </svg>
+          </span>
+          <span class="p:r d:if">
+            <button
+              class="ow:0 d:if ai:c jc:c g:2 bw:1 fw:500 ws:nw us:none h:11 px:5 fs:md br:lg c:p bg:fill bc:edge c:on-fill bs-o:key-fill h:o:90 tp:t tdu:150 ttf:out-quart a:s:96 wc:s @prm:tp:none @prm:a:s:100"
+            >
+              Publish
+            </button>
+            <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+              <rect
+                width="100%"
+                height="100%"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="3 2"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- an FAQ; each answer opens to its own height -->
+    <main class="w:100 h:100 d:f ai:fs jc:c pt:20">
+      <div class="w:88 bw:1 bc:rim bg:raised bs-o:key br:xl o:h">
+        <div class="">
+          <button data-q class="ow:0 d:f ai:c jc:sb w:100% h:12 px:4 fs:md fw:500 ta:l c:p">
+            Can I change plans later?
+            <span data-chev class="d:f c:hint tp:t tdu:250 ttf:out-quart @prm:tp:none"
+              ><svg
+                class="w:4 h:4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6l6 -6" /></svg
+            ></span>
+          </button>
+          <!-- the panel opens to its content's height, h:14, measured -->
+          <div data-panel="h:14" class="p:r o:h h:0 tp:h tdu:250 ttf:out-quart @prm:tp:none">
+            <p data-body class="px:4 pb:4 fs:md lh:2 c:hint">
+              Yes. The new price starts on your next bill.
+            </p>
+            <svg aria-hidden="true" class="p:a t:0 l:0 w:100% h:100% o:v c:blue-5 pe:none">
+              <rect
+                width="100%"
+                height="100%"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="3 2"
+              />
+            </svg>
+          </div>
+        </div>
+        <div class="btw:1 bc:line">
+          <button data-q class="ow:0 d:f ai:c jc:sb w:100% h:12 px:4 fs:md fw:500 ta:l c:p">
+            Where is my data stored?
+            <span data-chev class="d:f c:hint tp:t tdu:250 ttf:out-quart @prm:tp:none"
+              ><svg
+                class="w:4 h:4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6l6 -6" /></svg
+            ></span>
+          </button>
+          <!-- the panel opens to its content's height, h:19, measured -->
+          <div data-panel="h:19" class="p:r o:h h:0 tp:h tdu:250 ttf:out-quart @prm:tp:none">
+            <p data-body class="px:4 pb:4 fs:md lh:2 c:hint">
+              In Frankfurt, on servers we run ourselves. Backups stay in the EU and are kept for 30
+              days, then deleted.
+            </p>
+            <svg aria-hidden="true" class="p:a t:0 l:0 w:100% h:100% o:v c:blue-5 pe:none">
+              <rect
+                width="100%"
+                height="100%"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="3 2"
+              />
+            </svg>
+          </div>
+        </div>
+        <div class="btw:1 bc:line">
+          <button data-q class="ow:0 d:f ai:c jc:sb w:100% h:12 px:4 fs:md fw:500 ta:l c:p">
+            Do you offer refunds?
+            <span data-chev class="d:f c:hint tp:t tdu:250 ttf:out-quart @prm:tp:none"
+              ><svg
+                class="w:4 h:4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M6 9l6 6l6 -6" /></svg
+            ></span>
+          </button>
+          <!-- the panel opens to its content's height, h:9, measured -->
+          <div data-panel="h:9" class="p:r o:h h:0 tp:h tdu:250 ttf:out-quart @prm:tp:none">
+            <p data-body class="px:4 pb:4 fs:md lh:2 c:hint">Within 14 days, for any reason.</p>
+            <svg aria-hidden="true" class="p:a t:0 l:0 w:100% h:100% o:v c:blue-5 pe:none">
+              <rect
+                width="100%"
+                height="100%"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="3 2"
+              />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      // each panel's open height is a class picked to match its text; one open at a time
+      const set = (el, on, off) => {
+        el.classList.remove(...off);
+        el.classList.add(...on);
+      };
+      const qs = [...document.querySelectorAll("[data-q]")];
+      const panels = [...document.querySelectorAll("[data-panel]")];
+      let open = -1;
+      function show(i) {
+        open = open === i ? -1 : i;
+        panels.forEach((p, j) => {
+          const h = p.dataset.panel;
+          j === open ? set(p, [h], ["h:0"]) : set(p, ["h:0"], [h]);
+          set(qs[j].querySelector("[data-chev]"), j === open ? ["ro:36"] : [], ["ro:36"]);
+        });
+      }
+      qs.forEach((q, i) => q.addEventListener("click", () => show(i)));
+    </script>
+  </body>
+</html>

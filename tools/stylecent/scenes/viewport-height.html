@@ -1,0 +1,168 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- the same checkout on a phone: 100vh runs under the browser's toolbar, 100dvh stops above it -->
+    <main class="d:g gtc:2 g:px w:160 h:160 bg:line">
+      <section class="d:f fd:c ai:c jc:c g:8 bg:page">
+        <div class="p:r w:56 h:112 p:2 bg:black br:calc(2.75rem) bs-o:xl">
+          <div class="p:r w:100% h:100% o:h bg:page br:calc(2.25rem)">
+            <div class="p:a t:2 l:0 r:0 zi:10 d:f jc:c">
+              <span class="w:20 h:6 br:9999 bg:black"></span>
+            </div>
+            <!-- the page: a 100vh column with the pay button pinned to its foot -->
+            <div class="p:a t:11 l:0 r:0 h:97 d:f fd:c g:3 px:4 pt:3 pb:4">
+              <span class="fw:600">Checkout</span>
+              <div class="d:f fd:c g:2 fs:sm">
+                <div class="d:f jc:sb"><span>Linen shirt</span><span class="c:hint">$32</span></div>
+                <div class="d:f jc:sb"><span>Canvas tote</span><span class="c:hint">$16</span></div>
+                <div class="d:f jc:sb pt:2 btw:1 bc:line fw:500">
+                  <span>Total</span><span>$48</span>
+                </div>
+              </div>
+              <button
+                class="mt:auto d:f ai:c jc:c h:10 br:lg bw:1 bg:fill bc:edge c:on-fill bs-o:key-fill fs:sm fw:500"
+              >
+                Pay $48
+              </button>
+            </div>
+            <!-- the browser's toolbar, over the page -->
+            <div class="p:a b:0 l:0 r:0 h:20 zi:10 d:f fd:c ai:c g:2 pt:2 bg:well/90 btw:1 bc:line">
+              <span class="d:f ai:c jc:c w:44 h:8 br:lg bg:raised bs-o:key fs:xs c:label"
+                >shop.example</span
+              >
+              <span class="w:24 h:1 br:9999 bg:label/80 mt:auto mb:2"></span>
+            </div>
+            <!-- inspector marks, above everything: the column's box, and the part of it under the toolbar -->
+            <div class="p:a t:11 l:0 r:0 h:97 zi:20 pe:none">
+              <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+                <rect
+                  width="100%"
+                  height="100%"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="3 2"
+                />
+              </svg>
+              <svg aria-hidden="true" class="p:a b:0 l:0 r:0 w:100% h:20 o:v c:blue-5 pe:none">
+                <pattern
+                  id="hatch1"
+                  width="6"
+                  height="6"
+                  patternUnits="userSpaceOnUse"
+                  patternTransform="rotate(-45)"
+                >
+                  <line
+                    x1="0"
+                    y1="0"
+                    x2="0"
+                    y2="6"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    stroke-opacity=".7"
+                  />
+                </pattern>
+                <rect width="100%" height="100%" fill="url(#hatch1)" />
+              </svg>
+              <span class="p:a t:-2 r:2"
+                ><span class="d:if px:1 br:sm bg:blue-5 c:white ff:m fs:xs lh:4 ws:nw"
+                  >100vh</span
+                ></span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="d:if ai:c g:2 h:10 pl:1 pr:4 bw:1 bc:rim bg:raised bs-o:key br:9999">
+          <span class="d:f ai:c jc:c w:7 h:7 br:9999 bg:red c:white"
+            ><svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 6l-12 12" />
+              <path d="M6 6l12 12" /></svg
+          ></span>
+          <code class="ff:m fs:sm c:label ws:nw">height: 100vh</code>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:hint ws:nw">h:vh</code>
+        </div>
+      </section>
+      <section class="d:f fd:c ai:c jc:c g:8 bg:page">
+        <div class="p:r w:56 h:112 p:2 bg:black br:calc(2.75rem) bs-o:xl">
+          <div class="p:r w:100% h:100% o:h bg:page br:calc(2.25rem)">
+            <div class="p:a t:2 l:0 r:0 zi:10 d:f jc:c">
+              <span class="w:20 h:6 br:9999 bg:black"></span>
+            </div>
+            <!-- the page: a 100dvh column with the pay button pinned to its foot -->
+            <div class="p:a t:11 l:0 r:0 h:77 d:f fd:c g:3 px:4 pt:3 pb:4">
+              <span class="fw:600">Checkout</span>
+              <div class="d:f fd:c g:2 fs:sm">
+                <div class="d:f jc:sb"><span>Linen shirt</span><span class="c:hint">$32</span></div>
+                <div class="d:f jc:sb"><span>Canvas tote</span><span class="c:hint">$16</span></div>
+                <div class="d:f jc:sb pt:2 btw:1 bc:line fw:500">
+                  <span>Total</span><span>$48</span>
+                </div>
+              </div>
+              <button
+                class="mt:auto d:f ai:c jc:c h:10 br:lg bw:1 bg:fill bc:edge c:on-fill bs-o:key-fill fs:sm fw:500"
+              >
+                Pay $48
+              </button>
+            </div>
+            <!-- the browser's toolbar, over the page -->
+            <div class="p:a b:0 l:0 r:0 h:20 zi:10 d:f fd:c ai:c g:2 pt:2 bg:well/90 btw:1 bc:line">
+              <span class="d:f ai:c jc:c w:44 h:8 br:lg bg:raised bs-o:key fs:xs c:label"
+                >shop.example</span
+              >
+              <span class="w:24 h:1 br:9999 bg:label/80 mt:auto mb:2"></span>
+            </div>
+            <!-- inspector marks, above everything: the column's box, and the part of it under the toolbar -->
+            <div class="p:a t:11 l:0 r:0 h:77 zi:20 pe:none">
+              <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+                <rect
+                  width="100%"
+                  height="100%"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="3 2"
+                />
+              </svg>
+
+              <span class="p:a t:-2 r:2"
+                ><span class="d:if px:1 br:sm bg:blue-5 c:white ff:m fs:xs lh:4 ws:nw"
+                  >100dvh</span
+                ></span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="d:if ai:c g:2 h:10 pl:1 pr:4 bw:1 bc:rim bg:raised bs-o:key br:9999">
+          <span class="d:f ai:c jc:c w:7 h:7 br:9999 bg:green c:white"
+            ><svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12l5 5l10 -10" /></svg
+          ></span>
+          <code class="ff:m fs:sm c:label ws:nw">height: 100dvh</code>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:hint ws:nw">h:dvh</code>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

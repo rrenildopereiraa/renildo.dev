@@ -1,0 +1,255 @@
+<!doctype html>
+<html class="cs:d">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- the same menu over a card in dark mode: its shadow can't show on a dark page; a light 1px edge does -->
+    <main class="d:g gtr:2 g:px w:160 h:160 bg:line">
+      <section class="d:f fd:c ai:c jc:c g:16 bg:page">
+        <div class="p:r w:100">
+          <div class="d:f fd:c bw:1 bc:border bg:surface br:xl">
+            <div class="d:f ai:c g:3 px:4 h:11 fs:sm">
+              <span class="d:f c:hint"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"
+                  /></svg></span
+              >Design<span class="ml:auto c:hint"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  <path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg
+              ></span>
+            </div>
+            <div class="d:f ai:c g:3 px:4 h:11 btw:1 bc:line fs:sm">
+              <span class="d:f c:hint"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"
+                  /></svg></span
+              >Invoices<span class="ml:auto c:hint"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  <path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg
+              ></span>
+            </div>
+            <div class="d:f ai:c g:3 px:4 h:11 btw:1 bc:line fs:sm">
+              <span class="d:f c:hint"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"
+                  /></svg></span
+              >Photos<span class="ml:auto c:hint"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  <path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg
+              ></span>
+            </div>
+          </div>
+          <!-- the menu, the same colour as the card under it -->
+          <div class="p:a t:16 r:-6 w:48 d:f fd:c py:1 bg:surface bs-o:xl br:xl">
+            <span class="p:a t:-6 l:0"
+              ><span class="d:if px:1 br:sm bg:blue-5 c:white ff:m fs:xs lh:4 ws:nw"
+                >shadow only</span
+              ></span
+            >
+            <div class="d:f ai:c h:8 px:3 mx:1 br:md fs:sm bg:white/5">Rename</div>
+            <div class="d:f ai:c h:8 px:3 mx:1 br:md fs:sm">Move to…</div>
+            <div class="d:f ai:c h:8 px:3 mx:1 br:md fs:sm c:red-4">Delete</div>
+          </div>
+        </div>
+        <div class="d:if ai:c g:2 h:10 pl:1 pr:4 bw:1 bc:rim bg:raised bs-o:key br:9999">
+          <span class="d:f ai:c jc:c w:7 h:7 br:9999 bg:red c:white"
+            ><svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 6l-12 12" />
+              <path d="M6 6l12 12" /></svg
+          ></span>
+          <code class="ff:m fs:sm c:label ws:nw">box-shadow only</code>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:hint ws:nw">bs-o:xl</code>
+        </div>
+      </section>
+      <section class="d:f fd:c ai:c jc:c g:16 bg:page">
+        <div class="p:r w:100">
+          <div class="d:f fd:c bw:1 bc:border bg:surface br:xl">
+            <div class="d:f ai:c g:3 px:4 h:11 fs:sm">
+              <span class="d:f c:hint"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"
+                  /></svg></span
+              >Design<span class="ml:auto c:hint"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  <path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg
+              ></span>
+            </div>
+            <div class="d:f ai:c g:3 px:4 h:11 btw:1 bc:line fs:sm">
+              <span class="d:f c:hint"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"
+                  /></svg></span
+              >Invoices<span class="ml:auto c:hint"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  <path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg
+              ></span>
+            </div>
+            <div class="d:f ai:c g:3 px:4 h:11 btw:1 bc:line fs:sm">
+              <span class="d:f c:hint"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M5 4h4l3 3h7a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2"
+                  /></svg></span
+              >Photos<span class="ml:auto c:hint"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  <path d="M11 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
+                  <path d="M18 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></svg
+              ></span>
+            </div>
+          </div>
+          <!-- the menu, the same colour as the card under it -->
+          <div class="p:a t:16 r:-6 w:48 d:f fd:c py:1 bg:surface bs-o:xl br:xl bw:1 bc:white/10">
+            <span class="p:a t:-6 l:0"
+              ><span class="d:if px:1 br:sm bg:blue-5 c:white ff:m fs:xs lh:4 ws:nw"
+                >shadow + 1px edge</span
+              ></span
+            >
+            <div class="d:f ai:c h:8 px:3 mx:1 br:md fs:sm bg:white/5">Rename</div>
+            <div class="d:f ai:c h:8 px:3 mx:1 br:md fs:sm">Move to…</div>
+            <div class="d:f ai:c h:8 px:3 mx:1 br:md fs:sm c:red-4">Delete</div>
+          </div>
+        </div>
+        <div class="d:if ai:c g:2 h:10 pl:1 pr:4 bw:1 bc:rim bg:raised bs-o:key br:9999">
+          <span class="d:f ai:c jc:c w:7 h:7 br:9999 bg:green c:white"
+            ><svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12l5 5l10 -10" /></svg
+          ></span>
+          <code class="ff:m fs:sm c:label ws:nw">border: 1px white/10</code>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:hint ws:nw">bc:white/10</code>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

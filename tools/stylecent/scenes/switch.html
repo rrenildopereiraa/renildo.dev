@@ -1,0 +1,90 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- two switches; the knob stretches while held, then slides -->
+    <main class="w:100 h:100 d:f ai:c jc:c">
+      <div class="d:f fd:c w:88 px:5 py:1 bw:1 bc:rim bg:raised bs-o:key br:xl">
+        <div class="d:f ai:c jc:sb g:4 py:4">
+          <div class="d:f fd:c">
+            <span class="fw:500">Email alerts</span
+            ><span class="fs:sm c:hint">When someone mentions you</span>
+          </div>
+          <button
+            data-switch
+            class="p:r fs:0 w:16 h:9 br:9999 bg:well bs-o:sunk c:p ow:0 tp:c tdu:200 ttf:eo"
+          >
+            <!-- the knob's resting size, dashed; held, the knob stretches past it -->
+            <span
+              data-rest
+              class="p:a t:1 l:1 w:7 h:7 br:9999 os:d ow:1 oc:blue-5 tp:t tdu:250 ttf:out-quart @prm:tp:none"
+            ></span>
+            <span
+              data-knob
+              class="p:a t:1 l:1 w:7 h:7 br:9999 bg:knob bs-o:key tp:a tdu:250 ttf:out-quart @prm:tp:none"
+            ></span>
+          </button>
+        </div>
+        <div class="d:f ai:c jc:sb g:4 py:4 btw:1 bc:line">
+          <div class="d:f fd:c">
+            <span class="fw:500">Weekly digest</span
+            ><span class="fs:sm c:hint">Every Monday at 9:00</span>
+          </div>
+          <button
+            data-switch
+            class="p:r fs:0 w:16 h:9 br:9999 bg:well bs-o:sunk c:p ow:0 tp:c tdu:200 ttf:eo"
+          >
+            <!-- the knob's resting size, dashed; held, the knob stretches past it -->
+            <span
+              data-rest
+              class="p:a t:1 l:1 w:7 h:7 br:9999 os:d ow:1 oc:blue-5 tp:t tdu:250 ttf:out-quart @prm:tp:none"
+            ></span>
+            <span
+              data-knob
+              class="p:a t:1 l:1 w:7 h:7 br:9999 bg:knob bs-o:key tp:a tdu:250 ttf:out-quart @prm:tp:none"
+            ></span>
+          </button>
+        </div>
+      </div>
+    </main>
+    <script>
+      const set = (el, on, off) => {
+        el.classList.remove(...off);
+        el.classList.add(...on);
+      };
+      // resting: 28px wide; held: 36px, growing toward the side it will travel to
+      const KNOB = {
+        off: ["ttx:0", "w:7"],
+        "off-held": ["ttx:0", "w:9"],
+        on: ["ttx:7", "w:7"],
+        "on-held": ["ttx:5", "w:9"],
+      };
+      const ALL = ["ttx:0", "ttx:5", "ttx:7", "w:7", "w:9"];
+      for (const sw of document.querySelectorAll("[data-switch]")) {
+        const knob = sw.querySelector("[data-knob]"),
+          rest = sw.querySelector("[data-rest]");
+        let on = false,
+          held = false;
+        const lay = () => {
+          set(knob, KNOB[(on ? "on" : "off") + (held ? "-held" : "")], ALL);
+          set(rest, [on ? "ttx:7" : "ttx:0"], ["ttx:0", "ttx:7"]);
+          set(sw, on ? ["bg:on"] : ["bg:well"], ["bg:on", "bg:well"]);
+        };
+        sw.addEventListener("pointerdown", (e) => {
+          sw.setPointerCapture(e.pointerId);
+          held = true;
+          lay();
+        });
+        sw.addEventListener("pointerup", () => {
+          if (!held) return;
+          held = false;
+          on = !on;
+          lay();
+        });
+      }
+    </script>
+  </body>
+</html>

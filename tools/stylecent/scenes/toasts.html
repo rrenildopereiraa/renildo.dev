@@ -1,0 +1,162 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- toasts stack under each other, and spread out while the pointer is on them -->
+    <main class="p:r w:100 h:100 d:f fd:c ai:c pt:24">
+      <button
+        id="export"
+        class="ow:0 d:if ai:c jc:c g:2 h:10 px:4 bw:1 bc:rim bg:raised bs-o:key br:lg fs:sm fw:500 c:p h:bg:well tp:t tdu:150 ttf:out-quart a:s:96 @prm:a:s:100"
+      >
+        <svg
+          class="w:4 h:4"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" />
+          <path d="M7 11l5 5l5 -5" />
+          <path d="M12 4l0 12" /></svg
+        >Export
+      </button>
+      <!-- the stack; its dashed edge is the hover area, which grows with the spread -->
+      <div class="p:a b:8 l:0 r:0 d:f jc:c">
+        <div id="stack" class="p:r w:72 h:16 tp:h tdu:400 ttf:out-quart">
+          <div
+            data-toast
+            class="p:a b:0 l:0 w:100% h:16 d:f ai:c g:3 px:4 bw:1 bc:rim bg:raised bs-o:pop br:xl tp:ot tdu:400 ttf:out-quart @prm:tp:o o:0 tty:4 s:95"
+          >
+            <span class="d:f ai:c jc:c fs:0 w:6 h:6 br:9999 bg:green c:white"
+              ><svg
+                class="w:4 h:4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12l5 5l10 -10" /></svg
+            ></span>
+            <div class="d:f fd:c min-w:0">
+              <span class="fs:sm fw:500">invoices.csv exported</span>
+              <span class="fs:xs c:hint">Saved to Downloads</span>
+            </div>
+          </div>
+          <div
+            data-toast
+            class="p:a b:0 l:0 w:100% h:16 d:f ai:c g:3 px:4 bw:1 bc:rim bg:raised bs-o:pop br:xl tp:ot tdu:400 ttf:out-quart @prm:tp:o o:0 tty:4 s:95"
+          >
+            <span class="d:f ai:c jc:c fs:0 w:6 h:6 br:9999 bg:green c:white"
+              ><svg
+                class="w:4 h:4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12l5 5l10 -10" /></svg
+            ></span>
+            <div class="d:f fd:c min-w:0">
+              <span class="fs:sm fw:500">contacts.csv exported</span>
+              <span class="fs:xs c:hint">Saved to Downloads</span>
+            </div>
+          </div>
+          <div
+            data-toast
+            class="p:a b:0 l:0 w:100% h:16 d:f ai:c g:3 px:4 bw:1 bc:rim bg:raised bs-o:pop br:xl tp:ot tdu:400 ttf:out-quart @prm:tp:o o:0 tty:4 s:95"
+          >
+            <span class="d:f ai:c jc:c fs:0 w:6 h:6 br:9999 bg:green c:white"
+              ><svg
+                class="w:4 h:4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12l5 5l10 -10" /></svg
+            ></span>
+            <div class="d:f fd:c min-w:0">
+              <span class="fs:sm fw:500">report.pdf exported</span>
+              <span class="fs:xs c:hint">Saved to Downloads</span>
+            </div>
+          </div>
+          <span id="area" class="p:a i:0 o:0 tp:o tdu:200 pe:none"
+            ><svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+              <rect
+                width="100%"
+                height="100%"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="3 2"
+              /></svg
+          ></span>
+        </div>
+      </div>
+    </main>
+    <script>
+      const set = (el, on, off) => {
+        el.classList.remove(...off);
+        el.classList.add(...on);
+      };
+      const stack = document.getElementById("stack");
+      const toasts = [...document.querySelectorAll("[data-toast]")];
+      // stacked: each older toast peeks 12px higher and 5% smaller; spread: 72px apart
+      const STACKED = [
+        ["tty:0", "s:100"],
+        ["tty:-3", "s:95"],
+        ["tty:-6", "s:90"],
+      ];
+      const SPREAD = [
+        ["tty:0", "s:100"],
+        ["tty:-18", "s:100"],
+        ["tty:-36", "s:100"],
+      ];
+      const ALL = [
+        "o:0",
+        "o:100",
+        "tty:4",
+        "tty:0",
+        "tty:-3",
+        "tty:-6",
+        "tty:-18",
+        "tty:-36",
+        "s:95",
+        "s:90",
+        "s:100",
+      ];
+      let shown = 0,
+        open = false;
+      function lay() {
+        toasts.forEach((t, i) => {
+          const k = shown - 1 - i; // 0 is the newest
+          if (k < 0) return set(t, ["o:0", "tty:4", "s:95"], ALL);
+          set(t, ["o:100", ...(open ? SPREAD : STACKED)[k]], ALL);
+        });
+        set(document.getElementById("area"), shown ? ["o:100"] : ["o:0"], ["o:0", "o:100"]);
+        set(stack, open && shown > 1 ? [shown > 2 ? "h:52" : "h:34"] : ["h:16"], [
+          "h:16",
+          "h:34",
+          "h:52",
+        ]);
+      }
+      document.getElementById("export").addEventListener("click", () => {
+        if (shown < toasts.length) shown++;
+        lay();
+      });
+      stack.addEventListener("mouseenter", () => ((open = true), lay()));
+      stack.addEventListener("mouseleave", () => ((open = false), lay()));
+    </script>
+  </body>
+</html>

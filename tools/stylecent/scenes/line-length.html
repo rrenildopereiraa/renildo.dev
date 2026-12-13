@@ -1,0 +1,111 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- the same paragraph twice: as wide as the page, then capped at 65ch -->
+    <main class="d:g gtr:2 g:px w:240 h:240 bg:line">
+      <section class="d:f fd:c ai:c jc:c g:6 bg:page">
+        <article class="p:r w:224 d:f fd:c g:2">
+          <span class="fw:600 fs:lg">Why line length matters</span>
+          <div class="p:r d:f fd:c g:3 fs:md lh:5 c:label">
+            <p data-text>
+              Most people read a line, then jump back to the start of the next one. When a line runs
+              too long, that jump gets harder, and the eye lands on the wrong line. A measure of
+              about 65ch keeps the return easy without breaking sentences into crumbs.
+            </p>
+            <p>
+              Set the cap on the text, not on the page. Images, tables and code can still run wider,
+              while every paragraph keeps the same comfortable measure.
+            </p>
+            <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+              <rect
+                width="100%"
+                height="100%"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="3 2"
+              /></svg
+            ><span class="p:a t:-6 r:0"
+              ><span class="d:if px:1 br:sm bg:blue-5 c:white ff:m fs:xs lh:4 ws:nw"
+                >89ch</span
+              ></span
+            >
+          </div>
+        </article>
+        <span class="s:150 my:3"
+          ><div class="d:if ai:c g:2 h:10 pl:1 pr:4 bw:1 bc:rim bg:raised bs-o:key br:9999">
+            <span class="d:f ai:c jc:c w:7 h:7 br:9999 bg:red c:white"
+              ><svg
+                class="w:4 h:4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M18 6l-12 12" />
+                <path d="M6 6l12 12" /></svg
+            ></span>
+            <code class="ff:m fs:sm c:label ws:nw">max-width: none</code>
+            <span class="w:px h:4 bg:line"></span>
+            <code class="ff:m fs:sm c:hint ws:nw">default</code>
+          </div></span
+        >
+      </section>
+      <section class="d:f fd:c ai:c jc:c g:6 bg:page">
+        <article class="p:r w:224 d:f fd:c g:2">
+          <span class="fw:600 fs:lg">Why line length matters</span>
+          <div class="p:r d:f fd:c g:3 fs:md lh:5 c:label max-w:calc(65ch)">
+            <p data-text>
+              Most people read a line, then jump back to the start of the next one. When a line runs
+              too long, that jump gets harder, and the eye lands on the wrong line. A measure of
+              about 65ch keeps the return easy without breaking sentences into crumbs.
+            </p>
+            <p>
+              Set the cap on the text, not on the page. Images, tables and code can still run wider,
+              while every paragraph keeps the same comfortable measure.
+            </p>
+            <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+              <rect
+                width="100%"
+                height="100%"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="3 2"
+              /></svg
+            ><span class="p:a t:-6 r:0"
+              ><span class="d:if px:1 br:sm bg:blue-5 c:white ff:m fs:xs lh:4 ws:nw"
+                >65ch</span
+              ></span
+            >
+          </div>
+        </article>
+        <span class="s:150 my:3"
+          ><div class="d:if ai:c g:2 h:10 pl:1 pr:4 bw:1 bc:rim bg:raised bs-o:key br:9999">
+            <span class="d:f ai:c jc:c w:7 h:7 br:9999 bg:green c:white"
+              ><svg
+                class="w:4 h:4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M5 12l5 5l10 -10" /></svg
+            ></span>
+            <code class="ff:m fs:sm c:label ws:nw">max-width: 65ch</code>
+            <span class="w:px h:4 bg:line"></span>
+            <code class="ff:m fs:sm c:hint ws:nw">max-w:calc(65ch)</code>
+          </div></span
+        >
+      </section>
+    </main>
+  </body>
+</html>

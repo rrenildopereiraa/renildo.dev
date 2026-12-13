@@ -49,8 +49,29 @@ JetBrains Mono.
 
 ## Scenes
 
-| Scene         | Post                 | Component                                                         |
-| ------------- | -------------------- | ----------------------------------------------------------------- |
-| `hold.html`   | `hold-to-delete.mp4` | Button, danger, hold to confirm                                   |
-| `otp.html`    | `otp-wrong-code.mp4` | OTP field, wrong then right code                                  |
-| `depths.html` | `four-depths.jpg`    | The four depths: Button secondary and primary, Toggle Group, Menu |
+| Scene                    | Post                    | Component                                                         |
+| ------------------------ | ----------------------- | ----------------------------------------------------------------- |
+| `hold.html`              | `hold-to-delete.mp4`    | Button, danger, hold to confirm                                   |
+| `otp.html`               | `otp-wrong-code.mp4`    | OTP field, wrong then right code                                  |
+| `depths.html`            | `four-depths.jpg`       | The four depths: Button secondary and primary, Toggle Group, Menu |
+| `dropdown.html`          | `dropdown-grows.mp4`    | Menu grows from its button's corner, origin marked                |
+| `radius.html`            | `nested-radius.jpg`     | Card, inner radius 24px vs 12px, corner circles drawn             |
+| `truncate.html`          | `flex-truncate.jpg`     | Inbox rows, min-width: auto vs 0                                  |
+| `press.html`             | `press-shrink.mp4`      | Buttons shrink to 96% while pressed                               |
+| `viewport-height.html`   | `viewport-height.jpg`   | Phone checkout, 100vh vs 100dvh                                   |
+| `placeholder-label.html` | `placeholder-label.jpg` | Form, placeholders vs labels                                      |
+| `accordion.html`         | `accordion-height.mp4`  | FAQ, each answer opens to its measured height                     |
+| `focus-visible.html`     | `focus-visible.jpg`     | Button after a click and after Tab, :focus vs :focus-visible      |
+| `text-balance.html`      | `text-balance.jpg`      | Card title, text-wrap: wrap vs balance                            |
+| `toasts.html`            | `toast-stack.mp4`       | Toasts stack, spread on hover                                     |
+| `hover-phone.html`       | `hover-phone.jpg`       | Phone file list, :hover-only actions vs @pc                       |
+| `line-length.html`       | `line-length.jpg`       | Paragraph, full width vs 65ch (shot at 960 and 1.25)              |
+| `switch.html`            | `switch-stretch.mp4`    | Switch knob stretches while held                                  |
+| `dark-shadow.html`       | `dark-shadow.jpg`       | Dark menu, shadow only vs a 1px light edge                        |
+| `tap-target.html`        | `tap-target.jpg`        | Toolbar, 24px vs 44px buttons                                     |
+| `skeleton.html`          | `skeleton-swap.mp4`     | Placeholders and content share each box                           |
+| `caps-spacing.html`      | `caps-spacing.jpg`      | Small capital labels, letter-spacing 0 vs 0.1em                   |
+| `focus-clipped.html`     | `focus-clipped.jpg`     | Chip row, ring clipped by o:h vs 4px padding                      |
+| `reduced-motion.html`    | `reduced-motion.mp4`    | Steps slide, and fade with reduced motion                         |
+| `icon-centre.html`       | `icon-centre.jpg`       | Buttons, inline icon on the baseline vs centred                   |
+| `button-contrast.html`   | `button-contrast.jpg`   | Violet button, grey 3.5:1 vs white 7.4:1                          |

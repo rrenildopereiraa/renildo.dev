@@ -1,0 +1,154 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- the same card twice: a 24px corner and 12px of padding; the inner corner keeps 24px, then 24 - 12 = 12px -->
+    <main class="d:g gtc:2 g:px w:160 h:160 bg:line">
+      <section class="d:f fd:c ai:c jc:c g:10 bg:page">
+        <div class="p:r w:68 o:h ow:1 os:s oc:rim bg:raised bs-o:key br:3xl">
+          <!-- 12px of padding, hatched; the dark block's corner is br:3xl -->
+          <div class="p:r p:3">
+            <svg aria-hidden="true" class="p:a i:0 w:100% h:100% c:blue-5 o:50 pe:none">
+              <pattern
+                id="hatch1"
+                width="6"
+                height="6"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(-45)"
+              >
+                <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1.2" />
+              </pattern>
+              <rect width="100%" height="100%" fill="url(#hatch1)" />
+            </svg>
+            <div class="p:r d:f fd:c jc:fe g:1 h:32 px:5 pb:4 bg:fill c:on-fill br:3xl">
+              <span class="fs:xs fw:500 o:70">Pro plan</span>
+              <span class="fs:xl fw:600">$12 a month</span>
+            </div>
+          </div>
+          <div class="d:f fd:c g:1 px:7 pt:1 pb:5">
+            <span class="fs:sm fw:500">Unlimited projects</span>
+            <span class="fs:sm c:hint">Billed yearly, cancel any time.</span>
+          </div>
+          <!-- the circles each corner is cut from: one centre when the radii nest -->
+          <svg
+            aria-hidden="true"
+            class="p:a t:0 l:0 w:16 h:16 o:v zi:10 c:blue-5 pe:none"
+            viewBox="0 0 64 64"
+          >
+            <circle
+              cx="24"
+              cy="24"
+              r="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-dasharray="3 2"
+            />
+            <circle
+              cx="36"
+              cy="36"
+              r="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-dasharray="3 2"
+            />
+            <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+            <circle cx="36" cy="36" r="1.8" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="d:if ai:c g:2 h:10 pl:1 pr:4 bw:1 bc:rim bg:raised bs-o:key br:9999">
+          <span class="d:f ai:c jc:c w:7 h:7 br:9999 bg:red c:white"
+            ><svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 6l-12 12" />
+              <path d="M6 6l12 12" /></svg
+          ></span>
+          <code class="ff:m fs:sm c:label ws:nw">border-radius: 24px</code>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:hint ws:nw">br:3xl</code>
+        </div>
+      </section>
+      <section class="d:f fd:c ai:c jc:c g:10 bg:page">
+        <div class="p:r w:68 o:h ow:1 os:s oc:rim bg:raised bs-o:key br:3xl">
+          <!-- 12px of padding, hatched; the dark block's corner is br:xl -->
+          <div class="p:r p:3">
+            <svg aria-hidden="true" class="p:a i:0 w:100% h:100% c:blue-5 o:50 pe:none">
+              <pattern
+                id="hatch2"
+                width="6"
+                height="6"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(-45)"
+              >
+                <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="1.2" />
+              </pattern>
+              <rect width="100%" height="100%" fill="url(#hatch2)" />
+            </svg>
+            <div class="p:r d:f fd:c jc:fe g:1 h:32 px:5 pb:4 bg:fill c:on-fill br:xl">
+              <span class="fs:xs fw:500 o:70">Pro plan</span>
+              <span class="fs:xl fw:600">$12 a month</span>
+            </div>
+          </div>
+          <div class="d:f fd:c g:1 px:7 pt:1 pb:5">
+            <span class="fs:sm fw:500">Unlimited projects</span>
+            <span class="fs:sm c:hint">Billed yearly, cancel any time.</span>
+          </div>
+          <!-- the circles each corner is cut from: one centre when the radii nest -->
+          <svg
+            aria-hidden="true"
+            class="p:a t:0 l:0 w:16 h:16 o:v zi:10 c:blue-5 pe:none"
+            viewBox="0 0 64 64"
+          >
+            <circle
+              cx="24"
+              cy="24"
+              r="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-dasharray="3 2"
+            />
+            <circle
+              cx="24"
+              cy="24"
+              r="12"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-dasharray="3 2"
+            />
+            <circle cx="24" cy="24" r="1.8" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="d:if ai:c g:2 h:10 pl:1 pr:4 bw:1 bc:rim bg:raised bs-o:key br:9999">
+          <span class="d:f ai:c jc:c w:7 h:7 br:9999 bg:green c:white"
+            ><svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12l5 5l10 -10" /></svg
+          ></span>
+          <code class="ff:m fs:sm c:label ws:nw">border-radius: 12px</code>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:hint ws:nw">br:xl</code>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

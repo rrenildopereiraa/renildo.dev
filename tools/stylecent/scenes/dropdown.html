@@ -1,0 +1,201 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <main id="page" class="w:100 h:100 d:f fd:c ai:c pt:28">
+      <div class="d:f fd:c g:3 w:80">
+        <div class="d:f ai:c jc:sb">
+          <span class="fw:600">Files</span>
+          <!-- the menu sits under the button and scales from the button's corner -->
+          <div class="p:r">
+            <button
+              id="sort"
+              class="ow:0 oc:focus/40 fv:os:s fv:ow:3 fv:oo:0 fv:bc:focus d:if ai:c jc:c g:1 bw:1 fw:500 ws:nw us:none bg:raised bs-o:key bc:rim c:label h:bg:well h:9 pl:3 pr:2 fs:sm br:lg c:p"
+            >
+              <span class="c:hint">Sort:</span>
+              <span data-label>Newest</span><span data-label class="d:none">Oldest</span
+              ><span data-label class="d:none">Name</span
+              ><span data-label class="d:none">Size</span>
+              <span data-chev class="d:f c:hint tp:t tdu:200 ttf:out-quart @prm:tp:none"
+                ><svg
+                  class="w:4 h:4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M6 9l6 6l6 -6" /></svg
+              ></span>
+            </button>
+            <div
+              id="menu"
+              class="p:a t:100% r:0 mt:2 zi:10 d:f fd:c py:1 min-w:44 bg:raised bc:line c:label bw:1 bs-o:pop br:xl tor:tr tp:ot tdu:150 ttf:eo @prm:tp:o o:0 s:95 pe:none"
+            >
+              <!-- transform-origin, marked as an inspector would: the menu scales out from this point -->
+              <svg
+                aria-hidden="true"
+                class="p:a t:-3 r:-3 w:6 h:6 o:v c:blue-5 pe:none"
+                viewBox="0 0 24 24"
+              >
+                <line
+                  x1="0"
+                  y1="12"
+                  x2="24"
+                  y2="12"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="2 1.5"
+                />
+                <line
+                  x1="12"
+                  y1="0"
+                  x2="12"
+                  y2="24"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="2 1.5"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3.5"
+                  fill="currentColor"
+                  stroke="white"
+                  stroke-width="1.5"
+                />
+              </svg>
+              <div
+                data-pick="Newest"
+                class="d:f ai:c g:2 us:none c:p mx:1 os:none bw:1 bc:transparent h:8 pl:2 pr:3 fs:sm br:md bg:transparent h:bg:well"
+              >
+                <span data-check class="d:f fs:0 w:4"
+                  ><svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12l5 5l10 -10" /></svg
+                ></span>
+                Newest
+              </div>
+              <div
+                data-pick="Oldest"
+                class="d:f ai:c g:2 us:none c:p mx:1 os:none bw:1 bc:transparent h:8 pl:2 pr:3 fs:sm br:md bg:transparent h:bg:well"
+              >
+                <span data-check class="d:f fs:0 w:4 o:0"
+                  ><svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12l5 5l10 -10" /></svg
+                ></span>
+                Oldest
+              </div>
+              <div
+                data-pick="Name"
+                class="d:f ai:c g:2 us:none c:p mx:1 os:none bw:1 bc:transparent h:8 pl:2 pr:3 fs:sm br:md bg:transparent h:bg:well"
+              >
+                <span data-check class="d:f fs:0 w:4 o:0"
+                  ><svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12l5 5l10 -10" /></svg
+                ></span>
+                Name
+              </div>
+              <div
+                data-pick="Size"
+                class="d:f ai:c g:2 us:none c:p mx:1 os:none bw:1 bc:transparent h:8 pl:2 pr:3 fs:sm br:md bg:transparent h:bg:well"
+              >
+                <span data-check class="d:f fs:0 w:4 o:0"
+                  ><svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12l5 5l10 -10" /></svg
+                ></span>
+                Size
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="d:f fd:c bw:1 bc:rim bg:raised bs-o:key br:xl">
+          <div class="d:f jc:sb px:4 py:3 fs:sm">
+            <span>roadmap.pdf</span><span class="c:hint">Today</span>
+          </div>
+          <div class="d:f jc:sb px:4 py:3 fs:sm btw:1 bc:line">
+            <span>budget.xlsx</span><span class="c:hint">Yesterday</span>
+          </div>
+          <div class="d:f jc:sb px:4 py:3 fs:sm btw:1 bc:line">
+            <span>logo.svg</span><span class="c:hint">Mon</span>
+          </div>
+          <div class="d:f jc:sb px:4 py:3 fs:sm btw:1 bc:line">
+            <span>notes.md</span><span class="c:hint">Nov 28</span>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      const button = document.getElementById("sort");
+      const menu = document.getElementById("menu");
+      const chev = button.querySelector("[data-chev]");
+      const set = (el, on, off) => {
+        el.classList.remove(...off);
+        el.classList.add(...on);
+      };
+      // opening eases out over 200ms; closing is quicker, 150ms
+      const OPEN = ["o:100", "s:100", "tdu:200", "ttf:out-quart"],
+        SHUT = ["o:0", "s:95", "pe:none", "tdu:150", "ttf:eo"];
+      let open = false;
+      function show(on) {
+        open = on;
+        on ? set(menu, OPEN, SHUT) : set(menu, SHUT, OPEN);
+        set(chev, on ? ["ro:36"] : [], ["ro:36"]);
+      }
+      button.addEventListener("click", (e) => {
+        e.stopPropagation();
+        show(!open);
+      });
+      const rows = [...menu.querySelectorAll("[data-pick]")];
+      for (const row of rows) {
+        row.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const i = rows.indexOf(row);
+          rows.forEach((r, j) =>
+            set(r.querySelector("[data-check]"), j === i ? [] : ["o:0"], ["o:0"]),
+          );
+          button
+            .querySelectorAll("[data-label]")
+            .forEach((l, j) => set(l, j === i ? [] : ["d:none"], ["d:none"]));
+          show(false);
+        });
+      }
+      document.addEventListener("click", () => open && show(false));
+    </script>
+  </body>
+</html>
