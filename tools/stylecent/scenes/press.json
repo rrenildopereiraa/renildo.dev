@@ -1,0 +1,16 @@
+[
+  { "x": 330, "y": 350 },
+  { "wait": 0.6 },
+  { "x": 304, "y": 238, "move": 0.8 },
+  { "wait": 0.4 },
+  { "down": true, "wait": 1.0 },
+  { "up": true, "wait": 0.8 },
+  { "down": true, "wait": 0.12 },
+  { "up": true, "wait": 0.9 },
+  { "x": 195, "y": 238, "move": 0.6 },
+  { "wait": 0.4 },
+  { "down": true, "wait": 1.0 },
+  { "up": true, "wait": 0.9 },
+  { "x": 250, "y": 340, "move": 0.7 },
+  { "wait": 0.5 }
+]

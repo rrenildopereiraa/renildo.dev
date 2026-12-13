@@ -1,0 +1,465 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- the same toolbar twice: 24px buttons, then 44px buttons with the same icons; hit areas hatched -->
+    <main class="d:g gtc:2 g:px w:160 h:160 bg:line">
+      <section class="d:f fd:c ai:c jc:c g:10 bg:page">
+        <div class="d:f fd:c g:3 w:68 p:4 bw:1 bc:rim bg:raised bs-o:key br:xl">
+          <span class="fs:sm c:hint">Write a reply…</span>
+          <div class="d:f ai:c jc:sb pt:3 btw:1 bc:line">
+            <div class="d:f ai:c">
+              <span class="p:r d:f">
+                <button class="d:f ai:c jc:c w:6 h:6 br:md c:hint">
+                  <svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 5h6a3.5 3.5 0 0 1 0 7h-6l0 -7" />
+                    <path d="M13 12h1a3.5 3.5 0 0 1 0 7h-7v-7" />
+                  </svg>
+                </button>
+                <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+                  <pattern
+                    id="hatch1"
+                    width="6"
+                    height="6"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(-45)"
+                  >
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="6"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-opacity=".5"
+                    />
+                  </pattern>
+                  <rect
+                    width="100%"
+                    height="100%"
+                    fill="url(#hatch1)"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-dasharray="3 2"
+                  /></svg
+                ><span class="p:a b:-6 l:0"
+                  ><span class="d:if px:1 br:sm bg:blue-5 c:white ff:m fs:xs lh:4 ws:nw"
+                    >24 × 24</span
+                  ></span
+                >
+              </span>
+              <span class="p:r d:f">
+                <button class="d:f ai:c jc:c w:6 h:6 br:md c:hint">
+                  <svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M11 5l6 0" />
+                    <path d="M7 19l6 0" />
+                    <path d="M14 5l-4 14" />
+                  </svg>
+                </button>
+                <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+                  <pattern
+                    id="hatch2"
+                    width="6"
+                    height="6"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(-45)"
+                  >
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="6"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-opacity=".5"
+                    />
+                  </pattern>
+                  <rect
+                    width="100%"
+                    height="100%"
+                    fill="url(#hatch2)"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-dasharray="3 2"
+                  />
+                </svg>
+              </span>
+              <span class="p:r d:f">
+                <button class="d:f ai:c jc:c w:6 h:6 br:md c:hint">
+                  <svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9 15l6 -6" />
+                    <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" />
+                    <path
+                      d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"
+                    />
+                  </svg>
+                </button>
+                <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+                  <pattern
+                    id="hatch3"
+                    width="6"
+                    height="6"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(-45)"
+                  >
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="6"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-opacity=".5"
+                    />
+                  </pattern>
+                  <rect
+                    width="100%"
+                    height="100%"
+                    fill="url(#hatch3)"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-dasharray="3 2"
+                  />
+                </svg>
+              </span>
+              <span class="p:r d:f">
+                <button class="d:f ai:c jc:c w:6 h:6 br:md c:hint">
+                  <svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9 6l11 0" />
+                    <path d="M9 12l11 0" />
+                    <path d="M9 18l11 0" />
+                    <path d="M5 6l0 .01" />
+                    <path d="M5 12l0 .01" />
+                    <path d="M5 18l0 .01" />
+                  </svg>
+                </button>
+                <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+                  <pattern
+                    id="hatch4"
+                    width="6"
+                    height="6"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(-45)"
+                  >
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="6"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-opacity=".5"
+                    />
+                  </pattern>
+                  <rect
+                    width="100%"
+                    height="100%"
+                    fill="url(#hatch4)"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-dasharray="3 2"
+                  />
+                </svg>
+              </span>
+            </div>
+            <button class="d:f ai:c jc:c w:11 h:11 br:lg bg:fill c:on-fill bs-o:key-fill">
+              <svg
+                class="w:5 h:5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M10 14l11 -11" />
+                <path
+                  d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="d:if ai:c g:2 h:10 pl:1 pr:4 bw:1 bc:rim bg:raised bs-o:key br:9999">
+          <span class="d:f ai:c jc:c w:7 h:7 br:9999 bg:red c:white"
+            ><svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 6l-12 12" />
+              <path d="M6 6l12 12" /></svg
+          ></span>
+          <code class="ff:m fs:sm c:label ws:nw">width: 24px</code>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:hint ws:nw">w:6</code>
+        </div>
+      </section>
+      <section class="d:f fd:c ai:c jc:c g:10 bg:page">
+        <div class="d:f fd:c g:3 w:68 p:4 bw:1 bc:rim bg:raised bs-o:key br:xl">
+          <span class="fs:sm c:hint">Write a reply…</span>
+          <div class="d:f ai:c jc:sb pt:3 btw:1 bc:line">
+            <div class="d:f ai:c">
+              <span class="p:r d:f">
+                <button class="d:f ai:c jc:c w:11 h:11 br:md c:hint">
+                  <svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M7 5h6a3.5 3.5 0 0 1 0 7h-6l0 -7" />
+                    <path d="M13 12h1a3.5 3.5 0 0 1 0 7h-7v-7" />
+                  </svg>
+                </button>
+                <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+                  <pattern
+                    id="hatch5"
+                    width="6"
+                    height="6"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(-45)"
+                  >
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="6"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-opacity=".5"
+                    />
+                  </pattern>
+                  <rect
+                    width="100%"
+                    height="100%"
+                    fill="url(#hatch5)"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-dasharray="3 2"
+                  /></svg
+                ><span class="p:a b:-6 l:0"
+                  ><span class="d:if px:1 br:sm bg:blue-5 c:white ff:m fs:xs lh:4 ws:nw"
+                    >44 × 44</span
+                  ></span
+                >
+              </span>
+              <span class="p:r d:f">
+                <button class="d:f ai:c jc:c w:11 h:11 br:md c:hint">
+                  <svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M11 5l6 0" />
+                    <path d="M7 19l6 0" />
+                    <path d="M14 5l-4 14" />
+                  </svg>
+                </button>
+                <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+                  <pattern
+                    id="hatch6"
+                    width="6"
+                    height="6"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(-45)"
+                  >
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="6"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-opacity=".5"
+                    />
+                  </pattern>
+                  <rect
+                    width="100%"
+                    height="100%"
+                    fill="url(#hatch6)"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-dasharray="3 2"
+                  />
+                </svg>
+              </span>
+              <span class="p:r d:f">
+                <button class="d:f ai:c jc:c w:11 h:11 br:md c:hint">
+                  <svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9 15l6 -6" />
+                    <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" />
+                    <path
+                      d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"
+                    />
+                  </svg>
+                </button>
+                <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+                  <pattern
+                    id="hatch7"
+                    width="6"
+                    height="6"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(-45)"
+                  >
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="6"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-opacity=".5"
+                    />
+                  </pattern>
+                  <rect
+                    width="100%"
+                    height="100%"
+                    fill="url(#hatch7)"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-dasharray="3 2"
+                  />
+                </svg>
+              </span>
+              <span class="p:r d:f">
+                <button class="d:f ai:c jc:c w:11 h:11 br:md c:hint">
+                  <svg
+                    class="w:4 h:4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M9 6l11 0" />
+                    <path d="M9 12l11 0" />
+                    <path d="M9 18l11 0" />
+                    <path d="M5 6l0 .01" />
+                    <path d="M5 12l0 .01" />
+                    <path d="M5 18l0 .01" />
+                  </svg>
+                </button>
+                <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+                  <pattern
+                    id="hatch8"
+                    width="6"
+                    height="6"
+                    patternUnits="userSpaceOnUse"
+                    patternTransform="rotate(-45)"
+                  >
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="0"
+                      y2="6"
+                      stroke="currentColor"
+                      stroke-width="1.2"
+                      stroke-opacity=".5"
+                    />
+                  </pattern>
+                  <rect
+                    width="100%"
+                    height="100%"
+                    fill="url(#hatch8)"
+                    stroke="currentColor"
+                    stroke-width="1"
+                    stroke-dasharray="3 2"
+                  />
+                </svg>
+              </span>
+            </div>
+            <button class="d:f ai:c jc:c w:11 h:11 br:lg bg:fill c:on-fill bs-o:key-fill">
+              <svg
+                class="w:5 h:5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M10 14l11 -11" />
+                <path
+                  d="M21 3l-6.5 18a.55 .55 0 0 1 -1 0l-3.5 -7l-7 -3.5a.55 .55 0 0 1 0 -1l18 -6.5"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="d:if ai:c g:2 h:10 pl:1 pr:4 bw:1 bc:rim bg:raised bs-o:key br:9999">
+          <span class="d:f ai:c jc:c w:7 h:7 br:9999 bg:green c:white"
+            ><svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12l5 5l10 -10" /></svg
+          ></span>
+          <code class="ff:m fs:sm c:label ws:nw">width: 44px</code>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:hint ws:nw">w:11</code>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
