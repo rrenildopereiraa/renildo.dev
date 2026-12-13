@@ -1,7 +1,6 @@
 import { Separator } from "@base-ui/react/separator";
 import { MONO_STYLE } from "@/lib/fonts.ts";
 import { site } from "@/site.config.ts";
-import { Signature } from "./signature.tsx";
 
 export function SiteFooter() {
   return (
@@ -27,8 +26,6 @@ export function SiteFooter() {
             </a>
           </span>
         </div>
-
-        <Signature className="mis:auto" />
       </footer>
     </>
   );

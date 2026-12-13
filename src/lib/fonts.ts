@@ -14,8 +14,3 @@ export const DISPLAY_STYLE = {
   fontWeight: 700,
   letterSpacing: "-0.02em",
 } as const;
-
-/** The handwritten signature, signed with a first name only. */
-export const SIGNATURE_STYLE = {
-  fontFamily: "var(--font-reenie-beanie), cursive",
-} as const;
