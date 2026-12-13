@@ -1,7 +1,6 @@
 import { Separator } from "@base-ui/react/separator";
 import { MONO_STYLE } from "@/lib/fonts.ts";
 import { site } from "@/site.config.ts";
-import { Signature } from "./signature.tsx";
 
 export function SiteFooter() {
   return (
@@ -26,9 +25,13 @@ export function SiteFooter() {
               Stylecent
             </a>
           </span>
+          <span>
+            Swipe files for my posts on{" "}
+            <a href="https://swipe.renildo.dev" className="td:none c:accent tp:c tdu:150">
+              swipe.renildo.dev
+            </a>
+          </span>
         </div>
-
-        <Signature className="mis:auto" />
       </footer>
     </>
   );
