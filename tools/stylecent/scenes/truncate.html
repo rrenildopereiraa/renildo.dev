@@ -1,0 +1,95 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- the same inbox twice; the text column keeps min-width: auto, then min-width: 0 -->
+    <main class="d:g gtr:2 g:px w:160 h:160 bg:line">
+      <section class="d:f fd:c ai:c jc:c g:8 bg:page">
+        <div class="w:88 o:h bw:1 bc:rim bg:raised bs-o:key br:xl">
+          <div class="d:f ai:c g:3 px:4 py:3">
+            <span class="d:f ai:c jc:c fs:0 w:9 h:9 br:9999 bg:chip fs:sm fw:600 c:hint">MR</span>
+            <div class="d:f fd:c f:1">
+              <span class="fs:sm fw:500 ws:nw o:h to:e">Marta Ribeiro</span>
+              <span class="fs:sm c:hint ws:nw o:h to:e"
+                >The invoice for November is attached, along with the receipts</span
+              >
+            </div>
+            <span class="fs:0 fs:xs c:hint">9:41</span>
+          </div>
+          <div class="d:f ai:c g:3 px:4 py:3 btw:1 bc:line">
+            <span class="d:f ai:c jc:c fs:0 w:9 h:9 br:9999 bg:chip fs:sm fw:600 c:hint">JK</span>
+            <div class="d:f fd:c f:1">
+              <span class="fs:sm fw:500 ws:nw o:h to:e">Jonas Keller</span>
+              <span class="fs:sm c:hint ws:nw o:h to:e"
+                >Moved the launch to Thursday so design has two more days</span
+              >
+            </div>
+            <span class="fs:0 fs:xs c:hint">Mon</span>
+          </div>
+        </div>
+        <div class="d:if ai:c g:2 h:10 pl:1 pr:4 bw:1 bc:rim bg:raised bs-o:key br:9999">
+          <span class="d:f ai:c jc:c w:7 h:7 br:9999 bg:red c:white"
+            ><svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 6l-12 12" />
+              <path d="M6 6l12 12" /></svg
+          ></span>
+          <code class="ff:m fs:sm c:label ws:nw">min-width: auto</code>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:hint ws:nw">default</code>
+        </div>
+      </section>
+      <section class="d:f fd:c ai:c jc:c g:8 bg:page">
+        <div class="w:88 o:h bw:1 bc:rim bg:raised bs-o:key br:xl">
+          <div class="d:f ai:c g:3 px:4 py:3">
+            <span class="d:f ai:c jc:c fs:0 w:9 h:9 br:9999 bg:chip fs:sm fw:600 c:hint">MR</span>
+            <div class="d:f fd:c f:1 min-w:0">
+              <span class="fs:sm fw:500 ws:nw o:h to:e">Marta Ribeiro</span>
+              <span class="fs:sm c:hint ws:nw o:h to:e"
+                >The invoice for November is attached, along with the receipts</span
+              >
+            </div>
+            <span class="fs:0 fs:xs c:hint">9:41</span>
+          </div>
+          <div class="d:f ai:c g:3 px:4 py:3 btw:1 bc:line">
+            <span class="d:f ai:c jc:c fs:0 w:9 h:9 br:9999 bg:chip fs:sm fw:600 c:hint">JK</span>
+            <div class="d:f fd:c f:1 min-w:0">
+              <span class="fs:sm fw:500 ws:nw o:h to:e">Jonas Keller</span>
+              <span class="fs:sm c:hint ws:nw o:h to:e"
+                >Moved the launch to Thursday so design has two more days</span
+              >
+            </div>
+            <span class="fs:0 fs:xs c:hint">Mon</span>
+          </div>
+        </div>
+        <div class="d:if ai:c g:2 h:10 pl:1 pr:4 bw:1 bc:rim bg:raised bs-o:key br:9999">
+          <span class="d:f ai:c jc:c w:7 h:7 br:9999 bg:green c:white"
+            ><svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 12l5 5l10 -10" /></svg
+          ></span>
+          <code class="ff:m fs:sm c:label ws:nw">min-width: 0</code>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:hint ws:nw">min-w:0</code>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

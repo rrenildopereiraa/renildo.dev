@@ -1,0 +1,20 @@
+[
+  { "x": 320, "y": 360 },
+  { "wait": 0.6 },
+  { "x": 300, "y": 132, "move": 0.8 },
+  { "wait": 0.3 },
+  { "down": true, "wait": 0.08 },
+  { "up": true, "wait": 1.1 },
+  { "x": 250, "y": 242, "move": 0.7 },
+  { "wait": 0.35 },
+  { "down": true, "wait": 0.08 },
+  { "up": true, "wait": 1.1 },
+  { "x": 296, "y": 132, "move": 0.6 },
+  { "wait": 0.3 },
+  { "down": true, "wait": 0.08 },
+  { "up": true, "wait": 1.2 },
+  { "x": 120, "y": 372, "move": 0.8 },
+  { "wait": 0.2 },
+  { "down": true, "wait": 0.08 },
+  { "up": true, "wait": 1.2 }
+]
