@@ -11,7 +11,6 @@ const HIDE_ON_PHONE = "d:none @sm:d:if";
 
 const NAV = [
   { label: "Projects", href: "/project" },
-  { label: "Swipe", href: "https://swipe.renildo.dev", external: true },
   { label: "Experience", href: "/#experience", wide: true },
   { label: "Reach out", href: "/#contact", wide: true },
 ];
@@ -53,13 +52,7 @@ export function SiteNav() {
             size="sm"
             shape="pill"
             className={`${item.wide ? HIDE_ON_PHONE : ""} fw:400 c:hint h:c:label`}
-            render={
-              item.external ? (
-                <a href={item.href} style={MONO_STYLE} />
-              ) : (
-                <Link href={item.href} style={MONO_STYLE} />
-              )
-            }
+            render={<Link href={item.href} style={MONO_STYLE} />}
             nativeButton={false}
           >
             {item.label}

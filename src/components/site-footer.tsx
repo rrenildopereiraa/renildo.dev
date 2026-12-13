@@ -25,6 +25,12 @@ export function SiteFooter() {
               Stylecent
             </a>
           </span>
+          <span>
+            Swipe files for my posts on{" "}
+            <a href="https://swipe.renildo.dev" className="td:none c:accent tp:c tdu:150">
+              swipe.renildo.dev
+            </a>
+          </span>
         </div>
       </footer>
     </>
