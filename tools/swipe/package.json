@@ -1,0 +1,15 @@
+{
+  "name": "swipe-gallery",
+  "private": true,
+  "description": "Builds the gallery pages of swipe.renildo.dev from the files in swipe/.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs && stylecent build",
+    "check": "node build.mjs --check",
+    "lint": "stylecent lint"
+  },
+  "devDependencies": {
+    "skullet": "0.0.3",
+    "stylecentcss": "1.0.0"
+  }
+}
