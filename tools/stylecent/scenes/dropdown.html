@@ -36,6 +36,39 @@
               id="menu"
               class="p:a t:100% r:0 mt:2 zi:10 d:f fd:c py:1 min-w:44 bg:raised bc:line c:label bw:1 bs-o:pop br:xl tor:tr tp:ot tdu:150 ttf:eo @prm:tp:o o:0 s:95 pe:none"
             >
+              <!-- transform-origin, marked as an inspector would: the menu scales out from this point -->
+              <svg
+                aria-hidden="true"
+                class="p:a t:-3 r:-3 w:6 h:6 o:v c:blue-5 pe:none"
+                viewBox="0 0 24 24"
+              >
+                <line
+                  x1="0"
+                  y1="12"
+                  x2="24"
+                  y2="12"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="2 1.5"
+                />
+                <line
+                  x1="12"
+                  y1="0"
+                  x2="12"
+                  y2="24"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="2 1.5"
+                />
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="3.5"
+                  fill="currentColor"
+                  stroke="white"
+                  stroke-width="1.5"
+                />
+              </svg>
               <div
                 data-pick="Newest"
                 class="d:f ai:c g:2 us:none c:p mx:1 os:none bw:1 bc:transparent h:8 pl:2 pr:3 fs:sm br:md bg:transparent h:bg:well"
@@ -148,11 +181,12 @@
         e.stopPropagation();
         show(!open);
       });
-      for (const row of menu.querySelectorAll("[data-pick]")) {
+      const rows = [...menu.querySelectorAll("[data-pick]")];
+      for (const row of rows) {
         row.addEventListener("click", (e) => {
           e.stopPropagation();
-          const i = [...menu.children].indexOf(row);
-          [...menu.children].forEach((r, j) =>
+          const i = rows.indexOf(row);
+          rows.forEach((r, j) =>
             set(r.querySelector("[data-check]"), j === i ? [] : ["o:0"], ["o:0"]),
           );
           button
