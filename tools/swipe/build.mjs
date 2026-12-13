@@ -302,6 +302,18 @@ const meta = (file) =>
 
 const count = (n, what) => `${n} ${what}${n === 1 ? "" : "s"}`;
 
+// The tactile language of src/components/ui: controls are raised keys
+// (bg:raised bs-o:key) that sit in sunk wells (bg:well bs-o:sunk), and shrink
+// a little while pressed. Cards are raised too, their thumbnail set into a well.
+const FOCUS = "ow:0 oc:focus/40 fv:os:s fv:ow:3 fv:oo:0 fv:bc:focus";
+const FOCUS_WITHIN = "ow:0 oc:focus/40 fw:os:s fw:ow:3 fw:oo:0 fw:bc:focus";
+const PRESS = "tdu:150 ttf:out-quart a:s:98 wc:s @prm:tp:none @prm:a:s:100";
+const KEY = `d:if ai:c jc:c g:2 bw:1 fw:500 us:none c:p fs:sm ${PRESS} ${FOCUS}`;
+const TEXT_KEY = "h:8 px:3 br:lg";
+const SECONDARY = `${KEY} bg:raised bs-o:key bc:rim c:label td:none h:bg:well`;
+const PRIMARY = `${KEY} bg:fill bc:edge c:on-fill bs-o:key-fill td:none h:o:90`;
+const BADGE = "d:if ai:c px:2 br:9999 bw:1 bc:rim bg:chip bs-o:key fs:xs lh:4 ff:m c:label";
+
 // One card. Its link opens the raw file, so the page works without JavaScript;
 // with it, the link opens the viewer instead. The thumbnail starts as a block
 // the size of the card, which skullet draws as a skeleton; the script fetches
@@ -314,19 +326,21 @@ const card = (file) => {
 
   return `
         <li data-file data-kind="${file.kind === "video" ? "video" : "image"}" data-search="${esc(`${file.path} ${label(file)}`.toLowerCase())}">
-          <a href="/${esc(file.path)}" data-path="${esc(file.path)}" data-kind="${file.kind}" data-title="${esc(label(file))}" data-meta="${esc(meta(file))}"${file.thumb ? ` data-thumb="/${esc(file.thumb)}"` : ""}${file.clip ? ` data-clip="/${esc(file.clip)}"` : ""} class="d:b td:none c:text br:lg ow:0 fv:ow:2 fv:oo:2 fv:oc:focus">
-            <span class="d:b p:r ar:1/1 o:h br:lg bw:1 bc:border bg:surface-2">
+          <a href="/${esc(file.path)}" data-path="${esc(file.path)}" data-kind="${file.kind}" data-title="${esc(label(file))}" data-meta="${esc(meta(file))}"${file.thumb ? ` data-thumb="/${esc(file.thumb)}"` : ""}${file.clip ? ` data-clip="/${esc(file.clip)}"` : ""} class="d:b p:1 br:xl bw:1 bc:line bg:raised bs-o:key c:label td:none tp:a h:bs-o:pop ${PRESS} ${FOCUS}">
+            <span class="d:b p:r ar:1/1 o:h br:calc(0.4375rem) bg:well bs-o:sunk">
               <skullet-reveal loading data-src="/${esc(src)}" data-width="${file.width}" data-height="${file.height}"${fit === "whole" ? ' data-fit="whole"' : ""} class="d:b w:100% h:100%"><span skullet-block class="d:b w:100% ar:1/1"></span><noscript>${img}</noscript></skullet-reveal>
-              ${file.kind === "video" ? `<span aria-hidden="true" class="p:a b:2 r:2 px:2 py:1 br:sm fs:xs lh:4 ff:m bg:black/60 c:white">${formatDuration(file.duration ?? 0)}</span>` : ""}
+              ${file.kind === "video" ? `<span aria-hidden="true" class="p:a b:2 r:2 ${BADGE}">${formatDuration(file.duration ?? 0)}</span>` : ""}
             </span>
-            <span class="d:b mt:2 fs:sm c:text ws:nw o:h to:e">${esc(label(file))}</span>
-            <span class="d:b fs:xs c:text-dim ff:m">${esc(meta(file))}</span>
+            <span class="d:b px:2 pt:2 pb:1">
+              <span class="d:b fs:sm fw:500 c:label ws:nw o:h to:e">${esc(label(file))}</span>
+              <span class="d:b fs:xs c:hint ff:m ws:nw o:h to:e">${esc(meta(file))}</span>
+            </span>
           </a>
         </li>`;
 };
 
 const grid = (list) => `
-      <ul role="list" class="d:g gtc:2 @md:gtc:3 @lg:gtc:4 cg:4 rg:6 @sm:cg:5 @sm:rg:7 m:0 p:0 lst:none">${list.map(card).join("")}
+      <ul role="list" class="d:g gtc:2 @md:gtc:3 @lg:gtc:4 g:3 @sm:g:4 m:0 p:0 lst:none">${list.map(card).join("")}
       </ul>`;
 
 const groupsOf = (category) => {
@@ -344,21 +358,24 @@ const groupsOf = (category) => {
 const section = (category, { linked }) => {
   const { loose, named } = groupsOf(category);
   const heading = linked
-    ? `<a href="/${category.slug}/" class="c:text td:none h:c:accent">${esc(category.title)}</a>`
+    ? `<a href="/${category.slug}/" class="c:label td:none h:c:accent">${esc(category.title)}</a>`
     : esc(category.title);
 
   return `
-    <section data-section aria-labelledby="${category.slug}" class="mt:14">
-      <div class="d:f ai:b jc:sb g:4 mb:5 pb:3 bbw:1 bc:border">
-        <h2 id="${category.slug}" class="m:0 fs:xl fw:600">${heading}</h2>
-        <span class="fs:xs c:text-dim ff:m">${count(category.files.length, "file")}</span>
+    <section data-section aria-labelledby="${category.slug}" class="mt:10">
+      <div class="d:f ai:c g:3 mb:4">
+        <h2 id="${category.slug}" class="m:0 fs:lg fw:600 c:label">${heading}</h2>
+        <span class="${BADGE}">${category.files.length}</span>
       </div>
       ${loose.length ? grid(loose) : ""}
       ${named
         .map(
           (group) => `
-      <div data-section class="mt:10">
-        <h3 id="${category.slug}-${group.slug}" class="mt:0 mb:4 fs:sm fw:600 c:text-dim tt:u ls:4">${esc(group.title)} <span class="ff:m fw:400">${group.files.length}</span></h3>
+      <div data-section class="mt:8">
+        <div class="d:f ai:c g:2 mb:3">
+          <h3 id="${category.slug}-${group.slug}" class="m:0 fs:xs fw:500 c:hint tt:u ls:4">${esc(group.title)}</h3>
+          <span class="${BADGE}">${group.files.length}</span>
+        </div>
         ${grid(group.files)}
       </div>`,
         )
@@ -367,12 +384,34 @@ const section = (category, { linked }) => {
 };
 
 const page = ({ slug, title, description, sections }) => {
-  const nav = [{ slug: "", title: "All", files }, ...categories]
+  const tabs = [{ slug: "", title: "All", files }, ...categories]
     .map((item) => {
       const current = item.slug === slug;
-      return `<a href="/${item.slug ? `${item.slug}/` : ""}"${current ? ' aria-current="page"' : ""} class="d:if ai:c g:2 h:8 px:3 br:9999 fs:sm td:none ws:nw ${current ? "bg:fill c:on-fill" : "c:text-dim h:bg:surface-2 h:c:text"}">${esc(item.title)} <span class="fs:xs ff:m o:70">${item.files.length}</span></a>`;
+      return `<a href="/${item.slug ? `${item.slug}/` : ""}"${current ? ' aria-current="page"' : ""} class="d:if ai:c g:2 h:8 px:3 br:lg bw:1 fs:sm fw:500 td:none ws:nw us:none ${PRESS} ${FOCUS} ${current ? "bg:raised bs-o:key bc:rim c:label" : "bc:transparent c:hint h:c:label"}">${esc(item.title)}<span class="fs:xs ff:m fw:400 c:hint">${item.files.length}</span></a>`;
     })
-    .join("\n          ");
+    .join("\n            ");
+  const types = [
+    ["all", "All"],
+    ["image", "Images"],
+    ["video", "Videos"],
+  ]
+    .map(
+      ([value, text]) =>
+        `<button type="button" data-type="${value}" aria-pressed="${value === "all"}" class="p:r zi:10 h:8 px:3 br:lg bw:0 bg:transparent fs:sm fw:500 us:none c:p c:hint h:c:label pressed:c:label ${PRESS} ${FOCUS}">${text}</button>`,
+    )
+    .join("\n            ");
+  const crumbs = [
+    { href: "https://renildo.dev", text: "renildo.dev" },
+    { href: "/", text: "swipe" },
+    ...(slug ? [{ href: `/${slug}/`, text: title }] : []),
+  ];
+  const breadcrumb = crumbs
+    .map((crumb, i) =>
+      i === crumbs.length - 1
+        ? `<li class="d:f ai:c"><h1 class="m:0 fs:sm fw:500 c:label" aria-current="page">${esc(crumb.text)}</h1></li>`
+        : `<li class="d:f ai:c g:2"><a href="${crumb.href}" class="c:hint td:none h:c:accent br:sm ${FOCUS}">${esc(crumb.text)}</a><span aria-hidden="true" class="c:hint o:50">/</span></li>`,
+    )
+    .join("");
   const path = slug ? `/${slug}/` : "/";
   const fullTitle = slug ? `${title} · swipe` : "swipe";
 
@@ -396,57 +435,55 @@ const page = ({ slug, title, description, sections }) => {
     <script type="module" src="/assets/client.js"></script>
     <noscript><link rel="stylesheet" href="/assets/noscript.css" /></noscript>
   </head>
-  <body class="m:0 bg:page c:text ff:d lh:4">
-    <a href="#files" class="p:a l:4 t:-12 f:t:4 zi:10 px:3 py:2 br:md bg:fill c:on-fill td:none">Skip to the files</a>
-    <div class="mx:auto max-w:300 px:5 pb:24 @sm:px:8">
-      <header class="pt:12 @sm:pt:16">
-        <p class="m:0 fs:xs ff:m c:text-dim"><a href="https://renildo.dev" class="c:text-dim td:none h:c:accent">renildo.dev</a> / swipe</p>
-        <h1 class="mt:3 mb:0 fs:3xl fw:700 lh:2 tw:b">${esc(title)}</h1>
-        <p class="mt:3 mb:0 max-w:140 fs:md c:text-dim tw:p">${esc(description)}</p>
-      </header>
-
-      <nav aria-label="Categories" class="d:f g:2 mt:8 ox:auto pb:1">
-          ${nav}
+  <body class="m:0 bg:page c:label ff:d lh:4">
+    <a href="#files" class="p:a l:4 t:-12 f:t:4 zi:30 ${PRIMARY} ${TEXT_KEY}">Skip to the files</a>
+    <div class="mx:auto max-w:300 px:4 pb:24 @sm:px:8">
+      <nav aria-label="Breadcrumb" class="pt:8 @sm:pt:12">
+        <ol class="d:f fw:w ai:c g:2 m:0 p:0 lst:none fs:sm ff:m">${breadcrumb}</ol>
       </nav>
 
-      <div class="d:f fw:w ai:c g:3 mt:4">
-        <div role="group" aria-label="Type" class="d:if p:1 g:1 br:9999 bg:well bs-o:sunk">
-          <button type="button" data-type="all" aria-pressed="true" class="h:7 px:3 br:9999 bw:0 fs:sm c:p bg:transparent c:text-dim pressed:bg:raised pressed:c:label pressed:bs-o:key">All</button>
-          <button type="button" data-type="image" aria-pressed="false" class="h:7 px:3 br:9999 bw:0 fs:sm c:p bg:transparent c:text-dim pressed:bg:raised pressed:c:label pressed:bs-o:key">Images</button>
-          <button type="button" data-type="video" aria-pressed="false" class="h:7 px:3 br:9999 bw:0 fs:sm c:p bg:transparent c:text-dim pressed:bg:raised pressed:c:label pressed:bs-o:key">Videos</button>
+      <div class="d:f fw:w ai:c g:3 mt:6">
+        <nav aria-label="Categories" class="d:f p:1 g:1 br:xl bg:well bs-o:sunk ox:auto max-w:100%">
+            ${tabs}
+        </nav>
+        <div role="group" aria-label="Type" data-types class="p:r d:f p:1 g:1 br:xl bg:well bs-o:sunk">
+            <span aria-hidden="true" data-key class="p:a l:0 t:0 zi:0 o:0 bg:raised bs-o:key bw:1 bc:rim br:lg"></span>
+            ${types}
         </div>
-        <label class="d:if ai:c f:1 min-w:48 max-w:80 h:9 px:3 br:9999 bw:1 bc:border bg:field fw:bc:focus">
-          <input type="search" data-search-input aria-label="Search files" placeholder="Search ${files.length} files" autocomplete="off" class="w:100% bw:0 bg:transparent fs:md c:text os:none p::c:text-dim" />
+        <label class="d:f ai:c g:2 f:1 min-w:48 max-w:80 h:10 px:3 br:lg bw:1 bc:rim bg:field bs-o:sunk ${FOCUS_WITHIN}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="d:b fs:0 c:hint"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg>
+          <input type="search" data-search-input aria-label="Search files" placeholder="Search ${files.length} files" autocomplete="off" class="w:100% bw:0 bg:transparent fs:md @sm:fs:sm c:label os:none p::c:hint" />
+          <kbd aria-hidden="true" class="${BADGE} @pc:d:none">/</kbd>
         </label>
-        <p data-status aria-live="polite" class="m:0 fs:xs ff:m c:text-dim"></p>
+        <p data-status aria-live="polite" class="m:0 fs:xs ff:m c:hint"></p>
       </div>
 
       <main id="files">${sections}
-        <p data-empty hidden class="mt:14 fs:md c:text-dim">No file matches that search.</p>
+        <p data-empty hidden class="mt:10 p:6 br:xl bg:well bs-o:sunk fs:sm c:hint ta:c">No file matches that search.</p>
       </main>
 
-      <footer class="mt:24 pt:5 btw:1 bc:border fs:xs c:text-dim ff:m d:f fw:w jc:sb g:3">
-        <span>Free to link. Every file has a stable address: ${SITE}/&lt;path&gt;</span>
-        <a href="/files.json" class="c:text-dim h:c:accent">files.json</a>
+      <footer class="mt:16 d:f fw:w ai:c jc:sb g:3 fs:xs ff:m c:hint">
+        <span>Free to link: ${SITE}/&lt;path&gt;</span>
+        <a href="/files.json" class="${SECONDARY} ${TEXT_KEY}">files.json</a>
       </footer>
     </div>
 
-    <dialog data-viewer aria-labelledby="viewer-title" class="p:0 m:auto w:100% max-w:100% h:100% max-h:100% bw:0 bg:page c:text">
+    <dialog data-viewer aria-labelledby="viewer-title" class="p:0 m:auto w:100% max-w:100% h:100% max-h:100% bw:0 bg:well c:label">
       <div class="d:f fd:c h:100%">
-        <div class="d:f ai:c g:3 px:4 py:3 bbw:1 bc:border">
+        <div class="d:f ai:c g:2 px:3 py:2 bbw:1 bc:line bg:raised bs-o:key @sm:px:4">
           <div class="f:1 min-w:0">
             <h2 id="viewer-title" data-viewer-title class="m:0 fs:sm fw:600 ws:nw o:h to:e"></h2>
-            <p data-viewer-meta class="m:0 fs:xs ff:m c:text-dim"></p>
+            <p data-viewer-meta class="m:0 fs:xs ff:m c:hint ws:nw o:h to:e"></p>
           </div>
-          <button type="button" data-copy class="h:8 px:3 br:md bw:1 bc:rim bg:raised bs-o:key fs:sm c:label c:p h:bg:well">Copy link</button>
-          <a data-download download class="d:if ai:c h:8 px:3 br:md bw:1 bc:rim bg:raised bs-o:key fs:sm c:label td:none h:bg:well">Download</a>
-          <button type="button" data-close aria-label="Close" class="d:if ai:c jc:c w:8 h:8 br:md bw:0 bg:transparent fs:lg c:text-dim c:p h:bg:surface-2 h:c:text">✕</button>
+          <button type="button" data-copy class="${SECONDARY} ${TEXT_KEY}">Copy link</button>
+          <a data-download download class="${PRIMARY} ${TEXT_KEY}">Download</a>
+          <button type="button" data-close aria-label="Close" class="${SECONDARY} w:8 h:8 br:lg">✕</button>
         </div>
-        <div class="p:r f:1 min-h:0 d:f ai:c jc:c p:4 @sm:p:8">
+        <div class="p:r f:1 min-h:0 d:f ai:c jc:c p:4 @sm:p:10">
           <div data-viewer-media class="d:f ai:c jc:c w:100% h:100%"></div>
           <div class="p:a i:0 d:f ai:c jc:sb px:2 pe:none @sm:px:4">
-            <button type="button" data-prev aria-label="Previous file" class="pe:auto w:10 h:10 br:9999 bw:1 bc:rim bg:raised bs-o:key c:label c:p h:bg:well">←</button>
-            <button type="button" data-next aria-label="Next file" class="pe:auto w:10 h:10 br:9999 bw:1 bc:rim bg:raised bs-o:key c:label c:p h:bg:well">→</button>
+            <button type="button" data-prev aria-label="Previous file" class="pe:auto ${SECONDARY} w:10 h:10 br:9999">←</button>
+            <button type="button" data-next aria-label="Next file" class="pe:auto ${SECONDARY} w:10 h:10 br:9999">→</button>
           </div>
         </div>
       </div>

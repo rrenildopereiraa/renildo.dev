@@ -53,6 +53,28 @@ import("./skullet-element.mjs").then(
 
 // --- Filters ----------------------------------------------------------------
 
+// The type toggles share one raised key that slides under the pressed one,
+// as the ToggleGroup in src/components/ui does.
+const key = $("[data-key]");
+let keyReady = false;
+function slideKey() {
+  const pressed = $("[data-types] [aria-pressed=true]");
+  if (!pressed) return;
+  Object.assign(key.style, {
+    translate: `${pressed.offsetLeft}px ${pressed.offsetTop}px`,
+    width: `${pressed.offsetWidth}px`,
+    height: `${pressed.offsetHeight}px`,
+  });
+  key.classList.replace("o:0", "o:100");
+  if (!keyReady) {
+    keyReady = true;
+    requestAnimationFrame(() =>
+      key.classList.add("tp:a", "tdu:300", "ttf:out-quart", "@prm:tp:none"),
+    );
+  }
+}
+new ResizeObserver(slideKey).observe($("[data-types]"));
+
 const cards = $$("[data-file]");
 const typeButtons = $$("[data-type]");
 const search = $("[data-search-input]");
@@ -80,6 +102,7 @@ function filter() {
   for (const button of typeButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.type === type));
   }
+  slideKey();
   empty.hidden = shown > 0;
   status.textContent = shown === cards.length ? "" : `${shown} of ${cards.length}`;
 
@@ -166,7 +189,7 @@ function show(link) {
     el.alt = link.dataset.title;
     el.decoding = "async";
   }
-  el.className = "d:b max-w:100% max-h:100% of:sd br:lg";
+  el.className = "d:b max-w:100% max-h:100% of:sd br:xl bw:1 bc:line bs-o:pop";
   media.replaceChildren(el);
 
   title.textContent = link.dataset.title;
