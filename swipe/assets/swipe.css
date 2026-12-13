@@ -192,6 +192,10 @@ hr {
   cursor: pointer;
 }
 
+.cg\:3 {
+  column-gap: .75rem;
+}
+
 .cs\:ld {
   color-scheme: light dark;
 }
@@ -222,10 +226,6 @@ hr {
 
 .d\:if {
   display: inline-flex;
-}
-
-.d\:none {
-  display: none;
 }
 
 .f\:1 {
@@ -316,8 +316,8 @@ hr {
   height: 1.25rem;
 }
 
-.h\:8 {
-  height: 2rem;
+.h\:6 {
+  height: 1.5rem;
 }
 
 .h\:88 {
@@ -346,6 +346,10 @@ hr {
 
 .l\:2 {
   left: .5rem;
+}
+
+.l\:3 {
+  left: .75rem;
 }
 
 .l\:50\% {
@@ -392,8 +396,8 @@ hr {
   margin-top: -2rem;
 }
 
-.mt\:4 {
-  margin-top: 1rem;
+.mt\:2 {
+  margin-top: .5rem;
 }
 
 .mt\:5 {
@@ -404,6 +408,10 @@ hr {
   margin-top: 2rem;
 }
 
+.mx\:-2 {
+  margin-inline: -.5rem;
+}
+
 .mx\:auto {
   margin-inline: auto;
 }
@@ -412,16 +420,16 @@ hr {
   opacity: .5;
 }
 
+.o\:70 {
+  opacity: .7;
+}
+
 .o\:h {
   overflow: hidden;
 }
 
 .oc\:focus\/40 {
   outline-color: color-mix(in oklch, light-dark(oklch(0.697 0.103 278), oklch(0.742 0.108 277)) 40%, transparent);
-}
-
-.of\:c {
-  object-fit: cover;
 }
 
 .of\:sd {
@@ -468,16 +476,16 @@ hr {
   padding-bottom: 4rem;
 }
 
-.pb\:3 {
-  padding-bottom: .75rem;
+.pb\:4 {
+  padding-bottom: 1rem;
 }
 
 .pe\:auto {
   pointer-events: auto;
 }
 
-.pt\:2 {
-  padding-top: .5rem;
+.pe\:none {
+  pointer-events: none;
 }
 
 .pt\:3 {
@@ -488,16 +496,8 @@ hr {
   padding-top: 1.5rem;
 }
 
-.px\:1 {
-  padding-inline: .25rem;
-}
-
 .px\:2 {
   padding-inline: .5rem;
-}
-
-.px\:3 {
-  padding-inline: .75rem;
 }
 
 .px\:4 {
@@ -510,6 +510,10 @@ hr {
 
 .r\:2 {
   right: .5rem;
+}
+
+.t\:3 {
+  top: .75rem;
 }
 
 .t\:50\% {
@@ -552,6 +556,10 @@ hr {
   width: 1.25rem;
 }
 
+.w\:9 {
+  width: 2.25rem;
+}
+
 .w\:auto {
   width: auto;
 }
@@ -577,16 +585,16 @@ hr {
     color: light-dark(oklch(0.243 0.04 277), oklch(0.936 0.018 279));
   }
   
+  .h\:o\:100:hover {
+    opacity: 1;
+  }
+  
   .h\:o\:90:hover {
     opacity: .9;
   }
 }
 
 @media (min-width: 40rem) {
-  .\@sm\:d\:i {
-    display: inline;
-  }
-  
   .\@sm\:f\:none {
     flex: none;
   }

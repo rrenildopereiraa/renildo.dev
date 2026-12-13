@@ -18,15 +18,16 @@ It writes, all into `swipe/`:
 | `assets/`               | The page script, its Stylecent CSS, and skullet                    |
 | `vercel.json`           | Cache headers                                                      |
 
-A folder is a category; a subfolder (`prisharp/brand/`) or a known name prefix
+A folder is a category; a subfolder or a known name prefix
 (`spotted-`, `teardown-`) is a group in it. Titles and descriptions live in
 `CATEGORIES` and `GROUPS` at the top of `build.mjs`.
+Each category's tab shows its project's icon, from `icons/<category>.svg`.
 
 ## How the page stays light
 
 - The page shows one file at a time on a stage, with prev and next keys (also
   the arrow keys, and a swipe on touch screens) and a strip of thumbnails to pick
-  from. `#<path>` in the URL opens on that file, and Copy link copies its URL.
+  from. `#<path>` in the URL opens on that file, and the link key copies its URL.
 - The strip loads thumbnails, never the originals: about 1.5 MB in all, against
   27 MB of originals. Each is fetched only as it nears the screen.
 - The stage shows the thumbnail at once and swaps in the original once it has

@@ -15,8 +15,7 @@ const thumbnail = (el) => {
   const img = new Image(Number(el.dataset.width), Number(el.dataset.height));
   img.alt = "";
   img.decoding = "async";
-  img.className =
-    el.dataset.fit === "whole" ? "p:a i:0 w:100% h:100% of:sd" : "p:a i:0 w:100% h:100% of:c";
+  img.className = "p:a i:0 w:100% h:100% of:sd";
   img.src = el.dataset.src;
   return img;
 };
@@ -109,11 +108,18 @@ function show(index, { focus = false } = {}) {
   picture(link);
   playWrap.hidden = kind !== "video";
   title.textContent = link.dataset.title;
-  meta.textContent = link.dataset.meta;
+  meta.replaceChildren(
+    ...JSON.parse(link.dataset.meta).map((fact) => {
+      const span = document.createElement("span");
+      span.className = "ws:nw";
+      span.textContent = fact;
+      return span;
+    }),
+  );
   counter.textContent = `${current + 1} / ${links.length}`;
   open.href = `/${path}`;
   download.href = `/${path}`;
-  copy.textContent = "Copy link";
+  copied(false);
 
   history.replaceState(history.state, "", `${location.pathname}${location.search}#${path}`);
   preload(current);
@@ -173,12 +179,25 @@ stage.addEventListener("pointerup", (event) => {
 });
 stage.addEventListener("pointercancel", () => (start = null));
 
+// Copy link is an icon: a check replaces it for a moment once the link is copied.
+const idle = $("[data-copy-idle]");
+const done = $("[data-copy-done]");
+let reset;
+function copied(ok, label = ok ? "Copied" : "Copy link") {
+  clearTimeout(reset);
+  idle.hidden = ok;
+  done.hidden = !ok;
+  copy.setAttribute("aria-label", label);
+  copy.title = label;
+  if (ok) reset = setTimeout(() => copied(false), 1600);
+}
+
 copy.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(`${SITE}/${links[current].dataset.path}`);
-    copy.textContent = "Copied";
+    copied(true);
   } catch {
-    copy.textContent = "Couldn't copy";
+    copied(false, "Couldn't copy");
   }
 });
 

@@ -1,6 +1,6 @@
 {
   "site": "https://swipe.renildo.dev",
-  "count": 56,
+  "count": 52,
   "categories": [
     {
       "slug": "stylecent",
@@ -10,7 +10,7 @@
     {
       "slug": "prisharp",
       "title": "Prisharp",
-      "count": 23
+      "count": 19
     }
   ],
   "files": [
@@ -28,66 +28,6 @@
       "added": "2026-12-13",
       "thumb": "thumbs/prisharp/ai-builders.23160e4cef.webp",
       "url": "https://swipe.renildo.dev/prisharp/ai-builders.mp4"
-    },
-    {
-      "path": "prisharp/brand/prisharp-logo-on-dark.png",
-      "name": "prisharp-logo-on-dark.png",
-      "category": "prisharp",
-      "group": "brand",
-      "kind": "image",
-      "bytes": 76353,
-      "width": 1940,
-      "height": 768,
-      "duration": null,
-      "hash": "0b38da9f8e",
-      "added": "2026-12-13",
-      "thumb": "thumbs/prisharp/brand/prisharp-logo-on-dark.0b38da9f8e.webp",
-      "url": "https://swipe.renildo.dev/prisharp/brand/prisharp-logo-on-dark.png"
-    },
-    {
-      "path": "prisharp/brand/prisharp-logo-on-light.png",
-      "name": "prisharp-logo-on-light.png",
-      "category": "prisharp",
-      "group": "brand",
-      "kind": "image",
-      "bytes": 76321,
-      "width": 1940,
-      "height": 768,
-      "duration": null,
-      "hash": "b5793fffad",
-      "added": "2026-12-13",
-      "thumb": "thumbs/prisharp/brand/prisharp-logo-on-light.b5793fffad.webp",
-      "url": "https://swipe.renildo.dev/prisharp/brand/prisharp-logo-on-light.png"
-    },
-    {
-      "path": "prisharp/brand/prisharp-mark-on-dark.svg",
-      "name": "prisharp-mark-on-dark.svg",
-      "category": "prisharp",
-      "group": "brand",
-      "kind": "vector",
-      "bytes": 354,
-      "width": 40,
-      "height": 48,
-      "duration": null,
-      "hash": "5419ceb691",
-      "added": "2026-12-13",
-      "thumb": null,
-      "url": "https://swipe.renildo.dev/prisharp/brand/prisharp-mark-on-dark.svg"
-    },
-    {
-      "path": "prisharp/brand/prisharp-mark-on-light.svg",
-      "name": "prisharp-mark-on-light.svg",
-      "category": "prisharp",
-      "group": "brand",
-      "kind": "vector",
-      "bytes": 354,
-      "width": 40,
-      "height": 48,
-      "duration": null,
-      "hash": "4c8d128b9f",
-      "added": "2026-12-13",
-      "thumb": null,
-      "url": "https://swipe.renildo.dev/prisharp/brand/prisharp-mark-on-light.svg"
     },
     {
       "path": "prisharp/copy-as-markdown.mp4",

@@ -49,11 +49,10 @@ const CATEGORIES = {
   },
   prisharp: {
     title: "Prisharp",
-    description: "Teardowns, sightings and launch videos for Prisharp, and its brand files.",
+    description: "Teardowns, sightings and launch videos for Prisharp.",
   },
 };
 const GROUPS = {
-  brand: "Brand",
   spotted: "Spotted",
   teardown: "Teardowns",
 };
@@ -270,9 +269,7 @@ const meta = (file) =>
     file.kind === "vector" ? "SVG" : `${file.width}×${file.height}`,
     file.duration ? formatDuration(file.duration) : null,
     formatBytes(file.bytes),
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  ].filter(Boolean);
 
 const count = (n, what) => `${n} ${what}${n === 1 ? "" : "s"}`;
 
@@ -287,11 +284,40 @@ const SECONDARY = `${KEY} bg:raised bs-o:key bc:rim c:label td:none h:bg:well`;
 const PRIMARY = `${KEY} bg:fill bc:edge c:on-fill bs-o:key-fill td:none h:o:90`;
 const ROUND = `${KEY} bg:raised bs-o:key bc:rim c:label h:bg:well br:9999`;
 
+// Icons from Tabler Icons (tabler.io/icons), the set renildo.dev uses, as
+// plain SVG: player-play-filled, chevron-left, chevron-right, link, check,
+// arrows-maximize, download and layout-grid.
 const icon = (paths, size = 18) =>
   `<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="d:b fs:0">${paths}</svg>`;
-const PLAY = `<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" class="d:b fs:0"><path d="M7 4v16l13-8z" /></svg>`;
+const play = (size) =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor" class="d:b fs:0"><path d="M6 4v16a1 1 0 0 0 1.524 .852l13 -8a1 1 0 0 0 0 -1.704l-13 -8a1 1 0 0 0 -1.524 .852z" /></svg>`;
 const PREV = icon('<path d="M15 6l-6 6l6 6" />');
 const NEXT = icon('<path d="M9 6l6 6l-6 6" />');
+const LINK = icon(
+  '<path d="M9 15l6 -6" /><path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" /><path d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463" />',
+);
+const CHECK_ICON = icon('<path d="M5 12l5 5l10 -10" />');
+const MAXIMIZE = icon(
+  '<path d="M16 4l4 0l0 4" /><path d="M14 10l6 -6" /><path d="M8 20l-4 0l0 -4" /><path d="M4 20l6 -6" /><path d="M16 20l4 0l0 -4" /><path d="M14 14l6 6" /><path d="M8 4l-4 0l0 4" /><path d="M4 4l6 6" />',
+);
+const DOWNLOAD = icon(
+  '<path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /><path d="M7 11l5 5l5 -5" /><path d="M12 4l0 12" />',
+);
+const GRID = icon(
+  '<path d="M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /><path d="M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /><path d="M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" /><path d="M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4" />',
+);
+
+// Each project's tab shows the project's own icon: tools/swipe/icons/<slug>.svg,
+// copied to swipe/assets/icons/ and loaded as an image, so its own styles stay
+// inside it.
+const projectIcon = (slug) =>
+  existsSync(join(HERE, "icons", `${slug}.svg`))
+    ? `<img src="/assets/icons/${slug}.svg" alt="" width="18" height="18" class="d:b fs:0" />`
+    : null;
+
+// The meta line: each fact in its own span, spaced apart instead of joined
+// by a separator.
+const facts = (parts) => parts.map((part) => `<span class="ws:nw">${esc(part)}</span>`).join("");
 
 // The files of a page, in the order the strip shows them: a category's loose
 // files first, then each of its groups.
@@ -307,15 +333,14 @@ const ordered = (list) => {
 // script fetches the image as it nears the screen.
 const thumb = (file, index) => {
   const src = file.thumb ?? file.path;
-  const whole = file.kind === "vector" || file.group === "brand";
-  const img = `<img src="/${esc(src)}" alt="" width="${file.width}" height="${file.height}" loading="lazy" decoding="async" class="p:a i:0 w:100% h:100% ${whole ? "of:sd" : "of:c"}" />`;
+  const img = `<img src="/${esc(src)}" alt="" width="${file.width}" height="${file.height}" loading="lazy" decoding="async" class="p:a i:0 w:100% h:100% of:sd" />`;
 
   return `
           <li class="fs:0">
-            <a href="/${esc(file.path)}" data-path="${esc(file.path)}" data-kind="${file.kind}" data-title="${esc(label(file))}" data-meta="${esc(`${file.path} · ${meta(file)}`)}" data-src="/${esc(src)}"aria-label="${esc(label(file))}"${index === 0 ? ' aria-current="true"' : ""} class="d:b p:r w:20 h:20 @sm:w:24 @sm:h:24 p:1 br:xl bw:1 bc:rim bg:raised bs-o:key current:bc:fill current:os:s current:ow:3 current:oc:focus/40 ${PRESS} ${FOCUS}">
-              <span class="d:b p:r w:100% h:100% o:h br:calc(0.4375rem) bg:well">
-                <skullet-reveal loading data-src="/${esc(src)}" data-width="${file.width}" data-height="${file.height}"${whole ? ' data-fit="whole"' : ""} class="d:b w:100% h:100%"><span skullet-block class="d:b w:100% ar:1/1"></span><noscript>${img}</noscript></skullet-reveal>
-                ${file.kind === "video" ? `<span aria-hidden="true" class="p:a b:1 r:1 d:f ai:c jc:c w:5 h:5 br:9999 bw:1 bc:rim bg:raised c:label">${PLAY.replace('width="22" height="22"', 'width="9" height="9"')}</span>` : ""}
+            <a href="/${esc(file.path)}" data-path="${esc(file.path)}" data-kind="${file.kind}" data-title="${esc(label(file))}" data-meta="${esc(JSON.stringify([file.path, ...meta(file)]))}" data-src="/${esc(src)}" aria-label="${esc(label(file))}"${index === 0 ? ' aria-current="true"' : ""} class="d:b p:r w:20 h:20 @sm:w:24 @sm:h:24 p:1 br:xl bw:1 bc:rim bg:raised bs-o:key current:bc:fill current:os:s current:ow:3 current:oc:focus/40 ${PRESS} ${FOCUS}">
+              <span class="d:b p:r w:100% h:100% o:h p:1 br:calc(0.4375rem) bg:well">
+                <skullet-reveal loading data-src="/${esc(src)}" data-width="${file.width}" data-height="${file.height}" class="d:b w:100% h:100%"><span skullet-block class="d:b w:100% ar:1/1"></span><noscript>${img}</noscript></skullet-reveal>
+                ${file.kind === "video" ? `<span aria-hidden="true" class="p:a b:1 r:1 d:f ai:c jc:c w:5 h:5 br:9999 bw:1 bc:rim bg:raised c:label">${play(9)}</span>` : ""}
               </span>
             </a>
           </li>`;
@@ -326,7 +351,8 @@ const page = ({ slug, title, description, list }) => {
   const tabs = [{ slug: "", title: "All" }, ...categories]
     .map((item) => {
       const current = item.slug === slug;
-      return `<a href="/${item.slug ? `${item.slug}/` : ""}"${current ? ' aria-current="page"' : ""} class="d:if ai:c h:8 px:3 br:lg bw:1 fs:sm fw:500 td:none ws:nw us:none ${PRESS} ${FOCUS} ${current ? "bg:raised bs-o:key bc:rim c:label" : "bc:transparent c:hint h:c:label"}">${esc(item.title)}</a>`;
+      const art = item.slug ? (projectIcon(item.slug) ?? esc(item.title[0])) : GRID;
+      return `<a href="/${item.slug ? `${item.slug}/` : ""}" aria-label="${esc(item.title)}" title="${esc(item.title)}"${current ? ' aria-current="page"' : ""} class="d:if ai:c jc:c w:9 h:9 br:lg bw:1 fs:sm fw:600 td:none us:none ${PRESS} ${FOCUS} ${current ? "bg:raised bs-o:key bc:rim c:label" : "bc:transparent c:hint o:70 h:o:100 h:c:label"}">${art}</a>`;
     })
     .join("\n          ");
   const crumbs = [
@@ -342,7 +368,7 @@ const page = ({ slug, title, description, list }) => {
     )
     .join("");
   const path = slug ? `/${slug}/` : "/";
-  const fullTitle = slug ? `${title} · swipe` : "swipe";
+  const fullTitle = slug ? `${title} / swipe` : "swipe";
 
   return `<!doctype html>
 <html lang="en" class="cs:ld">
@@ -382,26 +408,27 @@ const page = ({ slug, title, description, list }) => {
               <img src="/${esc(first.thumb ?? first.path)}" alt="${esc(label(first))}" width="${first.width}" height="${first.height}" fetchpriority="high" class="d:b max-w:100% max-h:100% w:auto h:auto of:sd br:md" />
             </div>
             <div data-play-wrap class="p:a l:50% t:50% ml:-8 mt:-8"${first.kind === "video" ? "" : " hidden"}>
-              <button type="button" data-play aria-label="Play" class="pe:auto ${ROUND} w:16 h:16">${PLAY}</button>
+              <button type="button" data-play aria-label="Play" class="pe:auto ${ROUND} w:16 h:16">${play(22)}</button>
             </div>
+            <span data-count class="p:a t:3 l:3 px:2 h:6 d:f ai:c br:9999 bw:1 bc:rim bg:raised fs:xs ff:m c:hint pe:none">1 / ${list.length}</span>
             <button type="button" data-prev aria-label="Previous file" aria-keyshortcuts="ArrowLeft" class="p:a l:2 t:50% mt:-6 ${ROUND} w:12 h:12 @sm:l:4">${PREV}</button>
             <button type="button" data-next aria-label="Next file" aria-keyshortcuts="ArrowRight" class="p:a r:2 t:50% mt:-6 ${ROUND} w:12 h:12 @sm:r:4">${NEXT}</button>
           </div>
           <div class="d:f fw:w ai:c g:2 px:2 pt:3 pb:1">
             <div class="f:1 min-w:48">
               <h2 data-title class="m:0 fs:md fw:600 c:label">${esc(label(first))}</h2>
-              <p class="m:0 fs:xs ff:m c:hint"><span data-meta>${esc(`${first.path} · ${meta(first)}`)}</span> · <span data-count>1 / ${list.length}</span></p>
+              <p data-meta class="d:f fw:w cg:3 m:0 fs:xs ff:m c:hint">${facts([first.path, ...meta(first)])}</p>
             </div>
             <div class="d:f g:2 w:100% @sm:w:auto">
-              <button type="button" data-copy class="f:1 @sm:f:none ${SECONDARY} ${TEXT_KEY}">Copy link</button>
-              <a data-open href="/${esc(first.path)}" target="_blank" rel="noopener" aria-label="Open full size" class="f:1 @sm:f:none ${SECONDARY} ${TEXT_KEY}">Open<span class="d:none @sm:d:i">full size</span></a>
-              <a data-download href="/${esc(first.path)}" download class="f:1 @sm:f:none ${PRIMARY} ${TEXT_KEY}">Download</a>
+              <button type="button" data-copy aria-label="Copy link" title="Copy link" class="${SECONDARY} w:9 h:9 br:lg"><span data-copy-idle>${LINK}</span><span data-copy-done hidden>${CHECK_ICON}</span></button>
+              <a data-open href="/${esc(first.path)}" target="_blank" rel="noopener" aria-label="Open full size" title="Open full size" class="${SECONDARY} w:9 h:9 br:lg">${MAXIMIZE}</a>
+              <a data-download href="/${esc(first.path)}" download class="f:1 @sm:f:none ${PRIMARY} ${TEXT_KEY}">${DOWNLOAD}Download</a>
             </div>
           </div>
         </section>
 
         <nav aria-label="Files">
-          <ul role="list" data-strip class="d:f g:3 m:0 mt:4 px:1 pt:2 pb:3 lst:none ox:auto">${list.map(thumb).join("")}
+          <ul role="list" data-strip class="d:f g:3 m:0 mt:2 mx:-2 p:2 pb:4 lst:none ox:auto">${list.map(thumb).join("")}
           </ul>
         </nav>
       </main>
@@ -409,6 +436,7 @@ const page = ({ slug, title, description, list }) => {
       <footer class="mt:8 fs:xs c:hint">
         <a href="/files.json" class="c:hint h:c:accent br:sm ${FOCUS}">files.json</a>
       </footer>
+
     </div>
   </body>
 </html>
@@ -491,6 +519,10 @@ write(
 `,
 );
 write(join(assets, "client.js"), readFileSync(join(HERE, "client.js")));
+for (const category of categories) {
+  const icon = join(HERE, "icons", `${category.slug}.svg`);
+  if (existsSync(icon)) write(join(assets, "icons", `${category.slug}.svg`), readFileSync(icon));
+}
 write(
   join(assets, "noscript.css"),
   "skullet-reveal[loading] { visibility: visible !important; }\n",
