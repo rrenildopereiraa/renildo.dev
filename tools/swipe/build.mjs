@@ -331,10 +331,7 @@ const card = (file) => {
               <skullet-reveal loading data-src="/${esc(src)}" data-width="${file.width}" data-height="${file.height}"${fit === "whole" ? ' data-fit="whole"' : ""} class="d:b w:100% h:100%"><span skullet-block class="d:b w:100% ar:1/1"></span><noscript>${img}</noscript></skullet-reveal>
               ${file.kind === "video" ? `<span aria-hidden="true" class="p:a b:2 r:2 ${BADGE}">${formatDuration(file.duration ?? 0)}</span>` : ""}
             </span>
-            <span class="d:b px:2 pt:2 pb:1">
-              <span class="d:b fs:sm fw:500 c:label ws:nw o:h to:e">${esc(label(file))}</span>
-              <span class="d:b fs:xs c:hint ff:m ws:nw o:h to:e">${esc(meta(file))}</span>
-            </span>
+            <span class="d:b px:2 pt:2 pb:1 fs:sm fw:500 c:label ws:nw o:h to:e">${esc(label(file))}</span>
           </a>
         </li>`;
 };
@@ -362,19 +359,20 @@ const section = (category, { linked }) => {
     : esc(category.title);
 
   return `
-    <section data-section aria-labelledby="${category.slug}" class="mt:10">
-      <div class="d:f ai:c g:3 mb:4">
-        <h2 id="${category.slug}" class="m:0 fs:lg fw:600 c:label">${heading}</h2>
-        <span class="${BADGE}">${category.files.length}</span>
-      </div>
+    <section data-section${linked ? ` aria-labelledby="${category.slug}"` : ""} class="mt:10">
+      ${
+        // On a category's own page the breadcrumb already names it.
+        linked
+          ? `<h2 id="${category.slug}" class="mt:0 mb:4 fs:lg fw:600 c:label">${heading}</h2>`
+          : ""
+      }
       ${loose.length ? grid(loose) : ""}
       ${named
         .map(
           (group) => `
       <div data-section class="mt:8">
         <div class="d:f ai:c g:2 mb:3">
-          <h3 id="${category.slug}-${group.slug}" class="m:0 fs:xs fw:500 c:hint tt:u ls:4">${esc(group.title)}</h3>
-          <span class="${BADGE}">${group.files.length}</span>
+          <h3 id="${category.slug}-${group.slug}" class="m:0 fs:sm fw:500 c:hint">${esc(group.title)}</h3>
         </div>
         ${grid(group.files)}
       </div>`,
@@ -387,18 +385,8 @@ const page = ({ slug, title, description, sections }) => {
   const tabs = [{ slug: "", title: "All", files }, ...categories]
     .map((item) => {
       const current = item.slug === slug;
-      return `<a href="/${item.slug ? `${item.slug}/` : ""}"${current ? ' aria-current="page"' : ""} class="d:if ai:c g:2 h:8 px:3 br:lg bw:1 fs:sm fw:500 td:none ws:nw us:none ${PRESS} ${FOCUS} ${current ? "bg:raised bs-o:key bc:rim c:label" : "bc:transparent c:hint h:c:label"}">${esc(item.title)}<span class="fs:xs ff:m fw:400 c:hint">${item.files.length}</span></a>`;
+      return `<a href="/${item.slug ? `${item.slug}/` : ""}"${current ? ' aria-current="page"' : ""} class="d:if ai:c g:2 h:8 px:3 br:lg bw:1 fs:sm fw:500 td:none ws:nw us:none ${PRESS} ${FOCUS} ${current ? "bg:raised bs-o:key bc:rim c:label" : "bc:transparent c:hint h:c:label"}">${esc(item.title)}</a>`;
     })
-    .join("\n            ");
-  const types = [
-    ["all", "All"],
-    ["image", "Images"],
-    ["video", "Videos"],
-  ]
-    .map(
-      ([value, text]) =>
-        `<button type="button" data-type="${value}" aria-pressed="${value === "all"}" class="p:r zi:10 h:8 px:3 br:lg bw:0 bg:transparent fs:sm fw:500 us:none c:p c:hint h:c:label pressed:c:label ${PRESS} ${FOCUS}">${text}</button>`,
-    )
     .join("\n            ");
   const crumbs = [
     { href: "https://renildo.dev", text: "renildo.dev" },
@@ -442,29 +430,22 @@ const page = ({ slug, title, description, sections }) => {
         <ol class="d:f fw:w ai:c g:2 m:0 p:0 lst:none fs:sm ff:m">${breadcrumb}</ol>
       </nav>
 
-      <div class="d:f fw:w ai:c g:3 mt:6">
+      <div class="d:f fw:w ai:c jc:sb g:3 mt:6">
         <nav aria-label="Categories" class="d:f p:1 g:1 br:xl bg:well bs-o:sunk ox:auto max-w:100%">
             ${tabs}
         </nav>
-        <div role="group" aria-label="Type" data-types class="p:r d:f p:1 g:1 br:xl bg:well bs-o:sunk">
-            <span aria-hidden="true" data-key class="p:a l:0 t:0 zi:0 o:0 bg:raised bs-o:key bw:1 bc:rim br:lg"></span>
-            ${types}
-        </div>
-        <label class="d:f ai:c g:2 f:1 min-w:48 max-w:80 h:10 px:3 br:lg bw:1 bc:rim bg:field bs-o:sunk ${FOCUS_WITHIN}">
+        <label class="d:f ai:c g:2 w:100% @sm:w:64 h:10 px:3 br:lg bw:1 bc:rim bg:field bs-o:sunk ${FOCUS_WITHIN}">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="d:b fs:0 c:hint"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg>
-          <input type="search" data-search-input aria-label="Search files" placeholder="Search ${files.length} files" autocomplete="off" class="w:100% bw:0 bg:transparent fs:md @sm:fs:sm c:label os:none p::c:hint" />
-          <kbd aria-hidden="true" class="${BADGE} @pc:d:none">/</kbd>
+          <input type="search" data-search-input aria-label="Search files" placeholder="Search" autocomplete="off" class="w:100% bw:0 bg:transparent fs:md @sm:fs:sm c:label os:none p::c:hint" />
         </label>
-        <p data-status aria-live="polite" class="m:0 fs:xs ff:m c:hint"></p>
       </div>
 
       <main id="files">${sections}
         <p data-empty hidden class="mt:10 p:6 br:xl bg:well bs-o:sunk fs:sm c:hint ta:c">No file matches that search.</p>
       </main>
 
-      <footer class="mt:16 d:f fw:w ai:c jc:sb g:3 fs:xs ff:m c:hint">
-        <span>Free to link: ${SITE}/&lt;path&gt;</span>
-        <a href="/files.json" class="${SECONDARY} ${TEXT_KEY}">files.json</a>
+      <footer class="mt:16 fs:xs c:hint">
+        <a href="/files.json" class="c:hint h:c:accent br:sm ${FOCUS}">files.json</a>
       </footer>
     </div>
 

@@ -53,45 +53,18 @@ import("./skullet-element.mjs").then(
 
 // --- Filters ----------------------------------------------------------------
 
-// The type toggles share one raised key that slides under the pressed one,
-// as the ToggleGroup in src/components/ui does.
-const key = $("[data-key]");
-let keyReady = false;
-function slideKey() {
-  const pressed = $("[data-types] [aria-pressed=true]");
-  if (!pressed) return;
-  Object.assign(key.style, {
-    translate: `${pressed.offsetLeft}px ${pressed.offsetTop}px`,
-    width: `${pressed.offsetWidth}px`,
-    height: `${pressed.offsetHeight}px`,
-  });
-  key.classList.replace("o:0", "o:100");
-  if (!keyReady) {
-    keyReady = true;
-    requestAnimationFrame(() =>
-      key.classList.add("tp:a", "tdu:300", "ttf:out-quart", "@prm:tp:none"),
-    );
-  }
-}
-new ResizeObserver(slideKey).observe($("[data-types]"));
-
 const cards = $$("[data-file]");
-const typeButtons = $$("[data-type]");
 const search = $("[data-search-input]");
-const status = $("[data-status]");
 const empty = $("[data-empty]");
 const viewer = $("[data-viewer]");
-const params = new URLSearchParams(location.search);
-let type = ["image", "video"].includes(params.get("type")) ? params.get("type") : "all";
-search.value = params.get("q") ?? "";
+search.value = new URLSearchParams(location.search).get("q") ?? "";
 
+// Search matches the file's path and name, so "mp4" or "brand" work too.
 function filter() {
   const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
   let shown = 0;
   for (const card of cards) {
-    const match =
-      (type === "all" || card.dataset.kind === type) &&
-      words.every((word) => card.dataset.search.includes(word));
+    const match = words.every((word) => card.dataset.search.includes(word));
     card.hidden = !match;
     if (match) shown++;
   }
@@ -99,30 +72,12 @@ function filter() {
   for (const section of $$("[data-section]").reverse()) {
     section.hidden = !$$("[data-file]", section).some((card) => !card.hidden);
   }
-  for (const button of typeButtons) {
-    button.setAttribute("aria-pressed", String(button.dataset.type === type));
-  }
-  slideKey();
   empty.hidden = shown > 0;
-  status.textContent = shown === cards.length ? "" : `${shown} of ${cards.length}`;
 
-  const next = new URLSearchParams();
-  if (type !== "all") next.set("type", type);
-  if (search.value) next.set("q", search.value);
-  const query = next.toString();
-  history.replaceState(
-    history.state,
-    "",
-    `${location.pathname}${query ? `?${query}` : ""}${location.hash}`,
-  );
+  const query = search.value ? `?${new URLSearchParams({ q: search.value })}` : "";
+  history.replaceState(history.state, "", `${location.pathname}${query}${location.hash}`);
 }
 
-for (const button of typeButtons) {
-  button.addEventListener("click", () => {
-    type = button.dataset.type;
-    filter();
-  });
-}
 search.addEventListener("input", filter);
 document.addEventListener("keydown", (event) => {
   if (event.key === "/" && document.activeElement !== search && !viewer.open) {
@@ -240,7 +195,6 @@ const hashPath = decodeURIComponent(location.hash.slice(1));
 const linked = hashPath && $(`a[data-path="${CSS.escape(hashPath)}"]`);
 if (linked) {
   if (linked.closest("[data-file]").hidden) {
-    type = "all";
     search.value = "";
     filter();
   }
