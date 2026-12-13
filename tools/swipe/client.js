@@ -1,4 +1,5 @@
-// The gallery's behaviour: skeletons while thumbnails load, filters, and the viewer.
+// The gallery's behaviour: skeletons while thumbnails load, and the stage, which
+// shows one file at a time with prev and next keys and a strip to pick from.
 // Every class this file adds is written out whole, so Stylecent finds it.
 
 const SITE = "https://swipe.renildo.dev";
@@ -7,7 +8,7 @@ const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 // --- Skeletons --------------------------------------------------------------
 // Each thumbnail starts as a <skullet-reveal loading> around a block the size
-// of the card, so skullet draws a skeleton there. The image is fetched as it
+// of its tile, so skullet draws a skeleton there. The image is fetched as it
 // nears the screen and shown once decoded, so it never paints in halves.
 
 const thumbnail = (el) => {
@@ -36,7 +37,7 @@ import("./skullet-element.mjs").then(
           reveal(entry.target);
         }
       },
-      { rootMargin: "600px 0px" },
+      { rootMargin: "0px 600px" },
     );
     for (const el of $$("skullet-reveal[data-src]")) io.observe(el);
   },
@@ -51,152 +52,137 @@ import("./skullet-element.mjs").then(
   },
 );
 
-// --- Filters ----------------------------------------------------------------
+// --- Stage ------------------------------------------------------------------
 
-const cards = $$("[data-file]");
-const search = $("[data-search-input]");
-const empty = $("[data-empty]");
-const viewer = $("[data-viewer]");
-search.value = new URLSearchParams(location.search).get("q") ?? "";
-
-// Search matches the file's path and name, so "mp4" or "brand" work too.
-function filter() {
-  const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-  let shown = 0;
-  for (const card of cards) {
-    const match = words.every((word) => card.dataset.search.includes(word));
-    card.hidden = !match;
-    if (match) shown++;
-  }
-  // A section, or a group in one, with nothing left in it goes too.
-  for (const section of $$("[data-section]").reverse()) {
-    section.hidden = !$$("[data-file]", section).some((card) => !card.hidden);
-  }
-  empty.hidden = shown > 0;
-
-  const query = search.value ? `?${new URLSearchParams({ q: search.value })}` : "";
-  history.replaceState(history.state, "", `${location.pathname}${query}${location.hash}`);
-}
-
-search.addEventListener("input", filter);
-document.addEventListener("keydown", (event) => {
-  if (event.key === "/" && document.activeElement !== search && !viewer.open) {
-    event.preventDefault();
-    search.focus();
-  }
-});
-filter();
-
-// --- Hover previews ---------------------------------------------------------
-// A video card plays a small, silent clip while hovered: never the full file.
-
-const canPreview = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)");
-for (const link of $$("a[data-clip]")) {
-  let video = null;
-  link.addEventListener("pointerenter", () => {
-    if (!canPreview.matches || video) return;
-    video = document.createElement("video");
-    Object.assign(video, { src: link.dataset.clip, muted: true, loop: true, playsInline: true });
-    video.className = "p:a i:0 w:100% h:100% of:c o:0 tp:o tdu:200";
-    video.addEventListener("playing", () => video?.classList.replace("o:0", "o:100"), {
-      once: true,
-    });
-    link.firstElementChild.append(video);
-    video.play().catch(() => {});
-  });
-  link.addEventListener("pointerleave", () => {
-    video?.remove();
-    video = null;
-  });
-}
-
-// --- Viewer -----------------------------------------------------------------
-
-const media = $("[data-viewer-media]");
-const title = $("[data-viewer-title]");
-const meta = $("[data-viewer-meta]");
+const links = $$("[data-strip] a[data-path]");
+const stage = $("[data-stage]");
+const media = $("[data-stage-media]");
+const play = $("[data-play]");
+const playWrap = $("[data-play-wrap]");
+const title = $("[data-title]");
+const meta = $("[data-meta]");
+const counter = $("[data-count]");
 const copy = $("[data-copy]");
+const open = $("[data-open]");
 const download = $("[data-download]");
-let current = -1;
+const MEDIA = "d:b max-w:100% max-h:100% w:auto h:auto of:sd br:md";
+let current = 0;
 
-const visibleLinks = () => cards.filter((card) => !card.hidden).map((card) => $("a", card));
+// The thumbnail shows at once; the original replaces it once it has decoded,
+// unless another file was picked in the meantime.
+function picture(link) {
+  const small = new Image();
+  small.src = link.dataset.src;
+  small.alt = link.dataset.title;
+  small.className = MEDIA;
+  media.replaceChildren(small);
 
-function show(link) {
-  const links = visibleLinks();
-  current = links.indexOf(link);
+  if (link.dataset.kind === "video" || link.dataset.src === `/${link.dataset.path}`) return;
+  const full = new Image();
+  full.src = `/${link.dataset.path}`;
+  full.alt = link.dataset.title;
+  full.className = MEDIA;
+  full.decode().then(
+    () => links[current] === link && media.replaceChildren(full),
+    () => {},
+  );
+}
+
+// Fetch the neighbours' originals early, so stepping feels instant.
+function preload(index) {
+  for (const by of [1, -1]) {
+    const link = links[(index + by + links.length) % links.length];
+    if (link.dataset.kind !== "video") new Image().src = `/${link.dataset.path}`;
+  }
+}
+
+function show(index, { focus = false } = {}) {
+  current = (index + links.length) % links.length;
+  const link = links[current];
   const { path, kind } = link.dataset;
 
-  let el;
-  if (kind === "video") {
-    el = document.createElement("video");
-    Object.assign(el, {
-      src: `/${path}`,
-      controls: true,
-      autoplay: true,
-      muted: true,
-      loop: true,
-      playsInline: true,
-    });
-    if (link.dataset.thumb) el.poster = link.dataset.thumb;
-  } else {
-    el = document.createElement("img");
-    el.src = `/${path}`;
-    el.alt = link.dataset.title;
-    el.decoding = "async";
-  }
-  el.className = "d:b max-w:100% max-h:100% of:sd br:xl bw:1 bc:line bs-o:pop";
-  media.replaceChildren(el);
+  for (const other of links) other.removeAttribute("aria-current");
+  link.setAttribute("aria-current", "true");
+  link.scrollIntoView({ block: "nearest", inline: "nearest" });
+  if (focus) link.focus({ preventScroll: true });
 
+  picture(link);
+  playWrap.hidden = kind !== "video";
   title.textContent = link.dataset.title;
-  meta.textContent = `${path} · ${link.dataset.meta}`;
+  meta.textContent = link.dataset.meta;
+  counter.textContent = `${current + 1} / ${links.length}`;
+  open.href = `/${path}`;
   download.href = `/${path}`;
   copy.textContent = "Copy link";
-  $("[data-prev]").hidden = links.length < 2;
-  $("[data-next]").hidden = links.length < 2;
 
   history.replaceState(history.state, "", `${location.pathname}${location.search}#${path}`);
-  if (!viewer.open) viewer.showModal();
+  preload(current);
 }
 
-function step(by) {
-  const links = visibleLinks();
-  if (links.length) show(links[(current + by + links.length) % links.length]);
+play.addEventListener("click", () => {
+  const link = links[current];
+  const video = document.createElement("video");
+  Object.assign(video, {
+    src: `/${link.dataset.path}`,
+    poster: link.dataset.src,
+    controls: true,
+    autoplay: true,
+    playsInline: true,
+  });
+  video.className = MEDIA;
+  media.replaceChildren(video);
+  playWrap.hidden = true;
+  video.focus();
+});
+
+$("[data-prev]").addEventListener("click", () => show(current - 1));
+$("[data-next]").addEventListener("click", () => show(current + 1));
+
+// The strip's links put their file on the stage; a modified click still opens
+// the raw file, as a link would.
+for (const [index, link] of links.entries()) {
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    show(index);
+  });
 }
 
-document.addEventListener("click", (event) => {
-  const link = event.target.closest?.("a[data-path]");
-  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+// Arrow keys step through the files, unless a video has the keys. Focus in the
+// strip moves along with the selection.
+document.addEventListener("keydown", (event) => {
+  if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  if (event.target.closest?.("video")) return;
+  const by = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  if (!by) return;
   event.preventDefault();
-  show(link);
+  show(current + by, { focus: links.includes(document.activeElement) });
 });
-$("[data-prev]").addEventListener("click", () => step(-1));
-$("[data-next]").addEventListener("click", () => step(1));
-$("[data-close]").addEventListener("click", () => viewer.close());
-viewer.addEventListener("keydown", (event) => {
-  if (event.key === "ArrowLeft") step(-1);
-  if (event.key === "ArrowRight") step(1);
+
+// A horizontal swipe on the stage steps too, on touch screens.
+let start = null;
+stage.addEventListener("pointerdown", (event) => {
+  if (event.pointerType !== "mouse") start = { x: event.clientX, y: event.clientY };
 });
-viewer.addEventListener("close", () => {
-  media.replaceChildren();
-  history.replaceState(history.state, "", `${location.pathname}${location.search}`);
-  visibleLinks()[current]?.focus();
+stage.addEventListener("pointerup", (event) => {
+  if (!start) return;
+  const dx = event.clientX - start.x;
+  const dy = event.clientY - start.y;
+  start = null;
+  if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) show(current + (dx < 0 ? 1 : -1));
 });
+stage.addEventListener("pointercancel", () => (start = null));
+
 copy.addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText(`${SITE}${download.getAttribute("href")}`);
+    await navigator.clipboard.writeText(`${SITE}/${links[current].dataset.path}`);
     copy.textContent = "Copied";
   } catch {
     copy.textContent = "Couldn't copy";
   }
 });
 
-// A link to #<path> opens that file.
+// A link to #<path> opens on that file.
 const hashPath = decodeURIComponent(location.hash.slice(1));
-const linked = hashPath && $(`a[data-path="${CSS.escape(hashPath)}"]`);
-if (linked) {
-  if (linked.closest("[data-file]").hidden) {
-    search.value = "";
-    filter();
-  }
-  show(linked);
-}
+const linked = links.findIndex((link) => link.dataset.path === hashPath);
+show(Math.max(linked, 0));

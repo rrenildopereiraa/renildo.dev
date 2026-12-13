@@ -7,7 +7,7 @@ export default {
   safelist: ["cs:ld"],
   theme: {
     colors: site.theme.colors,
-    states: { pressed: "[aria-pressed=true]" },
+    states: { pressed: "[aria-pressed=true]", current: "[aria-current=true]" },
     easings: site.theme.easings,
     boxShadow: site.theme.boxShadow,
     keyframes: { reveal: site.theme.keyframes.reveal },

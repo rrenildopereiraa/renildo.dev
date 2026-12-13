@@ -1,7 +1,7 @@
 // Builds the gallery of swipe.renildo.dev from the files in swipe/:
 // - swipe/files.json, the list of every file, with its size, dimensions and date
 // - swipe/index.html, every file on one page, and swipe/<category>/index.html for each folder
-// - swipe/thumbs/, a small WebP of every image and video, and a short clip of every video
+// - swipe/thumbs/, a small WebP of every image and video
 // - swipe/assets/, the page script and skullet, copied from node_modules
 // - swipe/vercel.json, the cache headers
 //
@@ -59,7 +59,6 @@ const GROUPS = {
 };
 
 const THUMB_WIDTH = 640;
-const CLIP_WIDTH = 480;
 
 // ---------------------------------------------------------------------------
 
@@ -141,28 +140,6 @@ const makeThumb = (src, out, kind, duration) => {
   }
 };
 
-const makeClip = (src, out) =>
-  ffmpeg([
-    "-i",
-    src,
-    "-t",
-    "12",
-    "-an",
-    "-vf",
-    `scale='min(${CLIP_WIDTH},iw)':-2,fps=30`,
-    "-c:v",
-    "libx264",
-    "-preset",
-    "slow",
-    "-crf",
-    "30",
-    "-pix_fmt",
-    "yuv420p",
-    "-movflags",
-    "+faststart",
-    out,
-  ]);
-
 // ---------------------------------------------------------------------------
 
 const manifestPath = join(ROOT, "files.json");
@@ -187,7 +164,6 @@ const files = walk(ROOT)
 
     const stem = path.slice(0, -extname(path).length);
     const thumb = kind === "vector" ? null : `thumbs/${stem}.${hash}.webp`;
-    const clip = kind === "video" ? `thumbs/${stem}.${hash}.mp4` : null;
 
     // The folder is the category; a subfolder or a name prefix the page knows is the group.
     const prefix = name.split("-")[0];
@@ -206,20 +182,18 @@ const files = walk(ROOT)
       hash,
       added: known?.added ?? today,
       thumb,
-      clip,
     };
   })
   .sort((a, b) => b.added.localeCompare(a.added) || a.path.localeCompare(b.path));
 
 // Thumbs are named by content hash, so a changed file gets a new one and the old one goes.
-const wanted = new Set(files.flatMap((file) => [file.thumb, file.clip].filter(Boolean)));
+const wanted = new Set(files.map((file) => file.thumb).filter(Boolean));
 for (const file of files) {
   for (const [out, make] of [
     [
       file.thumb,
       () => makeThumb(join(ROOT, file.path), join(ROOT, file.thumb), file.kind, file.duration),
     ],
-    [file.clip, () => makeClip(join(ROOT, file.path), join(ROOT, file.clip))],
   ]) {
     if (!out || existsSync(join(ROOT, out))) continue;
     if (CHECK) stale.push(out);
@@ -304,90 +278,57 @@ const count = (n, what) => `${n} ${what}${n === 1 ? "" : "s"}`;
 
 // The tactile language of src/components/ui: controls are raised keys
 // (bg:raised bs-o:key) that sit in sunk wells (bg:well bs-o:sunk), and shrink
-// a little while pressed. Cards are raised too, their thumbnail set into a well.
+// a little while pressed. The stage is raised too, its file set into a well.
 const FOCUS = "ow:0 oc:focus/40 fv:os:s fv:ow:3 fv:oo:0 fv:bc:focus";
-const FOCUS_WITHIN = "ow:0 oc:focus/40 fw:os:s fw:ow:3 fw:oo:0 fw:bc:focus";
 const PRESS = "tdu:150 ttf:out-quart a:s:98 wc:s @prm:tp:none @prm:a:s:100";
 const KEY = `d:if ai:c jc:c g:2 bw:1 fw:500 us:none c:p fs:sm ${PRESS} ${FOCUS}`;
-const TEXT_KEY = "h:8 px:3 br:lg";
+const TEXT_KEY = "h:9 px:4 br:lg";
 const SECONDARY = `${KEY} bg:raised bs-o:key bc:rim c:label td:none h:bg:well`;
 const PRIMARY = `${KEY} bg:fill bc:edge c:on-fill bs-o:key-fill td:none h:o:90`;
-const BADGE = "d:if ai:c px:2 br:9999 bw:1 bc:rim bg:chip bs-o:key fs:xs lh:4 ff:m c:label";
+const ROUND = `${KEY} bg:raised bs-o:key bc:rim c:label h:bg:well br:9999`;
 
-// One card. Its link opens the raw file, so the page works without JavaScript;
-// with it, the link opens the viewer instead. The thumbnail starts as a block
-// the size of the card, which skullet draws as a skeleton; the script fetches
-// the image as it nears the screen. Without JavaScript, <noscript> shows it.
-const card = (file) => {
+const icon = (paths, size = 18) =>
+  `<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="d:b fs:0">${paths}</svg>`;
+const PLAY = `<svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" class="d:b fs:0"><path d="M7 4v16l13-8z" /></svg>`;
+const PREV = icon('<path d="M15 6l-6 6l6 6" />');
+const NEXT = icon('<path d="M9 6l6 6l-6 6" />');
+
+// The files of a page, in the order the strip shows them: a category's loose
+// files first, then each of its groups.
+const ordered = (list) => {
+  const loose = list.filter((file) => !file.group);
+  const groups = [...new Set(list.map((file) => file.group).filter(Boolean))];
+  return [...loose, ...groups.flatMap((group) => list.filter((file) => file.group === group))];
+};
+
+// One thumbnail in the strip. Its link opens the raw file, so the page works
+// without JavaScript; with it, the link puts the file on the stage. The
+// thumbnail starts as a block, which skullet draws as a skeleton, and the
+// script fetches the image as it nears the screen.
+const thumb = (file, index) => {
   const src = file.thumb ?? file.path;
-  // Logos and marks are shown whole; everything else fills its square.
-  const fit = file.kind === "vector" || file.group === "brand" ? "whole" : "fill";
-  const img = `<img src="/${esc(src)}" alt="" width="${file.width}" height="${file.height}" loading="lazy" decoding="async" class="p:a i:0 w:100% h:100% ${fit === "whole" ? "of:sd" : "of:c"}" />`;
+  const whole = file.kind === "vector" || file.group === "brand";
+  const img = `<img src="/${esc(src)}" alt="" width="${file.width}" height="${file.height}" loading="lazy" decoding="async" class="p:a i:0 w:100% h:100% ${whole ? "of:sd" : "of:c"}" />`;
 
   return `
-        <li data-file data-kind="${file.kind === "video" ? "video" : "image"}" data-search="${esc(`${file.path} ${label(file)}`.toLowerCase())}">
-          <a href="/${esc(file.path)}" data-path="${esc(file.path)}" data-kind="${file.kind}" data-title="${esc(label(file))}" data-meta="${esc(meta(file))}"${file.thumb ? ` data-thumb="/${esc(file.thumb)}"` : ""}${file.clip ? ` data-clip="/${esc(file.clip)}"` : ""} class="d:b p:1 br:xl bw:1 bc:line bg:raised bs-o:key c:label td:none tp:a h:bs-o:pop ${PRESS} ${FOCUS}">
-            <span class="d:b p:r ar:1/1 o:h br:calc(0.4375rem) bg:well bs-o:sunk">
-              <skullet-reveal loading data-src="/${esc(src)}" data-width="${file.width}" data-height="${file.height}"${fit === "whole" ? ' data-fit="whole"' : ""} class="d:b w:100% h:100%"><span skullet-block class="d:b w:100% ar:1/1"></span><noscript>${img}</noscript></skullet-reveal>
-              ${file.kind === "video" ? `<span aria-hidden="true" class="p:a b:2 r:2 ${BADGE}">${formatDuration(file.duration ?? 0)}</span>` : ""}
-            </span>
-            <span class="d:b px:2 pt:2 pb:1 fs:sm fw:500 c:label ws:nw o:h to:e">${esc(label(file))}</span>
-          </a>
-        </li>`;
+          <li class="fs:0">
+            <a href="/${esc(file.path)}" data-path="${esc(file.path)}" data-kind="${file.kind}" data-title="${esc(label(file))}" data-meta="${esc(`${file.path} · ${meta(file)}`)}" data-src="/${esc(src)}"aria-label="${esc(label(file))}"${index === 0 ? ' aria-current="true"' : ""} class="d:b p:r w:20 h:20 @sm:w:24 @sm:h:24 p:1 br:xl bw:1 bc:rim bg:raised bs-o:key current:bc:fill current:os:s current:ow:3 current:oc:focus/40 ${PRESS} ${FOCUS}">
+              <span class="d:b p:r w:100% h:100% o:h br:calc(0.4375rem) bg:well">
+                <skullet-reveal loading data-src="/${esc(src)}" data-width="${file.width}" data-height="${file.height}"${whole ? ' data-fit="whole"' : ""} class="d:b w:100% h:100%"><span skullet-block class="d:b w:100% ar:1/1"></span><noscript>${img}</noscript></skullet-reveal>
+                ${file.kind === "video" ? `<span aria-hidden="true" class="p:a b:1 r:1 d:f ai:c jc:c w:5 h:5 br:9999 bw:1 bc:rim bg:raised c:label">${PLAY.replace('width="22" height="22"', 'width="9" height="9"')}</span>` : ""}
+              </span>
+            </a>
+          </li>`;
 };
 
-const grid = (list) => `
-      <ul role="list" class="d:g gtc:2 @md:gtc:3 @lg:gtc:4 g:3 @sm:g:4 m:0 p:0 lst:none">${list.map(card).join("")}
-      </ul>`;
-
-const groupsOf = (category) => {
-  const loose = category.files.filter((file) => !file.group);
-  const named = [...new Set(category.files.map((file) => file.group).filter(Boolean))].map(
-    (slug) => ({
-      slug,
-      title: GROUPS[slug] ?? slug,
-      files: category.files.filter((file) => file.group === slug),
-    }),
-  );
-  return { loose, named };
-};
-
-const section = (category, { linked }) => {
-  const { loose, named } = groupsOf(category);
-  const heading = linked
-    ? `<a href="/${category.slug}/" class="c:label td:none h:c:accent">${esc(category.title)}</a>`
-    : esc(category.title);
-
-  return `
-    <section data-section${linked ? ` aria-labelledby="${category.slug}"` : ""} class="mt:10">
-      ${
-        // On a category's own page the breadcrumb already names it.
-        linked
-          ? `<h2 id="${category.slug}" class="mt:0 mb:4 fs:lg fw:600 c:label">${heading}</h2>`
-          : ""
-      }
-      ${loose.length ? grid(loose) : ""}
-      ${named
-        .map(
-          (group) => `
-      <div data-section class="mt:8">
-        <div class="d:f ai:c g:2 mb:3">
-          <h3 id="${category.slug}-${group.slug}" class="m:0 fs:sm fw:500 c:hint">${esc(group.title)}</h3>
-        </div>
-        ${grid(group.files)}
-      </div>`,
-        )
-        .join("")}
-    </section>`;
-};
-
-const page = ({ slug, title, description, sections }) => {
-  const tabs = [{ slug: "", title: "All", files }, ...categories]
+const page = ({ slug, title, description, list }) => {
+  const first = list[0];
+  const tabs = [{ slug: "", title: "All" }, ...categories]
     .map((item) => {
       const current = item.slug === slug;
-      return `<a href="/${item.slug ? `${item.slug}/` : ""}"${current ? ' aria-current="page"' : ""} class="d:if ai:c g:2 h:8 px:3 br:lg bw:1 fs:sm fw:500 td:none ws:nw us:none ${PRESS} ${FOCUS} ${current ? "bg:raised bs-o:key bc:rim c:label" : "bc:transparent c:hint h:c:label"}">${esc(item.title)}</a>`;
+      return `<a href="/${item.slug ? `${item.slug}/` : ""}"${current ? ' aria-current="page"' : ""} class="d:if ai:c h:8 px:3 br:lg bw:1 fs:sm fw:500 td:none ws:nw us:none ${PRESS} ${FOCUS} ${current ? "bg:raised bs-o:key bc:rim c:label" : "bc:transparent c:hint h:c:label"}">${esc(item.title)}</a>`;
     })
-    .join("\n            ");
+    .join("\n          ");
   const crumbs = [
     { href: "https://renildo.dev", text: "renildo.dev" },
     { href: "/", text: "swipe" },
@@ -424,63 +365,64 @@ const page = ({ slug, title, description, sections }) => {
     <noscript><link rel="stylesheet" href="/assets/noscript.css" /></noscript>
   </head>
   <body class="m:0 bg:page c:label ff:d lh:4">
-    <a href="#files" class="p:a l:4 t:-12 f:t:4 zi:30 ${PRIMARY} ${TEXT_KEY}">Skip to the files</a>
-    <div class="mx:auto max-w:300 px:4 pb:24 @sm:px:8">
-      <nav aria-label="Breadcrumb" class="pt:8 @sm:pt:12">
-        <ol class="d:f fw:w ai:c g:2 m:0 p:0 lst:none fs:sm ff:m">${breadcrumb}</ol>
-      </nav>
-
-      <div class="d:f fw:w ai:c jc:sb g:3 mt:6">
-        <nav aria-label="Categories" class="d:f p:1 g:1 br:xl bg:well bs-o:sunk ox:auto max-w:100%">
-            ${tabs}
+    <div class="mx:auto max-w:280 px:4 pt:6 pb:16 @sm:px:8 @sm:pt:10">
+      <div class="d:f fw:w ai:c jc:sb g:3">
+        <nav aria-label="Breadcrumb">
+          <ol class="d:f fw:w ai:c g:2 m:0 p:0 lst:none fs:sm ff:m">${breadcrumb}</ol>
         </nav>
-        <label class="d:f ai:c g:2 w:100% @sm:w:64 h:10 px:3 br:lg bw:1 bc:rim bg:field bs-o:sunk ${FOCUS_WITHIN}">
-          <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="d:b fs:0 c:hint"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg>
-          <input type="search" data-search-input aria-label="Search files" placeholder="Search" autocomplete="off" class="w:100% bw:0 bg:transparent fs:md @sm:fs:sm c:label os:none p::c:hint" />
-        </label>
+        <nav aria-label="Categories" class="d:f p:1 g:1 br:xl bg:well bs-o:sunk ox:auto max-w:100%">
+          ${tabs}
+        </nav>
       </div>
 
-      <main id="files">${sections}
-        <p data-empty hidden class="mt:10 p:6 br:xl bg:well bs-o:sunk fs:sm c:hint ta:c">No file matches that search.</p>
+      <main class="mt:5">
+        <section aria-label="Selected file" class="p:2 br:xxl bw:1 bc:line bg:raised bs-o:pop">
+          <div data-stage class="p:r h:88 @sm:h:120 @lg:h:140 o:h br:xl bg:well bs-o:sunk us:none">
+            <div data-stage-media class="p:a i:0 d:f ai:c jc:c p:3 @sm:p:5">
+              <img src="/${esc(first.thumb ?? first.path)}" alt="${esc(label(first))}" width="${first.width}" height="${first.height}" fetchpriority="high" class="d:b max-w:100% max-h:100% w:auto h:auto of:sd br:md" />
+            </div>
+            <div data-play-wrap class="p:a l:50% t:50% ml:-8 mt:-8"${first.kind === "video" ? "" : " hidden"}>
+              <button type="button" data-play aria-label="Play" class="pe:auto ${ROUND} w:16 h:16">${PLAY}</button>
+            </div>
+            <button type="button" data-prev aria-label="Previous file" aria-keyshortcuts="ArrowLeft" class="p:a l:2 t:50% mt:-6 ${ROUND} w:12 h:12 @sm:l:4">${PREV}</button>
+            <button type="button" data-next aria-label="Next file" aria-keyshortcuts="ArrowRight" class="p:a r:2 t:50% mt:-6 ${ROUND} w:12 h:12 @sm:r:4">${NEXT}</button>
+          </div>
+          <div class="d:f fw:w ai:c g:2 px:2 pt:3 pb:1">
+            <div class="f:1 min-w:48">
+              <h2 data-title class="m:0 fs:md fw:600 c:label">${esc(label(first))}</h2>
+              <p class="m:0 fs:xs ff:m c:hint"><span data-meta>${esc(`${first.path} · ${meta(first)}`)}</span> · <span data-count>1 / ${list.length}</span></p>
+            </div>
+            <div class="d:f g:2 w:100% @sm:w:auto">
+              <button type="button" data-copy class="f:1 @sm:f:none ${SECONDARY} ${TEXT_KEY}">Copy link</button>
+              <a data-open href="/${esc(first.path)}" target="_blank" rel="noopener" aria-label="Open full size" class="f:1 @sm:f:none ${SECONDARY} ${TEXT_KEY}">Open<span class="d:none @sm:d:i">full size</span></a>
+              <a data-download href="/${esc(first.path)}" download class="f:1 @sm:f:none ${PRIMARY} ${TEXT_KEY}">Download</a>
+            </div>
+          </div>
+        </section>
+
+        <nav aria-label="Files">
+          <ul role="list" data-strip class="d:f g:3 m:0 mt:4 px:1 pt:2 pb:3 lst:none ox:auto">${list.map(thumb).join("")}
+          </ul>
+        </nav>
       </main>
 
-      <footer class="mt:16 fs:xs c:hint">
+      <footer class="mt:8 fs:xs c:hint">
         <a href="/files.json" class="c:hint h:c:accent br:sm ${FOCUS}">files.json</a>
       </footer>
     </div>
-
-    <dialog data-viewer aria-labelledby="viewer-title" class="p:0 m:auto w:100% max-w:100% h:100% max-h:100% bw:0 bg:well c:label">
-      <div class="d:f fd:c h:100%">
-        <div class="d:f ai:c g:2 px:3 py:2 bbw:1 bc:line bg:raised bs-o:key @sm:px:4">
-          <div class="f:1 min-w:0">
-            <h2 id="viewer-title" data-viewer-title class="m:0 fs:sm fw:600 ws:nw o:h to:e"></h2>
-            <p data-viewer-meta class="m:0 fs:xs ff:m c:hint ws:nw o:h to:e"></p>
-          </div>
-          <button type="button" data-copy class="${SECONDARY} ${TEXT_KEY}">Copy link</button>
-          <a data-download download class="${PRIMARY} ${TEXT_KEY}">Download</a>
-          <button type="button" data-close aria-label="Close" class="${SECONDARY} w:8 h:8 br:lg">✕</button>
-        </div>
-        <div class="p:r f:1 min-h:0 d:f ai:c jc:c p:4 @sm:p:10">
-          <div data-viewer-media class="d:f ai:c jc:c w:100% h:100%"></div>
-          <div class="p:a i:0 d:f ai:c jc:sb px:2 pe:none @sm:px:4">
-            <button type="button" data-prev aria-label="Previous file" class="pe:auto ${SECONDARY} w:10 h:10 br:9999">←</button>
-            <button type="button" data-next aria-label="Next file" class="pe:auto ${SECONDARY} w:10 h:10 br:9999">→</button>
-          </div>
-        </div>
-      </div>
-    </dialog>
   </body>
 </html>
 `;
 };
 
+const all = categories.flatMap((category) => ordered(category.files));
 write(
   join(ROOT, "index.html"),
   page({
     slug: "",
     title: "swipe",
     description: `Every file on swipe.renildo.dev in one place: ${files.length} images and videos I made for posts, free to link.`,
-    sections: categories.map((category) => section(category, { linked: true })).join(""),
+    list: all,
   }),
 );
 for (const category of categories) {
@@ -491,7 +433,7 @@ for (const category of categories) {
       title: category.title,
       description:
         category.description || `${count(category.files.length, "file")} in ${category.slug}.`,
-      sections: section(category, { linked: false }),
+      list: ordered(category.files),
     }),
   );
 }
