@@ -1,0 +1,90 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- a dialog opens in 250ms and closes in 150ms; the bar runs for each -->
+    <main class="p:r w:100 h:100 d:f ai:c jc:c o:h">
+      <div class="d:f fd:c g:3 w:80 p:5 bw:1 bc:rim bg:raised bs-o:key br:xl">
+        <span class="fw:600">Launch plan</span>
+        <span class="fs:sm c:hint">14 files &middot; edited 2 hours ago</span>
+        <button
+          id="ask"
+          class="as:fs d:if ai:c g:2 h:10 px:4 bw:1 bc:rim bg:raised br:lg fs:sm fw:500 c:red-10"
+        >
+          <svg
+            class="w:4 h:4"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 7l16 0" />
+            <path d="M10 11l0 6" />
+            <path d="M14 11l0 6" />
+            <path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" />
+            <path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg
+          >Delete project
+        </button>
+      </div>
+      <div id="dim" class="p:a i:0 bg:black/30 o:0 pe:none"></div>
+      <div
+        id="box"
+        class="p:a d:f fd:c g:5 w:80 p:5 bw:1 bc:rim bg:raised bs-o:pop br:xl o:0 s:95 pe:none"
+      >
+        <div class="d:f fd:c g:1">
+          <span class="fw:600">Delete &ldquo;Launch plan&rdquo;?</span>
+          <span class="fs:sm c:hint">Its 14 files are removed for everyone.</span>
+        </div>
+        <div class="d:f jc:fe g:2">
+          <button id="no" class="h:10 px:4 bw:1 bc:rim bg:raised br:lg fs:sm fw:500">Cancel</button>
+          <button class="h:10 px:4 bw:1 bg:red-9 bc:red-10 c:white br:lg fs:sm fw:500">
+            Delete project
+          </button>
+        </div>
+      </div>
+      <div class="p:a t:5 d:f fd:c ai:c g:2 p:3 bw:1 bc:rim bg:raised bs-o:key br:lg zi:20">
+        <div class="d:f jc:sb w:56 ff:m fs:xs c:blue-5">
+          <span id="phase">open</span><span id="ms" class="fvn:tn">250ms</span>
+        </div>
+        <div class="p:r w:56 h:1 br:9999 bg:line o:h">
+          <div id="fill" class="p:a i:0 bg:blue-5 sx:0 tor:l"></div>
+        </div>
+      </div>
+    </main>
+    <script>
+      const SLOW = window.SLOW || 1;
+      const set = (el, on, off) => {
+        el.classList.remove(...off);
+        el.classList.add(...on);
+      };
+      const box = document.getElementById("box"),
+        dim = document.getElementById("dim"),
+        fill = document.getElementById("fill");
+      const T = ["tp:a", "tdu:250", "tdu:150", "ttf:out-quart", "ttf:ei", "ttf:l"];
+      const run = (ms, ease) => {
+        set(fill, ["sx:0"], ["sx:100", ...T]);
+        fill.offsetWidth;
+        set(fill, ["sx:100", "tp:a", "tdu:" + ms, "ttf:l"], ["sx:0"]);
+        document.getElementById("ms").textContent = ms + "ms";
+        [box, dim].forEach((el) => set(el, ["tp:a", "tdu:" + ms, ease], T));
+      };
+      document.getElementById("ask").addEventListener("click", () => {
+        document.getElementById("phase").textContent = "open";
+        run(250, "ttf:out-quart");
+        set(box, ["o:100", "s:100"], ["o:0", "s:95", "pe:none"]);
+        set(dim, ["o:100"], ["o:0"]);
+      });
+      document.getElementById("no").addEventListener("click", () => {
+        document.getElementById("phase").textContent = "close";
+        run(150, "ttf:ei");
+        set(box, ["o:0", "s:95", "pe:none"], ["o:100", "s:100"]);
+        set(dim, ["o:0"], ["o:100"]);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- two save buttons: the top one shrinks to its spinner, the bottom keeps its width -->
+    <main class="w:100 h:100 d:f fd:c ai:c jc:c g:6">
+      <div class="d:f fd:c g:3 w:80 p:4 bw:1 bc:rim bg:raised bs-o:key br:xl">
+        <div class="d:f jc:sb ff:m fs:xs c:blue-5">
+          <span>label swapped for a spinner</span><span data-w="0" class="fvn:tn"></span>
+        </div>
+        <div class="d:f jc:fe">
+          <span class="p:r d:if">
+            <button
+              data-load="0"
+              data-keep="0"
+              class="p:r d:if ai:c jc:c h:10 px:4 bw:1 bc:edge br:lg bg:fill c:on-fill fs:sm fw:500 ws:nw"
+            >
+              <span data-label class="d:if">Save changes</span
+              ><span data-spinner class="d:none ai:c jc:c"
+                ><svg
+                  data-spin
+                  class="w:4 h:4 an:spin adu:700 atf:l aic:i"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                >
+                  <path d="M12 3a9 9 0 1 0 9 9" /></svg
+              ></span>
+            </button>
+            <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+              <rect
+                width="100%"
+                height="100%"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="3 2"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+      <div class="d:f fd:c g:3 w:80 p:4 bw:1 bc:rim bg:raised bs-o:key br:xl">
+        <div class="d:f jc:sb ff:m fs:xs c:blue-5">
+          <span>label hidden, spinner on top</span><span data-w="1" class="fvn:tn"></span>
+        </div>
+        <div class="d:f jc:fe">
+          <span class="p:r d:if">
+            <button
+              data-load="1"
+              data-keep="1"
+              class="p:r d:if ai:c jc:c h:10 px:4 bw:1 bc:edge br:lg bg:fill c:on-fill fs:sm fw:500 ws:nw"
+            >
+              <span data-label class="d:if">Save changes</span
+              ><span data-spinner class="p:a i:0 d:none ai:c jc:c"
+                ><svg
+                  data-spin
+                  class="w:4 h:4 an:spin adu:700 atf:l aic:i"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                >
+                  <path d="M12 3a9 9 0 1 0 9 9" /></svg
+              ></span>
+            </button>
+            <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+              <rect
+                width="100%"
+                height="100%"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                stroke-dasharray="3 2"
+              />
+            </svg>
+          </span>
+        </div>
+      </div>
+    </main>
+    <script>
+      const SLOW = window.SLOW || 1;
+      const set = (el, on, off) => {
+        el.classList.remove(...off);
+        el.classList.add(...on);
+      };
+      const show = () =>
+        document.querySelectorAll("[data-load]").forEach((b) => {
+          document.querySelector(`[data-w="${b.dataset.load}"]`).textContent =
+            Math.round(b.getBoundingClientRect().width) + "px";
+        });
+      document.querySelectorAll("[data-load]").forEach((b) =>
+        b.addEventListener("click", () => {
+          const label = b.querySelector("[data-label]"),
+            spin = b.querySelector("[data-spinner]"),
+            keep = b.dataset.keep === "1";
+          keep ? set(label, ["o:0"], []) : set(label, ["d:none"], ["d:if"]);
+          set(spin, ["d:f"], ["d:none"]);
+          show();
+          setTimeout(() => {
+            keep ? set(label, [], ["o:0"]) : set(label, ["d:if"], ["d:none"]);
+            set(spin, ["d:none"], ["d:f"]);
+            show();
+          }, 1800 * SLOW);
+        }),
+      );
+      show();
+    </script>
+  </body>
+</html>

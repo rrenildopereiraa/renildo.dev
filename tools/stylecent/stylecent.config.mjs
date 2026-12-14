@@ -24,6 +24,8 @@ export default {
       pop: "0 12px 28px -12px light-dark(oklch(0 0 0 / .16), oklch(0 0 0 / .7)), 0 2px 6px -2px light-dark(oklch(0 0 0 / .05), oklch(0 0 0 / .3))",
     },
     keyframes: {
+      // a full turn, for spinners
+      spin: "0% { rotate: 0deg; } 100% { rotate: 360deg; }",
       // a damped spring, 460ms, each slot 18ms behind the last, in a 550ms run
       "shake-0":
         "0% { translate: 0 0; } 0.00% { translate: 0.00px 0; } 2.79% { translate: 4.73px 0; } 5.58% { translate: 6.90px 0; } 8.36% { translate: 6.49px 0; } 11.15% { translate: 4.24px 0; } 13.94% { translate: 1.29px 0; } 16.73% { translate: -1.33px 0; } 19.52% { translate: -2.92px 0; } 22.30% { translate: -3.24px 0; } 25.09% { translate: -2.53px 0; } 27.88% { translate: -1.23px 0; } 30.67% { translate: 0.11px 0; } 33.45% { translate: 1.10px 0; } 36.24% { translate: 1.51px 0; } 39.03% { translate: 1.38px 0; } 41.82% { translate: 0.87px 0; } 44.61% { translate: 0.22px 0; } 47.39% { translate: -0.33px 0; } 50.18% { translate: -0.65px 0; } 52.97% { translate: -0.70px 0; } 55.76% { translate: -0.53px 0; } 58.55% { translate: -0.24px 0; } 61.33% { translate: 0.05px 0; } 64.12% { translate: 0.25px 0; } 66.91% { translate: 0.33px 0; } 69.70% { translate: 0.29px 0; } 72.48% { translate: 0.18px 0; } 75.27% { translate: 0.04px 0; } 78.06% { translate: -0.08px 0; } 80.85% { translate: -0.14px 0; } 83.64% { translate: -0.15px 0; } 100% { translate: 0 0; }",

@@ -1,0 +1,108 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- the same menu opening in 400ms, with linear timing on the left and ease-out on the right -->
+    <main class="w:100 h:100 d:f ai:c jc:c g:6">
+      <div class="d:f fd:c ai:c g:3 w:40">
+        <div class="d:f ai:c g:2 ff:m fs:xs c:blue-5">
+          <svg
+            aria-hidden="true"
+            class="w:6 h:6"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <path d="M2 38 L38 2" />
+          </svg>
+          <span>linear</span>
+        </div>
+        <div class="p:r d:f fd:c ai:c h:52">
+          <button class="d:if ai:c g:2 h:10 px:4 bw:1 bc:rim bg:raised br:lg fs:sm fw:500 bs-o:key">
+            Sort<svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 9l6 6l6 -6" />
+            </svg>
+          </button>
+          <div
+            data-menu
+            class="p:a t:12 w:36 d:f fd:c p:1 bw:1 bc:rim bg:raised bs-o:pop br:lg o:0 s:95 tor:t tp:ot tdu:400 ttf:l @prm:tp:o"
+          >
+            <span class="d:f ai:c h:8 px:2 br:md fs:sm">Newest</span
+            ><span class="d:f ai:c h:8 px:2 br:md fs:sm">Oldest</span
+            ><span class="d:f ai:c h:8 px:2 br:md fs:sm">Name</span>
+          </div>
+        </div>
+      </div>
+      <div class="d:f fd:c ai:c g:3 w:40">
+        <div class="d:f ai:c g:2 ff:m fs:xs c:blue-5">
+          <svg
+            aria-hidden="true"
+            class="w:6 h:6"
+            viewBox="0 0 40 40"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          >
+            <path d="M2 38 C11 2 20 2 38 2" />
+          </svg>
+          <span>ease-out</span>
+        </div>
+        <div class="p:r d:f fd:c ai:c h:52">
+          <button class="d:if ai:c g:2 h:10 px:4 bw:1 bc:rim bg:raised br:lg fs:sm fw:500 bs-o:key">
+            Sort<svg
+              class="w:4 h:4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M6 9l6 6l6 -6" />
+            </svg>
+          </button>
+          <div
+            data-menu
+            class="p:a t:12 w:36 d:f fd:c p:1 bw:1 bc:rim bg:raised bs-o:pop br:lg o:0 s:95 tor:t tp:ot tdu:400 ttf:out-quart @prm:tp:o"
+          >
+            <span class="d:f ai:c h:8 px:2 br:md fs:sm">Newest</span
+            ><span class="d:f ai:c h:8 px:2 br:md fs:sm">Oldest</span
+            ><span class="d:f ai:c h:8 px:2 br:md fs:sm">Name</span>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script>
+      const SLOW = window.SLOW || 1;
+      const set = (el, on, off) => {
+        el.classList.remove(...off);
+        el.classList.add(...on);
+      };
+      const menus = [...document.querySelectorAll("[data-menu]")];
+      const open = (on) =>
+        menus.forEach((m) =>
+          set(
+            m,
+            on ? ["o:100", "s:100"] : ["o:0", "s:95"],
+            on ? ["o:0", "s:95"] : ["o:100", "s:100"],
+          ),
+        );
+      [600, 3000, 5400].forEach((t) => setTimeout(() => open(true), t * SLOW));
+      [2200, 4600].forEach((t) => setTimeout(() => open(false), t * SLOW));
+    </script>
+  </body>
+</html>

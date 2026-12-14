@@ -1,0 +1,55 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- two tab bars: the top underline jumps to the new tab, the bottom one slides there -->
+    <main class="w:100 h:100 d:f fd:c ai:c jc:c g:6">
+      <div class="d:f fd:c g:3 w:80 p:4 bw:1 bc:rim bg:raised bs-o:key br:xl">
+        <span class="ff:m fs:xs c:blue-5">no transition</span>
+        <div class="p:r d:f bbw:1 bc:line">
+          <button data-tab="0" class="w:24 h:10 fs:sm fw:600 c:label">Overview</button
+          ><button data-tab="1" class="w:24 h:10 fs:sm fw:500 c:hint">Activity</button
+          ><button data-tab="2" class="w:24 h:10 fs:sm fw:500 c:hint">Settings</button>
+          <span data-line class="p:a b:0 l:0 w:24 h:px bbw:2 bc:label bg:label tr:0"></span>
+        </div>
+      </div>
+      <div class="d:f fd:c g:3 w:80 p:4 bw:1 bc:rim bg:raised bs-o:key br:xl">
+        <span class="ff:m fs:xs c:blue-5">slides, 250ms</span>
+        <div class="p:r d:f bbw:1 bc:line">
+          <button data-tab="0" class="w:24 h:10 fs:sm fw:600 c:label">Overview</button
+          ><button data-tab="1" class="w:24 h:10 fs:sm fw:500 c:hint">Activity</button
+          ><button data-tab="2" class="w:24 h:10 fs:sm fw:500 c:hint">Settings</button>
+          <span
+            data-line
+            class="p:a b:0 l:0 w:24 h:px bbw:2 bc:label bg:label tr:0 tp:a tdu:250 ttf:out-quart @prm:tp:none"
+          ></span>
+        </div>
+      </div>
+    </main>
+    <script>
+      const SLOW = window.SLOW || 1;
+      const set = (el, on, off) => {
+        el.classList.remove(...off);
+        el.classList.add(...on);
+      };
+      const POS = ["l:0", "l:24", "l:48"];
+      const pick = (i) => {
+        document.querySelectorAll("[data-line]").forEach((l) => set(l, [POS[i]], POS));
+        document.querySelectorAll("[data-tab]").forEach((b) => {
+          const on = +b.dataset.tab === i;
+          set(
+            b,
+            on ? ["fw:600", "c:label"] : ["fw:500", "c:hint"],
+            on ? ["fw:500", "c:hint"] : ["fw:600", "c:label"],
+          );
+        });
+      };
+      document
+        .querySelectorAll("[data-tab]")
+        .forEach((b) => b.addEventListener("click", () => pick(+b.dataset.tab)));
+    </script>
+  </body>
+</html>

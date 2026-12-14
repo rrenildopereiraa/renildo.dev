@@ -1,0 +1,70 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- the same delete dialog: a button that says OK, then one that says what it does -->
+    <main class="d:g gtc:2 g:px w:160 h:160 bg:line">
+      <section class="d:f fd:c ai:c jc:c g:8 bg:page">
+        <div class="d:f fd:c g:5 w:68 p:5 bw:1 bc:rim bg:raised bs-o:pop br:xl">
+          <div class="d:f fd:c g:1">
+            <span class="fw:600">Delete &ldquo;Launch plan&rdquo;?</span>
+            <span class="fs:sm c:hint">Its 14 files are removed for everyone.</span>
+          </div>
+          <div class="d:f jc:fe g:2">
+            <button class="h:10 px:4 bw:1 bc:rim bg:raised br:lg fs:sm fw:500">Cancel</button>
+            <span class="p:r d:if"
+              ><button class="h:10 px:4 bw:1 bg:fill bc:edge c:on-fill br:lg fs:sm fw:500 ws:nw">
+                OK</button
+              ><svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+                <rect
+                  width="100%"
+                  height="100%"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="3 2"
+                /></svg
+            ></span>
+          </div>
+        </div>
+        <div class="d:if ai:c g:2 h:10 px:4 ow:1 os:s oc:rim bg:raised bs-o:key br:9999">
+          <span class="ff:m fs:sm fw:700 c:red-8">DON&rsquo;T</span>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:label ws:nw">OK</code>
+        </div>
+      </section>
+      <section class="d:f fd:c ai:c jc:c g:8 bg:page">
+        <div class="d:f fd:c g:5 w:68 p:5 bw:1 bc:rim bg:raised bs-o:pop br:xl">
+          <div class="d:f fd:c g:1">
+            <span class="fw:600">Delete &ldquo;Launch plan&rdquo;?</span>
+            <span class="fs:sm c:hint">Its 14 files are removed for everyone.</span>
+          </div>
+          <div class="d:f jc:fe g:2">
+            <button class="h:10 px:4 bw:1 bc:rim bg:raised br:lg fs:sm fw:500">Cancel</button>
+            <span class="p:r d:if"
+              ><button class="h:10 px:4 bw:1 bg:red-9 bc:red-10 c:white br:lg fs:sm fw:500 ws:nw">
+                Delete project</button
+              ><svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+                <rect
+                  width="100%"
+                  height="100%"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1"
+                  stroke-dasharray="3 2"
+                /></svg
+            ></span>
+          </div>
+        </div>
+        <div class="d:if ai:c g:2 h:10 px:4 ow:1 os:s oc:rim bg:raised bs-o:key br:9999">
+          <span class="ff:m fs:sm fw:700 c:green-8">DO</span>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:label ws:nw">Delete project</code>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

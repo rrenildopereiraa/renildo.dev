@@ -1,0 +1,104 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- the same four stat cards: a gap smaller than their padding, then larger -->
+    <main class="d:g gtc:2 g:px w:160 h:160 bg:line">
+      <section class="d:f fd:c ai:c jc:c g:8 bg:page">
+        <!-- the gaps between cards, hatched -->
+        <div class="p:r w:68">
+          <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+            <pattern
+              id="hatch1"
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(-45)"
+            >
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="6"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-opacity=".45"
+              />
+            </pattern>
+            <rect width="100%" height="100%" fill="url(#hatch1)" />
+          </svg>
+          <div class="p:r d:g gtc:2 g:1">
+            <div class="d:f fd:c g:1 p:5 bw:1 bc:rim bg:raised br:lg">
+              <span class="fs:xs c:hint">Visitors</span><span class="fs:lg fw:600">12.4k</span>
+            </div>
+            <div class="d:f fd:c g:1 p:5 bw:1 bc:rim bg:raised br:lg">
+              <span class="fs:xs c:hint">Signups</span><span class="fs:lg fw:600">318</span>
+            </div>
+            <div class="d:f fd:c g:1 p:5 bw:1 bc:rim bg:raised br:lg">
+              <span class="fs:xs c:hint">Revenue</span><span class="fs:lg fw:600">$4.2k</span>
+            </div>
+            <div class="d:f fd:c g:1 p:5 bw:1 bc:rim bg:raised br:lg">
+              <span class="fs:xs c:hint">Churn</span><span class="fs:lg fw:600">1.8%</span>
+            </div>
+          </div>
+        </div>
+        <div class="d:if ai:c g:2 h:10 px:4 ow:1 os:s oc:rim bg:raised bs-o:key br:9999">
+          <span class="ff:m fs:sm fw:700 c:red-8">DON&rsquo;T</span>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:label ws:nw">gap < padding</code>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:hint ws:nw">g:1 p:5</code>
+        </div>
+      </section>
+      <section class="d:f fd:c ai:c jc:c g:8 bg:page">
+        <!-- the gaps between cards, hatched -->
+        <div class="p:r w:68">
+          <svg aria-hidden="true" class="p:a i:0 w:100% h:100% o:v c:blue-5 pe:none">
+            <pattern
+              id="hatch2"
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(-45)"
+            >
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="6"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-opacity=".45"
+              />
+            </pattern>
+            <rect width="100%" height="100%" fill="url(#hatch2)" />
+          </svg>
+          <div class="p:r d:g gtc:2 g:4">
+            <div class="d:f fd:c g:1 p:3 bw:1 bc:rim bg:raised br:lg">
+              <span class="fs:xs c:hint">Visitors</span><span class="fs:lg fw:600">12.4k</span>
+            </div>
+            <div class="d:f fd:c g:1 p:3 bw:1 bc:rim bg:raised br:lg">
+              <span class="fs:xs c:hint">Signups</span><span class="fs:lg fw:600">318</span>
+            </div>
+            <div class="d:f fd:c g:1 p:3 bw:1 bc:rim bg:raised br:lg">
+              <span class="fs:xs c:hint">Revenue</span><span class="fs:lg fw:600">$4.2k</span>
+            </div>
+            <div class="d:f fd:c g:1 p:3 bw:1 bc:rim bg:raised br:lg">
+              <span class="fs:xs c:hint">Churn</span><span class="fs:lg fw:600">1.8%</span>
+            </div>
+          </div>
+        </div>
+        <div class="d:if ai:c g:2 h:10 px:4 ow:1 os:s oc:rim bg:raised bs-o:key br:9999">
+          <span class="ff:m fs:sm fw:700 c:green-8">DO</span>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:label ws:nw">gap > padding</code>
+          <span class="w:px h:4 bg:line"></span>
+          <code class="ff:m fs:sm c:hint ws:nw">g:4 p:3</code>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
