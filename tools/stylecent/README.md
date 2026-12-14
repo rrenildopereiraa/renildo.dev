@@ -75,3 +75,7 @@ JetBrains Mono.
 | `reduced-motion.html`    | `reduced-motion.mp4`    | Steps slide, and fade with reduced motion                         |
 | `icon-centre.html`       | `icon-centre.jpg`       | Buttons, inline icon on the baseline vs centred                   |
 | `button-contrast.html`   | `button-contrast.jpg`   | Violet button, grey 3.5:1 vs white 7.4:1                          |
+| `tooltip-delay.html`     | `tooltip-delay.mp4`     | Toolbar tooltips wait 500ms, then the next shows at once          |
+| `prices-ab.html`         | `prices-quiz.jpg`       | Quiz: invoice with tabular vs default digits, labelled A and B    |
+| `prices.html`            | `prices-answer.jpg`     | Answer: the same invoice, marked DO and DON'T                     |
+| `numbers-right.html`     | `numbers-right.jpg`     | Cost table, numbers left-aligned vs right-aligned                 |

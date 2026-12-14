@@ -1,0 +1,196 @@
+<!doctype html>
+<html class="cs:l">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="stylecent.css" />
+  </head>
+  <body class="bg:page c:label">
+    <!-- a tooltip waits 500ms before it shows; once one is open, the next shows at once -->
+    <main class="w:100 h:100 d:f fd:c ai:c jc:c g:8">
+      <div id="bar" class="d:f g:1 p:1 bw:1 bc:rim bg:raised bs-o:key br:xl">
+        <span class="p:r d:if">
+          <button data-tip-for="0" class="ow:0 d:f ai:c jc:c w:10 h:10 br:lg c:label h:bg:well">
+            <svg
+              class="w:5 h:5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M7 5h6a3.5 3.5 0 0 1 0 7h-6l0 -7" />
+              <path d="M13 12h1a3.5 3.5 0 0 1 0 7h-7v-7" />
+            </svg>
+          </button>
+          <span
+            data-tip="0"
+            class="p:a b:12 l:0 r:0 d:f jc:c o:0 s:95 tor:b pe:none tp:ot tdu:150 ttf:out-quart @prm:tp:o"
+          >
+            <span class="px:2 py:1 br:md bg:fill c:on-fill fs:xs fw:500 ws:nw">Bold</span>
+          </span>
+        </span>
+        <span class="p:r d:if">
+          <button data-tip-for="1" class="ow:0 d:f ai:c jc:c w:10 h:10 br:lg c:label h:bg:well">
+            <svg
+              class="w:5 h:5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M11 5l6 0" />
+              <path d="M7 19l6 0" />
+              <path d="M14 5l-4 14" />
+            </svg>
+          </button>
+          <span
+            data-tip="1"
+            class="p:a b:12 l:0 r:0 d:f jc:c o:0 s:95 tor:b pe:none tp:ot tdu:150 ttf:out-quart @prm:tp:o"
+          >
+            <span class="px:2 py:1 br:md bg:fill c:on-fill fs:xs fw:500 ws:nw">Italic</span>
+          </span>
+        </span>
+        <span class="p:r d:if">
+          <button data-tip-for="2" class="ow:0 d:f ai:c jc:c w:10 h:10 br:lg c:label h:bg:well">
+            <svg
+              class="w:5 h:5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 15l6 -6" />
+              <path d="M11 6l.463 -.536a5 5 0 0 1 7.071 7.072l-.534 .464" />
+              <path
+                d="M13 18l-.397 .534a5.068 5.068 0 0 1 -7.127 0a4.972 4.972 0 0 1 0 -7.071l.524 -.463"
+              />
+            </svg>
+          </button>
+          <span
+            data-tip="2"
+            class="p:a b:12 l:0 r:0 d:f jc:c o:0 s:95 tor:b pe:none tp:ot tdu:150 ttf:out-quart @prm:tp:o"
+          >
+            <span class="px:2 py:1 br:md bg:fill c:on-fill fs:xs fw:500 ws:nw">Add link</span>
+          </span>
+        </span>
+        <span class="p:r d:if">
+          <button data-tip-for="3" class="ow:0 d:f ai:c jc:c w:10 h:10 br:lg c:label h:bg:well">
+            <svg
+              class="w:5 h:5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M9 6l11 0" />
+              <path d="M9 12l11 0" />
+              <path d="M9 18l11 0" />
+              <path d="M5 6l0 .01" />
+              <path d="M5 12l0 .01" />
+              <path d="M5 18l0 .01" />
+            </svg>
+          </button>
+          <span
+            data-tip="3"
+            class="p:a b:12 l:0 r:0 d:f jc:c o:0 s:95 tor:b pe:none tp:ot tdu:150 ttf:out-quart @prm:tp:o"
+          >
+            <span class="px:2 py:1 br:md bg:fill c:on-fill fs:xs fw:500 ws:nw">Bulleted list</span>
+          </span>
+        </span>
+      </div>
+      <div class="d:f fd:c ai:c g:2 w:56">
+        <div class="d:f jc:sb w:100% ff:m fs:xs c:hint">
+          <span>delay</span>
+          <span id="ms" class="fvn:tn">500ms</span>
+        </div>
+        <div class="p:r w:100% h:1 br:9999 bg:line o:h">
+          <div id="fill" class="p:a i:0 bg:blue-5 sx:0 tor:l"></div>
+        </div>
+        <span id="note" class="ff:m fs:xs c:blue-5 o:0">next tooltip: no wait</span>
+      </div>
+    </main>
+    <script>
+      const SLOW = window.SLOW || 1;
+      const set = (el, on, off) => {
+        el.classList.remove(...off);
+        el.classList.add(...on);
+      };
+      const tips = [...document.querySelectorAll("[data-tip]")];
+      const fill = document.getElementById("fill");
+      const ms = document.getElementById("ms");
+      const note = document.getElementById("note");
+      let open = -1,
+        timer = 0,
+        closedAt = -1e9;
+      const showTip = (i, on) => (
+        on && tips[i].classList.remove("d:none"),
+        set(
+          tips[i],
+          on ? ["o:100", "s:100"] : ["o:0", "s:95"],
+          on ? ["o:0", "s:95"] : ["o:100", "s:100"],
+        )
+      );
+      function bar(state) {
+        if (state === "run") {
+          set(fill, ["sx:0"], ["sx:100", "tp:t", "tdu:500", "ttf:l"]);
+          fill.offsetWidth;
+          set(fill, ["sx:100", "tp:t", "tdu:500", "ttf:l"], ["sx:0"]);
+        }
+        if (state === "skip") set(fill, ["sx:100"], ["sx:0", "tp:t", "tdu:500", "ttf:l"]);
+        if (state === "off") set(fill, ["sx:0"], ["sx:100", "tp:t", "tdu:500", "ttf:l"]);
+      }
+      document.querySelectorAll("[data-tip-for]").forEach((b) => {
+        const i = +b.dataset.tipFor;
+        b.addEventListener("mouseenter", () => {
+          clearTimeout(timer);
+          const warm = open >= 0 || performance.now() - closedAt < 300 * SLOW;
+          if (warm) {
+            tips.forEach((o, j) => {
+              if (j !== i) {
+                o.classList.add("d:none");
+                showTip(j, false);
+              }
+            });
+            open = i;
+            showTip(i, true);
+            bar("skip");
+            ms.textContent = "0ms";
+            set(note, ["o:100"], ["o:0"]);
+          } else {
+            ms.textContent = "500ms";
+            set(note, ["o:0"], ["o:100"]);
+            bar("run");
+            timer = setTimeout(() => {
+              open = i;
+              showTip(i, true);
+            }, 500 * SLOW);
+          }
+        });
+        b.addEventListener("mouseleave", () => {
+          clearTimeout(timer);
+          if (open === i) {
+            closedAt = performance.now();
+            setTimeout(() => {
+              if (open === i) {
+                showTip(i, false);
+                open = -1;
+              }
+            }, 0);
+          }
+          bar("off");
+        });
+      });
+      document.getElementById("bar").addEventListener("mouseleave", () => {
+        set(note, ["o:0"], ["o:100"]);
+        ms.textContent = "500ms";
+      });
+    </script>
+  </body>
+</html>
