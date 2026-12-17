@@ -7,7 +7,8 @@ import { BRAND_GUIDES } from "../src/brand/index.ts";
 const only = process.argv.slice(2);
 const guides = only.length ? BRAND_GUIDES.filter((g) => only.includes(g.slug)) : BRAND_GUIDES;
 
-const browser = await chromium.launch();
+// PLAYWRIGHT_CHROMIUM points at a browser installed outside this project
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM });
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 
 for (const guide of guides) {
