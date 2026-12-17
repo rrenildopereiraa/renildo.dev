@@ -33,6 +33,9 @@ export default defineConfig({
       on: { light: "#5d68cc", dark: "#bec6f2" },
       knob: { light: "#ffffff", dark: "#3a3f5e" },
       focus: { light: "#8f97dd", dark: "#9aa5ef" },
+
+      // brand guide pages: the neutral plate behind banners and specimens
+      plate: { light: "#f5f6f8", dark: "#171a20" },
     },
 
     states: {
@@ -71,6 +74,8 @@ export default defineConfig({
       "key-fill":
         "inset 0 1px 0 light-dark(oklch(1 0 0 / .14), oklch(1 0 0 / .7)), 0 1px 0 light-dark(oklch(0.18 0.008 286 / .25), oklch(0 0 0 / 0)), 0 2px 4px -1px light-dark(oklch(0.18 0.008 286 / .2), oklch(0 0 0 / .35))",
       sunk: "inset 0 1px 2px light-dark(oklch(0 0 0 / .05), oklch(0 0 0 / .45))",
+      lift: "0 0 0 1px rgba(16, 18, 24, .04), 0 2px 6px rgba(16, 18, 24, .06)",
+      "lift-dark": "0 2px 6px rgba(16, 18, 24, .08)",
       pop: "0 12px 28px -12px light-dark(oklch(0 0 0 / .16), oklch(0 0 0 / .7)), 0 2px 6px -2px light-dark(oklch(0 0 0 / .05), oklch(0 0 0 / .3))",
     },
   },
