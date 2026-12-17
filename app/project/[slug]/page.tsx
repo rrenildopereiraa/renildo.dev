@@ -2,6 +2,8 @@ import { IconArrowLeft } from "@tabler/icons-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getBrandGuide } from "@/brand/index.ts";
+import { BrandPage } from "@/components/brand/brand-page.tsx";
 import { Layout } from "@/components/layout.tsx";
 import { DISPLAY_STYLE, MONO_STYLE } from "@/lib/fonts.ts";
 import { OG_IMAGE } from "@/lib/metadata.ts";
@@ -26,6 +28,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!project) return {};
 
   const url = `/project/${project.slug}`;
+  const guide = getBrandGuide(project.slug);
+  const images = guide ? [{ url: guide.openGraph.image, width: 1200, height: 630 }] : [OG_IMAGE];
 
   return {
     title: project.title,
@@ -38,13 +42,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description: project.description,
       publishedTime: project.createdAt,
       authors: [site.name],
-      images: [OG_IMAGE],
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title: project.title,
       description: project.description,
-      images: [OG_IMAGE],
+      images,
     },
   };
 }
@@ -53,6 +57,9 @@ export default async function ProjectPage({ params }: Params) {
   const { slug } = await params;
   const project = await loadProject(slug);
   if (!project || project.published === false) notFound();
+
+  const guide = getBrandGuide(project.slug);
+  if (guide) return <BrandPage guide={guide} />;
 
   const { Content } = project;
 

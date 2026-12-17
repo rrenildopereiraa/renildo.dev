@@ -12,7 +12,8 @@
     "lint": "biome check --write .",
     "validate": "stylecent lint",
     "prepare": "vp config",
-    "swipe": "pnpm --dir tools/swipe build"
+    "swipe": "pnpm --dir tools/swipe build",
+    "brand:shots": "vpx tools/brand-shots.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -22,6 +23,7 @@
     "@react-pdf/renderer": "^4.9.0",
     "@tabler/icons-react": "^3.51.0",
     "@tanstack/react-hotkeys": "^0.33.0",
+    "fflate": "^0.8.4",
     "geist": "^1.9.2",
     "next": "^16.4.6",
     "react": "^19.3.1",
