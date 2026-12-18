@@ -1,6 +1,4 @@
-import { readdir } from "node:fs/promises";
-import path from "node:path";
-import type { ComponentType } from "react";
+import { PROJECTS } from "@/content/projects.ts";
 
 export type ProjectMeta = {
   title: string;
@@ -12,7 +10,7 @@ export type ProjectMeta = {
   published?: boolean;
   /** The project's own site. Its favicon is the card's icon. */
   site: string;
-  /** Rendered below the creation date on the project page. */
+  /** The project's share image, shown on its card. */
   ogImage?: string;
   favorite?: boolean;
 };
@@ -24,17 +22,7 @@ export type Project = Omit<ProjectMeta, "description"> & {
   favicon: string;
 };
 
-export type LoadedProject = Project & { Content: ComponentType };
-
-const PROJECTS_DIR = path.join(process.cwd(), "src/content/projects");
 const GITHUB_REPO = /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/?$/;
-
-async function slugs(): Promise<string[]> {
-  const entries = await readdir(PROJECTS_DIR);
-  return entries
-    .filter((entry) => entry.endsWith(".mdx"))
-    .map((entry) => entry.replace(/\.mdx$/, ""));
-}
 
 const favicons = new Map<string, Promise<string>>();
 
@@ -117,17 +105,10 @@ export async function faviconData(url: string): Promise<string | undefined> {
   }
 }
 
-export async function loadProject(slug: string): Promise<LoadedProject | undefined> {
-  // `slug` comes from the URL; reject anything that could reach the module context.
-  if (!/^[a-z0-9-]+$/.test(slug)) return undefined;
-  if (!(await slugs()).includes(slug)) return undefined;
+export async function loadProject(slug: string): Promise<Project | undefined> {
+  if (!Object.hasOwn(PROJECTS, slug)) return undefined;
 
-  const loaded = await import(`../content/projects/${slug}.mdx`);
-  if (!loaded.meta) {
-    throw new Error(`src/content/projects/${slug}.mdx is missing its \`meta\` export.`);
-  }
-
-  const meta = loaded.meta as ProjectMeta;
+  const meta = PROJECTS[slug];
   const description = (await githubDescription(meta.repository)) ?? meta.description ?? "";
 
   return {
@@ -135,19 +116,11 @@ export async function loadProject(slug: string): Promise<LoadedProject | undefin
     description,
     slug,
     favicon: await resolveFavicon(meta.site),
-    Content: loaded.default,
   };
 }
 
 export async function getProjects(): Promise<Project[]> {
-  const all = await Promise.all(
-    (await slugs()).map(async (slug) => {
-      const project = await loadProject(slug);
-      if (!project) return undefined;
-      const { Content: _Content, ...rest } = project;
-      return rest;
-    }),
-  );
+  const all = await Promise.all(Object.keys(PROJECTS).map((slug) => loadProject(slug)));
 
   return (
     all
