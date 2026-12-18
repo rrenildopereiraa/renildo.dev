@@ -16,7 +16,7 @@ export const PROJECTS: Record<string, ProjectMeta> = {
     description:
       "Let your agent write the styles while Stylecent ships them as one lightweight stylesheet with the full power of atomic CSS",
     repository: "https://github.com/stylecent/stylecentcss",
-    createdAt: "2027-12-08",
+    createdAt: "2026-12-08",
     site: "stylecentcss.com",
     ogImage: "https://stylecentcss.com/og.png",
     favorite: true,
