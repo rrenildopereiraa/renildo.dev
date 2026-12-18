@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
-      { source: "/projects", destination: "/project", permanent: true },
+      { source: "/project", destination: "/#projects", permanent: true },
+      { source: "/projects", destination: "/#projects", permanent: true },
       {
         source: "/projects/:slug",
         destination: "/project/:slug",

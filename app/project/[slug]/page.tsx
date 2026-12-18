@@ -51,5 +51,5 @@ export default async function ProjectPage({ params }: Params) {
   const guide = getBrandGuide(project.slug);
   if (!guide) notFound();
 
-  return <BrandPage guide={guide} />;
+  return <BrandPage guide={guide} createdAt={project.createdAt} />;
 }

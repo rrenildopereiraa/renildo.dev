@@ -1,6 +1,6 @@
 import type { BrandExport } from "./types.ts";
 
-/** The downloads every guide offers, from the files in `public/brand/<slug>`. */
+/** The assets every guide offers, from the files in `public/brand/<slug>`. */
 export function brandExports(slug: string): BrandExport[] {
   const dir = `/brand/${slug}`;
   const both = (name: string) => [
@@ -37,12 +37,6 @@ export function brandExports(slug: string): BrandExport[] {
       preview: `${dir}/icon.svg`,
       tile: "light",
       files: [{ label: "SVG", href: `${dir}/icon.svg` }],
-    },
-    {
-      label: "Open Graph",
-      preview: `${dir}/og.png`,
-      tile: "cover",
-      files: [{ label: "PNG", href: `${dir}/og.png` }],
     },
   ];
 }

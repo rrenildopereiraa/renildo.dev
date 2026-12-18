@@ -10,7 +10,7 @@ import Button from "./ui/button.tsx";
 const HIDE_ON_PHONE = "d:none @sm:d:if";
 
 const NAV = [
-  { label: "Projects", href: "/project" },
+  { label: "Projects", href: "/#projects" },
   { label: "Experience", href: "/#experience", wide: true },
   { label: "Reach out", href: "/#contact", wide: true },
 ];

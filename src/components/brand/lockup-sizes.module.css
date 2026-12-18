@@ -1,0 +1,26 @@
+/* Show the logo made for the scheme the theme has chosen. */
+.light {
+  display: block;
+}
+
+.dark {
+  display: none;
+}
+
+:global(.cs\:d) .light {
+  display: none;
+}
+
+:global(.cs\:d) .dark {
+  display: block;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(.cs\:ld) .light {
+    display: none;
+  }
+
+  :global(.cs\:ld) .dark {
+    display: block;
+  }
+}

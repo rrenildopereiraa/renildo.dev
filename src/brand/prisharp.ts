@@ -13,12 +13,7 @@ export const prisharp: BrandGuide = {
   tagline: "See what any site is built with, and the evidence for each.",
   intro:
     "Prisharp is a browser extension and a website. Open it on any page and it names the technologies behind it, each with the proof it found. The identity stays quiet so the findings lead: a faceted mark, a serif wordmark and a cool palette.",
-  facts: [
-    { label: "Product", text: "Extension + website" },
-    { label: "Since", text: "2026" },
-    { label: "Site", text: "prisharp.com" },
-    { label: "Code", text: "github.com/rrenildopereiraa/prisharp.com" },
-  ],
+  product: "Extension + website",
   site: "prisharp.com",
   marks: {
     logoLight: `${DIR}/prisharp-logo-on-light.svg`,
@@ -28,9 +23,9 @@ export const prisharp: BrandGuide = {
     logoRatio: 195.57 / 50.16,
     markRatio: 40 / 48,
     lightNote:
-      "Text color wordmark beside the mark in its light shade, on paper or white. The default for the site and documents.",
+      "Text color wordmark beside the mark in its [light shade](#8394ff), on paper or white. The default for the site and documents.",
     darkNote:
-      "Light wordmark beside the mark in its pale shade, on dark paper. Keep the lower facets at 60% in both versions.",
+      "Light wordmark beside the mark in its [pale shade](#b7c2ff), on dark paper. Keep the lower facets at 60% in both versions.",
     placement: [
       {
         label: "Clear space",
@@ -63,15 +58,15 @@ export const prisharp: BrandGuide = {
   ],
   colorRules: [
     {
-      label: "Paper first",
+      label: "[Paper](#f3f4f7/#0d0f14) first",
       text: "Most of every layout is paper. Color marks what you can act on.",
     },
     {
-      label: "Accent for actions",
+      label: "[Accent](#2b44ff/#8394ff) for actions",
       text: "Links, buttons and the selected state. Never large fills.",
     },
     {
-      label: "Mark color is for the mark",
+      label: "[Mark color](#8394ff/#b7c2ff) is for the mark",
       text: "It fails as text on paper, so it stays in the logo and illustrations.",
     },
   ],
@@ -103,22 +98,7 @@ export const prisharp: BrandGuide = {
     body: { family: MONO, name: "Geist Mono", weight: 400, tracking: "0em" },
     base: 15,
     ratio: 1.25,
-    sample: "Built with Next.js, served by Vercel",
   },
-  voice: [
-    {
-      label: "Evidence before claims",
-      text: "Every finding names where it came from: a header, a script, a cookie.",
-    },
-    {
-      label: "Short and plain",
-      text: "One idea per sentence. Name the technology, then the proof.",
-    },
-    {
-      label: "Serif for titles only",
-      text: "Headings in Instrument Serif, everything else in Geist Mono.",
-    },
-  ],
   openGraph: { image: `${DIR}/og.png` },
   screenshots: [
     { url: "https://www.prisharp.com/docs/technologies/", image: `${DIR}/shots/technologies.png` },

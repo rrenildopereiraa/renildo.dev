@@ -11,13 +11,8 @@ export const stylecent: BrandGuide = {
   tagline:
     "Let your agent write the styles while Stylecent ships them as one lightweight stylesheet with the full power of atomic CSS.",
   intro:
-    "Stylecent is an atomic CSS framework made for agents to write: classes are property initials and value initials, checked by a linter and shipped as one stylesheet. The mark is two overlapping sheets in one blue, beside a plain lowercase wordmark.",
-  facts: [
-    { label: "Product", text: "CSS framework" },
-    { label: "Since", text: "2026" },
-    { label: "Site", text: "stylecentcss.com" },
-    { label: "License", text: "MIT" },
-  ],
+    "Stylecent is an atomic CSS framework made for agents to write: classes are property initials and value initials, checked by a linter and shipped as one stylesheet. The mark is two overlapping sheets in one [blue](#296ff0), beside a plain lowercase wordmark.",
+  product: "CSS framework",
   site: "stylecentcss.com",
   marks: {
     logoLight: `${DIR}/stylecent-logo-on-light.svg`,
@@ -27,8 +22,9 @@ export const stylecent: BrandGuide = {
     logoRatio: 142.94 / 24,
     markRatio: 1,
     lightNote:
-      "Ink wordmark beside the blue mark, on white. The default for the site, the README and the docs.",
-    darkNote: "Near-white wordmark beside the lighter blue mark, on the dark page color.",
+      "Ink wordmark beside the [blue mark](#296ff0), on white. The default for the site, the README and the docs.",
+    darkNote:
+      "Near-white wordmark beside the [lighter blue mark](#5b8cff), on the dark page color.",
     placement: [
       {
         label: "Clear space",
@@ -61,7 +57,7 @@ export const stylecent: BrandGuide = {
   ],
   colorRules: [
     {
-      label: "One blue",
+      label: "One [blue](#296ff0)",
       text: "Brand blue stays the same in both schemes, so the primary button reads the same everywhere.",
     },
     {
@@ -69,7 +65,7 @@ export const stylecent: BrandGuide = {
       text: "Page, ink and border do most of the work. Blue marks actions and the logo.",
     },
     {
-      label: "Dim accent is decoration",
+      label: "Dim [accent](#93b4f5) is decoration",
       text: "It fails as text on white, so it is for fills and outlines only.",
     },
   ],
@@ -87,26 +83,11 @@ export const stylecent: BrandGuide = {
     body: { family: INTER, name: "Inter", weight: 400, tracking: "0em" },
     base: 16,
     ratio: 1.2,
-    sample: "d:f jc:sb is display flex, space between",
   },
-  voice: [
-    {
-      label: "Show the class",
-      text: "Lead with the class name, then the CSS it writes.",
-    },
-    {
-      label: "No comparisons",
-      text: "Explain a decision on its own terms, never against another library.",
-    },
-    {
-      label: "Lowercase name in code",
-      text: "stylecentcss in commands and package names, Stylecent in prose.",
-    },
-  ],
   openGraph: { image: `${DIR}/og.png` },
   screenshots: [
-    { url: "https://stylecentcss.com/docs/get-started", image: `${DIR}/shots/get-started.png` },
     { url: "https://stylecentcss.com/docs/color-system", image: `${DIR}/shots/color-system.png` },
+    { url: "https://stylecentcss.com/docs/get-started", image: `${DIR}/shots/get-started.png` },
     { url: "https://stylecentcss.com/docs/field-sizing", image: `${DIR}/shots/field-sizing.png` },
   ],
   exports: brandExports("stylecent"),

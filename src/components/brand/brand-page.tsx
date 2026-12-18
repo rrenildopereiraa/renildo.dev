@@ -1,8 +1,13 @@
-import { IconArrowLeft, IconArrowUpRight, IconDownload } from "@tabler/icons-react";
+import {
+  IconArrowLeft,
+  IconArrowUpRight,
+  IconDownload,
+  IconPointFilled,
+} from "@tabler/icons-react";
 import Image from "next/image";
 import Link from "next/link";
 import { type CSSProperties, Fragment, type ReactNode } from "react";
-import { cmyk, contrast, level, readableOn, rgb } from "@/brand/color.ts";
+import { cmyk, readableOn, rgb } from "@/brand/color.ts";
 import type { BrandGuide, Row } from "@/brand/types.ts";
 import { BRAND_FONT_CLASSES } from "@/lib/brand-fonts.ts";
 import { DISPLAY_STYLE, MONO_STYLE } from "@/lib/fonts.ts";
@@ -10,19 +15,49 @@ import { ThemeToggle } from "../theme-toggle.tsx";
 import { BrandActions } from "./brand-actions.tsx";
 import { BRAND_SECTIONS } from "@/brand/sections.ts";
 import { BrandNav } from "./brand-nav.tsx";
+import styles from "./lockup-sizes.module.css";
+import { Prose } from "./prose.tsx";
 import { TypeScale } from "./type-scale.tsx";
 
 const TILE = "br:xl bw:1 bs:s bc:border o:h";
 const CAPTION = "m:0 fs:xs c:text-dim";
 const H3 = "m:0 fs:lg fw:600";
+const DOT = 5;
+
+const MONTHS = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
+];
+
+/** An ISO date as `8 December 2026`, without a locale's say. */
+function longDate(iso: string): string {
+  const [year, month, day] = iso.split("-").map(Number);
+  return `${day} ${MONTHS[month - 1]} ${year}`;
+}
+
+function Dot() {
+  return <IconPointFilled size={DOT} aria-hidden="true" />;
+}
 
 function Section({ id, children }: { id: string; children: ReactNode }) {
   const index = BRAND_SECTIONS.findIndex((s) => s.id === id);
   const label = BRAND_SECTIONS[index].label;
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="d:f fd:c g:16 pt:24">
-      <span id={`${id}-title`} className="fs:xs c:text-dim" style={MONO_STYLE}>
-        {String(index + 1).padStart(2, "0")} · {label}
+      <span id={`${id}-title`} className="d:f ai:c g:2 fs:xs c:text-dim" style={MONO_STYLE}>
+        {String(index + 1).padStart(2, "0")}
+        <Dot />
+        {label}
       </span>
       {children}
     </section>
@@ -43,21 +78,36 @@ function Rows({ rows }: { rows: Row[] }) {
     <dl className="m:0 btw:1 bs:s bc:border">
       {rows.map((row) => (
         <div key={row.label} className="d:g @sm:gtc:3 g:2 py:4 bbw:1 bs:s bc:border">
-          <dt className="fs:sm fw:500">{row.label}</dt>
-          <dd className="m:0 fs:sm c:text-dim @sm:gc-s:2">{row.text}</dd>
+          <dt className="fs:sm fw:500">
+            <Prose text={row.label} />
+          </dt>
+          <dd className="m:0 fs:sm c:text-dim @sm:gc-s:2">
+            <Prose text={row.text} />
+          </dd>
         </div>
       ))}
     </dl>
   );
 }
 
-function Logo({ src, height, ratio }: { src: string; height: number; ratio: number }) {
+function Logo({
+  src,
+  height,
+  ratio,
+  eager,
+}: {
+  src: string;
+  height: number;
+  ratio: number;
+  eager?: boolean;
+}) {
   return (
     <Image
       src={src}
       alt=""
       width={Math.round(height * ratio)}
       height={height}
+      loading={eager ? "eager" : undefined}
       className="d:b max-w:100% h:auto"
     />
   );
@@ -76,6 +126,7 @@ function Shot({ src, url, alt }: { src: string; url: string; alt: string }) {
         width={1440}
         height={900}
         sizes="(min-width: 64rem) 45rem, 100vw"
+        unoptimized
         className={`d:b w:100% h:auto ar:var(--ar) of:c op:t ${TILE}`}
         style={{ "--ar": "16 / 10" } as CSSProperties}
       />
@@ -88,16 +139,21 @@ function Shot({ src, url, alt }: { src: string; url: string; alt: string }) {
   );
 }
 
-export function BrandPage({ guide }: { guide: BrandGuide }) {
+export function BrandPage({ guide, createdAt }: { guide: BrandGuide; createdAt: string }) {
   const { marks, tiles, scale } = guide;
   const markWidth = 80;
   const markHeight = Math.round(markWidth / marks.markRatio);
+  const facts = [
+    { label: "Product", text: guide.product },
+    { label: "Created at", text: longDate(createdAt) },
+    { label: "Site", text: guide.site, href: `https://${guide.site}` },
+  ];
 
   return (
     <div className={`min-h:dvh bg:page c:text s::bg:accent/25 ${BRAND_FONT_CLASSES}`}>
       <div className="max-w:300 mx:auto px:6 d:f g:12">
         <aside className="d:none @lg:d:f fd:c g:10 p:st t:0 h:dvh py:10 w:56 fs:0">
-          <Link href="/project" className="d:if ai:c g:2 fs:sm td:none c:text-dim h:c:text">
+          <Link href="/#projects" className="d:if ai:c g:2 fs:sm td:none c:text-dim h:c:text">
             <IconArrowLeft size={16} stroke={1.5} aria-hidden="true" />
             All projects
           </Link>
@@ -108,7 +164,7 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
 
         <main id="main" className="f:1 min-w:0 max-w:180 pb:32">
           <div className="d:f @lg:d:none ai:c jc:sb pt:8">
-            <Link href="/project" className="d:if ai:c g:2 fs:sm td:none c:text-dim h:c:text">
+            <Link href="/#projects" className="d:if ai:c g:2 fs:sm td:none c:text-dim h:c:text">
               <IconArrowLeft size={16} stroke={1.5} aria-hidden="true" />
               All projects
             </Link>
@@ -121,12 +177,14 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
             aria-labelledby="foundation-title"
             className="d:f fd:c g:6 pt:10"
           >
-            <span className="fs:xs c:text-dim" style={MONO_STYLE}>
-              01 · Foundation
+            <span className="d:f ai:c g:2 fs:xs c:text-dim" style={MONO_STYLE}>
+              01
+              <Dot />
+              Foundation
             </span>
             <div className="d:f fd:c g:3">
               <h1 id="foundation-title" className="m:0 fs:4xl lh:2" style={DISPLAY_STYLE}>
-                {guide.name} brand guide
+                {guide.name} guidelines
               </h1>
               <p className="m:0 fs:lg c:text-dim lh:4">{guide.tagline}</p>
             </div>
@@ -137,12 +195,25 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
               <Logo src={marks.logoLight} height={104} ratio={marks.logoRatio} />
             </div>
             <div className="d:g @md:gtc:3 g:8 pt:6 btw:1 bs:s bc:border">
-              <p className="m:0 fs:sm lh:5 @md:gc-s:2">{guide.intro}</p>
+              <p className="m:0 fs:sm lh:5 @md:gc-s:2">
+                <Prose text={guide.intro} />
+              </p>
               <dl className="m:0 d:g gtc:2 g:2 fs:xs">
-                {guide.facts.map((fact) => (
+                {facts.map((fact) => (
                   <Fragment key={fact.label}>
                     <dt className="c:text-dim">{fact.label}</dt>
-                    <dd className="m:0 ow:bw">{fact.text}</dd>
+                    <dd className="m:0 ow:bw">
+                      {fact.href ? (
+                        <a
+                          href={fact.href}
+                          className="c:text td:none bbw:1 bs:s bc:accent/40 h:c:accent h:bc:accent tp:c tdu:150"
+                        >
+                          {fact.text}
+                        </a>
+                      ) : (
+                        fact.text
+                      )}
+                    </dd>
                   </Fragment>
                 ))}
               </dl>
@@ -152,16 +223,27 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
           <Section id="marks">
             <Block title="Lockup sizes">
               <ul
-                className={`cs:l m:0 px:8 py:2 lst:none ${TILE}`}
-                style={{ background: tiles.light }}
+                className={`m:0 px:8 py:2 lst:none ${TILE}`}
+                style={{ background: `light-dark(${tiles.light}, ${tiles.dark})` }}
               >
                 {[48, 38, 30, 22].map((h, i) => (
                   <li key={h} className="d:f ai:c jc:sb g:4 py:6 bbw:1 lc:bbw:0 bs:s bc:border">
                     <div className="min-w:0">
-                      <Logo src={marks.logoLight} height={h} ratio={marks.logoRatio} />
+                      <span className={styles.light}>
+                        <Logo src={marks.logoLight} height={h} ratio={marks.logoRatio} eager />
+                      </span>
+                      <span className={styles.dark}>
+                        <Logo src={marks.logoDark} height={h} ratio={marks.logoRatio} eager />
+                      </span>
                     </div>
-                    <span className="fs:xs c:text-dim ws:nw" style={MONO_STYLE}>
-                      {h} px{i === 3 ? " · smallest" : ""}
+                    <span className="d:f ai:c g:1 fs:xs c:text-dim ws:nw" style={MONO_STYLE}>
+                      {h} px
+                      {i === 3 && (
+                        <>
+                          <Dot />
+                          smallest
+                        </>
+                      )}
                     </span>
                   </li>
                 ))}
@@ -186,7 +268,9 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
                         ratio={marks.logoRatio}
                       />
                     </div>
-                    <figcaption className={CAPTION}>{tile.note}</figcaption>
+                    <figcaption className={CAPTION}>
+                      <Prose text={tile.note} />
+                    </figcaption>
                   </figure>
                 ))}
               </div>
@@ -210,16 +294,10 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
                   <span
                     key={JSON.stringify(line)}
                     aria-hidden="true"
-                    className={`p:a o:40 ${"left" in line ? "t:0 b:0 w:px" : "l:0 r:0 h:px"}`}
-                    style={{ ...line, background: guide.colors[2].light }}
+                    className={`p:a bg:text-dim/30 ${"left" in line ? "t:0 b:0 w:px" : "l:0 r:0 h:px"}`}
+                    style={line}
                   />
                 ))}
-                <span
-                  className="gcs:2 grs:1 as:fe js:c pb:2 fs:xs"
-                  style={{ ...MONO_STYLE, color: "#5b6070" }}
-                >
-                  ½ mark
-                </span>
                 <div className="gcs:2 grs:2 d:f ai:c jc:c">
                   <Image src={marks.markLight} alt="" width={markWidth} height={markHeight} />
                 </div>
@@ -271,36 +349,22 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
 
             <Block title="Readable combinations">
               <ul className="m:0 p:0 lst:none btw:1 bs:s bc:border">
-                {guide.pairs.map((pair) => {
-                  const ratio = contrast(pair.background, pair.foreground);
-                  const grade = level(ratio);
-                  return (
-                    <li key={pair.label} className="d:f ai:c g:4 py:3 bbw:1 bs:s bc:border">
-                      <span
-                        aria-hidden="true"
-                        className="d:f ai:c jc:c w:16 h:10 br:md bw:1 bs:s bc:border fs:lg"
-                        style={{
-                          background: pair.background,
-                          color: pair.foreground,
-                          fontFamily: scale.heading.family,
-                        }}
-                      >
-                        Aa
-                      </span>
-                      <span className="f:1 fs:sm">{pair.label}</span>
-                      <span className="fs:xs c:text-dim" style={MONO_STYLE}>
-                        {ratio.toFixed(2)} : 1
-                      </span>
-                      <span
-                        className={`w:12 ta:c py:1 br:sm fs:xs fw:500 ${
-                          grade === "Fail" ? "bg:red-2 c:red-10" : "bg:green-2 c:green-10"
-                        }`}
-                      >
-                        {grade}
-                      </span>
-                    </li>
-                  );
-                })}
+                {guide.pairs.map((pair) => (
+                  <li key={pair.label} className="d:f ai:c g:4 py:3 bbw:1 bs:s bc:border">
+                    <span
+                      aria-hidden="true"
+                      className="d:f ai:c jc:c w:16 h:10 br:md bw:1 bs:s bc:border fs:lg"
+                      style={{
+                        background: pair.background,
+                        color: pair.foreground,
+                        fontFamily: scale.heading.family,
+                      }}
+                    >
+                      Aa
+                    </span>
+                    <span className="f:1 fs:sm">{pair.label}</span>
+                  </li>
+                ))}
               </ul>
             </Block>
 
@@ -331,10 +395,6 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
             </Block>
 
             <TypeScale guide={guide} />
-
-            <Block title="Voice and hierarchy">
-              <Rows rows={guide.voice} />
-            </Block>
           </Section>
 
           <Section id="applications">
@@ -385,7 +445,7 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
                 ))}
               </div>
               <p className={CAPTION}>
-                Light and dark icons on white. The shadow sets the frame apart.
+                <Prose text="Light and dark icons on [white](#ffffff). The shadow sets the frame apart." />
               </p>
             </Block>
 
@@ -406,7 +466,7 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
           </Section>
 
           <Section id="open-graph">
-            <Block title="Share image">
+            <Block title="Open Graph">
               <figure className="m:0 d:f fd:c g:3">
                 <Image
                   src={guide.openGraph.image}
@@ -416,39 +476,31 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
                   sizes="(min-width: 64rem) 45rem, 100vw"
                   className={`d:b w:100% h:auto ${TILE}`}
                 />
-                <figcaption className={CAPTION} style={MONO_STYLE}>
-                  {guide.site}/og.png · 1200 × 630
+                <figcaption className={`${CAPTION} d:f ai:c g:2`} style={MONO_STYLE}>
+                  {guide.site}/og.png
+                  <IconPointFilled size={DOT} aria-hidden="true" />
+                  1200 × 630
                 </figcaption>
               </figure>
             </Block>
           </Section>
 
           <Section id="exports">
-            <Block title="Downloads">
+            <Block title="Assets">
               <ul className="m:0 p:0 lst:none d:g gtc:2 @md:gtc:3 g:5">
                 {guide.exports.map((item) => (
                   <li key={item.label} className="d:f fd:c g:3">
                     <div
                       className={`p:r d:f ai:c jc:c ar:4/3 px:8 ${TILE}`}
-                      style={item.tile === "cover" ? undefined : { background: tiles[item.tile] }}
+                      style={{ background: tiles[item.tile] }}
                     >
-                      {item.tile === "cover" ? (
-                        <Image
-                          src={item.preview}
-                          alt=""
-                          fill
-                          sizes="(min-width: 48rem) 15rem, 100vw"
-                          className="of:c op:l"
-                        />
-                      ) : (
-                        <Image
-                          src={item.preview}
-                          alt=""
-                          width={240}
-                          height={240}
-                          className={`w:auto max-w:100% ${item.preview.includes("-logo-") ? "h:8" : "h:14"}`}
-                        />
-                      )}
+                      <Image
+                        src={item.preview}
+                        alt=""
+                        width={240}
+                        height={240}
+                        className={`w:auto max-w:100% ${item.preview.includes("-logo-") ? "h:8" : "h:14"}`}
+                      />
                     </div>
                     <div className="d:f fw:w ai:c jc:sb cg:3">
                       <span className="fs:sm fw:500">{item.label}</span>

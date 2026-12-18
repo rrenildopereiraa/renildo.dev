@@ -10,7 +10,7 @@ export type BrandColor = {
   share: number;
 };
 
-/** A text color on a background, checked for contrast on the page. */
+/** A text color on a background, shown as a sample of the pair. */
 export type ColorPair = { label: string; background: string; foreground: string };
 
 /** A typeface of the brand, with the CSS stack the page renders it in. */
@@ -32,8 +32,8 @@ export type BrandFile = { label: string; href: string };
 export type BrandExport = {
   label: string;
   preview: string;
-  /** `cover` fills the tile with the preview itself, for images such as the share image. */
-  tile: "light" | "dark" | "cover";
+  /** The tile the preview sits on. */
+  tile: "light" | "dark";
   files: BrandFile[];
 };
 
@@ -49,7 +49,8 @@ export type BrandGuide = {
   name: string;
   tagline: string;
   intro: string;
-  facts: Row[];
+  /** What the project is, in a few words, for the foundation facts. */
+  product: string;
   /** The project's site, without the scheme. */
   site: string;
   marks: {
@@ -73,8 +74,7 @@ export type BrandGuide = {
   pairs: ColorPair[];
   colorRules: Row[];
   typefaces: Typeface[];
-  scale: { heading: TypeRole; body: TypeRole; base: number; ratio: number; sample: string };
-  voice: Row[];
+  scale: { heading: TypeRole; body: TypeRole; base: number; ratio: number };
   openGraph: { image: string };
   screenshots: Screenshot[];
   exports: BrandExport[];

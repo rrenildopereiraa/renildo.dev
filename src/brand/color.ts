@@ -15,19 +15,6 @@ function luminance(hex: string): number {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 }
 
-/** WCAG contrast ratio between two hex colors. */
-export function contrast(a: string, b: string): number {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-}
-
-/** The WCAG level body text reaches at this ratio. */
-export function level(ratio: number): "AAA" | "AA" | "Fail" {
-  if (ratio >= 7) return "AAA";
-  if (ratio >= 4.5) return "AA";
-  return "Fail";
-}
-
 export function rgb(hex: string): string {
   return `RGB ${channels(hex).join(" ")}`;
 }
