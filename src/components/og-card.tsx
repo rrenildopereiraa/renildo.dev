@@ -3,7 +3,6 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { ReactNode } from "react";
-import { site } from "@/site.config.ts";
 
 export const OG_SIZE = { width: 1200, height: 630 };
 
@@ -119,20 +118,8 @@ export function OgCard({
         </div>
       </div>
 
-      <div
-        style={{
-          display: "flex",
-          alignItems: "flex-end",
-          justifyContent: "space-between",
-          marginTop: 26,
-        }}
-      >
+      <div style={{ display: "flex", alignItems: "flex-end", marginTop: 26 }}>
         <span style={{ fontSize: 22, color: COLOR.dim }}>{footnote}</span>
-        <span
-          style={{ fontFamily: "Reenie Beanie", fontSize: 58, lineHeight: 1, color: COLOR.accent }}
-        >
-          {site.firstName}
-        </span>
       </div>
     </div>
   );

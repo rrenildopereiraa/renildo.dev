@@ -7,8 +7,6 @@
 
 export type Identity = {
   name: string;
-  /** The name as it is signed. */
-  firstName: string;
   role: string;
   url: string;
   linkedin: string;

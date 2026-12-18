@@ -10,8 +10,8 @@ function file(...parts: string[]) {
 
 /**
  * The site's families for Satori, which reads TrueType but not WOFF2. Geist
- * Sans and Mono ship TTFs in the `geist` package; the heading and signature
- * faces are committed under `src/assets/fonts`.
+ * Sans and Mono ship TTFs in the `geist` package; the heading face is
+ * committed under `src/assets/fonts`.
  */
 export function ogFonts() {
   return [
@@ -37,12 +37,6 @@ export function ogFonts() {
       name: "DM Sans",
       data: file(ASSETS, "dm-sans-500.ttf"),
       weight: 500 as const,
-      style: "normal" as const,
-    },
-    {
-      name: "Reenie Beanie",
-      data: file(ASSETS, "reenie-beanie-400.ttf"),
-      weight: 400 as const,
       style: "normal" as const,
     },
   ];

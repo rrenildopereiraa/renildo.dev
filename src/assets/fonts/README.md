@@ -15,11 +15,9 @@ The upstream `OFL.txt` is not vendored here; add it from
 want the full text alongside the files.
 
 `dm-sans-500.ttf` is [DM Sans](https://fonts.google.com/specimen/DM+Sans)
-Medium by Colophon Foundry, and `reenie-beanie-400.ttf` is
-[Reenie Beanie](https://fonts.google.com/specimen/Reenie+Beanie) Regular by
-James Grieshaber. Both were fetched from Google Fonts as TrueType and are used
-for the page headings and the signature on the social cards. Satori draws those
-cards and reads TrueType but not WOFF2; the site itself loads the same families
-through `next/font`.
+Medium by Colophon Foundry. It was fetched from Google Fonts as TrueType and is
+used for the page headings and the social cards. Satori draws those cards and
+reads TrueType but not WOFF2; the site itself loads the family through
+`next/font`.
 
 Licensed under the [SIL Open Font License 1.1](https://openfontlicense.org).
