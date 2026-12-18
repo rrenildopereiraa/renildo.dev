@@ -58,15 +58,15 @@ export const prisharp: BrandGuide = {
   ],
   colorRules: [
     {
-      label: "[Paper](#f3f4f7/#0d0f14) first",
-      text: "Most of every layout is paper. Color marks what you can act on.",
+      label: "Paper first",
+      text: "Most of every layout is [paper](#f3f4f7/#0d0f14). Color marks what you can act on.",
     },
     {
-      label: "[Accent](#2b44ff/#8394ff) for actions",
+      label: "Accent for actions",
       text: "Links, buttons and the selected state. Never large fills.",
     },
     {
-      label: "[Mark color](#8394ff/#b7c2ff) is for the mark",
+      label: "Mark color is for the mark",
       text: "It fails as text on paper, so it stays in the logo and illustrations.",
     },
   ],

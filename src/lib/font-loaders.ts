@@ -1,14 +1,14 @@
+import { DM_Sans } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import { GeistSans } from "geist/font/sans";
-import { Hanken_Grotesk } from "next/font/google";
 
 /**
- * Headings: the variable grotesque the home page and project pages use.
- * Body and UI keep Geist Sans, and the monospace details keep Geist Mono.
+ * Headings: DM Sans, an open geometric sans close to the Circular Lemon Squeezy
+ * sets its headings in. Body and UI keep Geist Sans, and monospace details Geist Mono.
  */
-const hankenGrotesk = Hanken_Grotesk({
+const dmSans = DM_Sans({
   subsets: ["latin"],
-  variable: "--font-hanken-grotesk",
+  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -18,4 +18,4 @@ const hankenGrotesk = Hanken_Grotesk({
  * `next/font` only runs in the app tree, and route handlers such as the
  * sitemap import the MDX components that read `fonts.ts`.
  */
-export const FONT_CLASSES = `${GeistSans.variable} ${GeistMono.variable} ${hankenGrotesk.variable}`;
+export const FONT_CLASSES = `${GeistSans.variable} ${GeistMono.variable} ${dmSans.variable}`;

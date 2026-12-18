@@ -6,11 +6,12 @@ export const MONO_STYLE = {
 } as const;
 
 /**
- * The display face for page headings: a variable grotesque, so the heading
- * keeps its weight and tight tracking at every size.
+ * The display face for page headings: DM Sans, a geometric sans close to the
+ * Circular that Lemon Squeezy uses, variable so it keeps its weight and tight
+ * tracking at every size.
  */
 export const DISPLAY_STYLE = {
-  fontFamily: "var(--font-hanken-grotesk), system-ui, sans-serif",
-  fontWeight: 700,
-  letterSpacing: "-0.02em",
+  fontFamily: "var(--font-dm-sans), system-ui, sans-serif",
+  fontWeight: 500,
+  letterSpacing: "-0.03em",
 } as const;

@@ -34,9 +34,9 @@ export function ogFonts() {
       style: "normal" as const,
     },
     {
-      name: "Hanken Grotesk",
-      data: file(ASSETS, "hanken-grotesk-700.ttf"),
-      weight: 700 as const,
+      name: "DM Sans",
+      data: file(ASSETS, "dm-sans-500.ttf"),
+      weight: 500 as const,
       style: "normal" as const,
     },
     {

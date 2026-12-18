@@ -13,6 +13,7 @@ export function BrandActions({ guide }: { guide: BrandGuide }) {
       icon={<IconDownload className={ICON} aria-hidden="true" />}
       render={<a href={`/project/${guide.slug}/brand.zip`} download />}
       nativeButton={false}
+      className="jc:fs"
     >
       Download all assets
     </Button>

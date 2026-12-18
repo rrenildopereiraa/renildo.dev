@@ -97,11 +97,11 @@ export function OgCard({
         <div
           style={{
             display: "flex",
-            fontFamily: "Hanken Grotesk",
-            fontWeight: 700,
+            fontFamily: "DM Sans",
+            fontWeight: 500,
             fontSize: 64,
             lineHeight: 1.2,
-            letterSpacing: -1.3,
+            letterSpacing: -2,
           }}
         >
           {title}

@@ -14,8 +14,8 @@ The upstream `OFL.txt` is not vendored here; add it from
 [the source repository](https://github.com/floriankarsten/space-grotesk) if you
 want the full text alongside the files.
 
-`hanken-grotesk-700.ttf` is [Hanken Grotesk](https://fonts.google.com/specimen/Hanken+Grotesk)
-Bold by Alfredo Marco Pradil, and `reenie-beanie-400.ttf` is
+`dm-sans-500.ttf` is [DM Sans](https://fonts.google.com/specimen/DM+Sans)
+Medium by Colophon Foundry, and `reenie-beanie-400.ttf` is
 [Reenie Beanie](https://fonts.google.com/specimen/Reenie+Beanie) Regular by
 James Grieshaber. Both were fetched from Google Fonts as TrueType and are used
 for the page headings and the signature on the social cards. Satori draws those

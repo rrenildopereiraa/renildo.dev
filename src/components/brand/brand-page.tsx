@@ -78,9 +78,7 @@ function Rows({ rows }: { rows: Row[] }) {
     <dl className="m:0 btw:1 bs:s bc:border">
       {rows.map((row) => (
         <div key={row.label} className="d:g @sm:gtc:3 g:2 py:4 bbw:1 bs:s bc:border">
-          <dt className="fs:sm fw:500">
-            <Prose text={row.label} />
-          </dt>
+          <dt className="fs:sm fw:500">{row.label}</dt>
           <dd className="m:0 fs:sm c:text-dim @sm:gc-s:2">
             <Prose text={row.text} />
           </dd>
@@ -158,7 +156,6 @@ export function BrandPage({ guide, createdAt }: { guide: BrandGuide; createdAt: 
             All projects
           </Link>
           <BrandNav />
-          <BrandActions guide={guide} />
           <ThemeToggle />
         </aside>
 
@@ -523,13 +520,16 @@ export function BrandPage({ guide, createdAt }: { guide: BrandGuide; createdAt: 
                   </li>
                 ))}
               </ul>
-              <a
-                href="https://fonts.google.com"
-                className="d:if ai:c g:1 fs:sm c:text-dim h:c:text td:none"
-              >
-                {guide.typefaces.map((f) => f.name).join(", ")} on Google Fonts
-                <IconArrowUpRight size={14} stroke={1.5} aria-hidden="true" />
-              </a>
+              <div className="d:f fw:w ai:c jc:sb g:4">
+                <BrandActions guide={guide} />
+                <a
+                  href="https://fonts.google.com"
+                  className="d:if ai:c g:1 fs:sm c:text-dim h:c:text td:none"
+                >
+                  {guide.typefaces.map((f) => f.name).join(", ")} on Google Fonts
+                  <IconArrowUpRight size={14} stroke={1.5} aria-hidden="true" />
+                </a>
+              </div>
             </Block>
           </Section>
         </main>

@@ -57,15 +57,15 @@ export const stylecent: BrandGuide = {
   ],
   colorRules: [
     {
-      label: "One [blue](#296ff0)",
-      text: "Brand blue stays the same in both schemes, so the primary button reads the same everywhere.",
+      label: "One blue",
+      text: "[Brand blue](#296ff0) stays the same in both schemes, so the primary button reads the same everywhere.",
     },
     {
       label: "Neutrals carry the page",
       text: "Page, ink and border do most of the work. Blue marks actions and the logo.",
     },
     {
-      label: "Dim [accent](#93b4f5) is decoration",
+      label: "Dim accent is decoration",
       text: "It fails as text on white, so it is for fills and outlines only.",
     },
   ],
