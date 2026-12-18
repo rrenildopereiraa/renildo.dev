@@ -156,9 +156,11 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
                 style={{ background: tiles.light }}
               >
                 {[48, 38, 30, 22].map((h, i) => (
-                  <li key={h} className="d:f ai:c jc:sb py:6 bbw:1 lc:bbw:0 bs:s bc:border">
-                    <Logo src={marks.logoLight} height={h} ratio={marks.logoRatio} />
-                    <span className="fs:xs c:text-dim" style={MONO_STYLE}>
+                  <li key={h} className="d:f ai:c jc:sb g:4 py:6 bbw:1 lc:bbw:0 bs:s bc:border">
+                    <div className="min-w:0">
+                      <Logo src={marks.logoLight} height={h} ratio={marks.logoRatio} />
+                    </div>
+                    <span className="fs:xs c:text-dim ws:nw" style={MONO_STYLE}>
                       {h} px{i === 3 ? " · smallest" : ""}
                     </span>
                   </li>
@@ -173,8 +175,16 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
                   { bg: tiles.dark, src: marks.logoDark, note: marks.darkNote },
                 ].map((tile) => (
                   <figure key={tile.src} className="m:0 d:f fd:c g:3">
-                    <div className={`d:f ai:c jc:c ar:1/1 ${TILE}`} style={{ background: tile.bg }}>
-                      <Logo src={tile.src} height={56} ratio={marks.logoRatio} />
+                    <div
+                      className={`d:f ai:c jc:c ar:1/1 px:8 ${TILE}`}
+                      style={{ background: tile.bg }}
+                    >
+                      {/* a wide wordmark is capped by width so it keeps clear space */}
+                      <Logo
+                        src={tile.src}
+                        height={Math.min(56, Math.round(240 / marks.logoRatio))}
+                        ratio={marks.logoRatio}
+                      />
                     </div>
                     <figcaption className={CAPTION}>{tile.note}</figcaption>
                   </figure>
