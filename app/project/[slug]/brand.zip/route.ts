@@ -16,7 +16,7 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   if (!guide) notFound();
 
   const files: Record<string, Uint8Array> = {};
-  for (const file of guide.exports) {
+  for (const file of guide.exports.flatMap((item) => item.files)) {
     const data = await readFile(path.join(process.cwd(), "public", file.href));
     files[path.basename(file.href)] = new Uint8Array(data);
   }
