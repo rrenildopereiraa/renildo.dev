@@ -1,28 +1,12 @@
 import { identity } from "./identity.config.ts";
 import type { Cv } from "./src/lib/cv.ts";
 
-/**
- * The CV, as data.
- *
- * `pnpm build` renders this into a PDF at /cv.pdf. Nothing here is used by the
- * site itself: the CV is a separate document that happens to borrow the site's
- * palette and typeface, so editing this file can't change the portfolio.
- *
- * Written to survive an applicant tracking system, which is the thing that
- * reads it before a person does. That means one column, real text rather than
- * images, and section headings with the names those parsers already look for.
- * Keep it that way and the layout will keep parsing cleanly.
- */
-
 export const cv: Cv = {
   person: {
     ...identity,
     location: "Barreiro, Portugal",
-    email: "rrenildopereiraa@icloud.com",
-
-    // Read from the environment; see README for what that does and doesn't
-    // protect.
-    phone: process.env.CV_PHONE,
+    email: "rrenildopereiraa@proton.me",
+    phone: process.env.CV_CONTACT,
   },
 
   summary:
@@ -40,6 +24,20 @@ export const cv: Cv = {
         "Support customers across voice, email and chat, answering questions and presenting solutions clearly and professionally.",
         "Analyze customer needs, diagnose problems and route each case according to internal procedures.",
         "Work with other departments to resolve issues that need further investigation or follow-up.",
+      ],
+    },
+  ],
+
+  projects: [
+    {
+      name: "Stylecent",
+      url: "https://stylecentcss.com",
+      role: "Creator & Developer",
+      startDate: "December 2026",
+      endDate: "Present",
+      description: [
+        "Built an atomic CSS framework made for AI agents to write, with a linter and CLI that ship styles as one lightweight stylesheet.",
+        "Designed the visual identity and built the documentation and product site.",
       ],
     },
   ],

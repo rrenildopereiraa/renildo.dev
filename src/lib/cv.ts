@@ -27,6 +27,16 @@ export type Education = {
   year: string;
 };
 
+export type Project = {
+  name: string;
+  url: string;
+  role?: string;
+  /** Free text, matching the experience dates. */
+  startDate: string;
+  endDate: string;
+  description: string[];
+};
+
 export type Language = {
   name: string;
   level: string;
@@ -37,7 +47,7 @@ export type CvPerson = Identity & {
   location: string;
   email: string;
   /**
-   * Optional, and read from `CV_PHONE` rather than written down: the config is
+   * Optional, and read from `CV_CONTACT` rather than written down: the config is
    * committed to a public repository, and leaving this unset keeps the number
    * off GitHub while the PDF still renders.
    */
@@ -49,6 +59,7 @@ export type Cv = {
   /** The opening paragraph. Three or four sentences reads best. */
   summary: string;
   experience: Experience[];
+  projects: Project[];
   education: Education[];
   skills: string[];
   languages: Language[];

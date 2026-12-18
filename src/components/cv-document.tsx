@@ -216,6 +216,28 @@ export function CvDocument() {
           ))}
         </Section>
 
+        <Section title="Projects">
+          {cv.projects.map((project) => (
+            <View key={project.name} style={styles.entry} wrap={false}>
+              <View style={styles.entryHeader}>
+                <Text style={styles.jobTitle}>
+                  {project.name}
+                  {project.role ? ` · ${project.role}` : ""}
+                </Text>
+                <Text style={styles.dates}>
+                  {project.startDate} – {project.endDate}
+                </Text>
+              </View>
+              <Text style={styles.company}>
+                <Link src={project.url} style={styles.link}>
+                  {project.url.replace(/^https?:\/\//, "")}
+                </Link>
+              </Text>
+              <Bullets items={project.description} />
+            </View>
+          ))}
+        </Section>
+
         <Section title="Education">
           {cv.education.map((entry) => (
             <View key={entry.institution} style={styles.entry} wrap={false}>
