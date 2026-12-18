@@ -1,10 +1,7 @@
-import createMDX from "@next/mdx";
-import eclipsa from "./src/themes/eclipsa.json" with { type: "json" };
-import eclipsaLight from "./src/themes/eclipsa-light.json" with { type: "json" };
+import type { NextConfig } from "next";
 
-const nextConfig = {
+const nextConfig: NextConfig = {
   reactStrictMode: true,
-  pageExtensions: ["ts", "tsx", "mdx"],
   async redirects() {
     return [
       { source: "/projects", destination: "/project", permanent: true },
@@ -17,20 +14,4 @@ const nextConfig = {
   },
 };
 
-const withMDX = createMDX({
-  options: {
-    remarkPlugins: ["remark-gfm"],
-    rehypePlugins: [
-      [
-        "@shikijs/rehype",
-        {
-          themes: { light: eclipsaLight, dark: eclipsa },
-          defaultColor: "light-dark()",
-          cssVariablePrefix: "--s-",
-        },
-      ],
-    ],
-  },
-});
-
-export default withMDX(nextConfig);
+export default nextConfig;
