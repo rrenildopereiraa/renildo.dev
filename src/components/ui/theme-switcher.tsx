@@ -56,6 +56,8 @@ export interface ThemeSwitcherProps {
   storageKey?: string;
   /** Draws the icons alone, keeping each label as its accessible name. */
   iconOnly?: boolean;
+  /** Drops the track and raised key for bare icons in a row. */
+  minimal?: boolean;
   /** Height of the track and its options. */
   size?: Size;
   /**
@@ -95,6 +97,7 @@ export default function ThemeSwitcher({
   onValueChange,
   storageKey,
   iconOnly = false,
+  minimal = false,
   size = "md",
   shape: shapeProp,
   disabled = false,
@@ -143,21 +146,24 @@ export default function ThemeSwitcher({
       onValueChange={pick}
       disabled={disabled}
       className={merge(
-        "p:r d:f w:fc bg:well bs-o:sunk",
+        "p:r d:f w:fc",
+        minimal ? "g:2 p:1" : "bg:well bs-o:sunk",
         RADIUS.bar[shape],
         disabled ? "o:60" : "",
         className,
       )}
     >
-      <span
-        aria-hidden
-        style={indicator.style}
-        className={merge(
-          "p:a l:0 t:0 zi:0 bg:raised bs-o:key bw:1 bc:rim",
-          RADIUS.control[shape],
-          animated && indicator.ready && "tp:a tdu:300 ttf:out-quart @prm:tp:none",
-        )}
-      />
+      {!minimal && (
+        <span
+          aria-hidden
+          style={indicator.style}
+          className={merge(
+            "p:a l:0 t:0 zi:0 bg:raised bs-o:key bw:1 bc:rim",
+            RADIUS.control[shape],
+            animated && indicator.ready && "tp:a tdu:300 ttf:out-quart @prm:tp:none",
+          )}
+        />
+      )}
       {THEMES.map((theme) => (
         <Toggle
           key={theme.value}
@@ -169,8 +175,14 @@ export default function ThemeSwitcher({
               "p:r zi:10 d:f ai:c jc:c bg:transparent fw:500 us:none tp:c tdu:150 ttf:io @prm:tp:none",
               disabled ? "c:na" : "c:p",
               iconOnly ? ICON_ONLY[size] : SIZES[size],
-              RADIUS.control[shape],
-              state.pressed ? PICKED : UNPICKED,
+              minimal ? "" : RADIUS.control[shape],
+              minimal
+                ? state.pressed
+                  ? "c:accent"
+                  : "c:text-dim/60 h:c:text"
+                : state.pressed
+                  ? PICKED
+                  : UNPICKED,
             )
           }
         >

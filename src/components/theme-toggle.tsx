@@ -8,7 +8,7 @@ import ThemeSwitcher from "./ui/theme-switcher.tsx";
 const TO_SWITCHER = { light: "light", dark: "dark", auto: "system" } as const;
 const FROM_SWITCHER: Record<string, ColorScheme> = { light: "light", dark: "dark", system: "auto" };
 
-export function ThemeToggle() {
+export function ThemeToggle({ minimal = false }: { minimal?: boolean }) {
   const { scheme, set } = useColorScheme();
 
   return (
@@ -16,6 +16,7 @@ export function ThemeToggle() {
       iconOnly
       size="sm"
       shape="pill"
+      minimal={minimal}
       value={TO_SWITCHER[scheme]}
       onValueChange={(next) => set(FROM_SWITCHER[next] ?? "auto")}
     />

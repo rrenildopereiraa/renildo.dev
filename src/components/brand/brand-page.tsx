@@ -150,13 +150,21 @@ export function BrandPage({ guide, createdAt }: { guide: BrandGuide; createdAt: 
   return (
     <div className={`min-h:dvh bg:page c:text s::bg:accent/25 ${BRAND_FONT_CLASSES}`}>
       <div className="max-w:300 mx:auto px:6 d:f g:12">
-        <aside className="d:none @lg:d:f fd:c g:10 p:st t:0 h:dvh py:10 w:56 fs:0">
-          <Link href="/#projects" className="d:if ai:c g:2 fs:sm td:none c:text-dim h:c:text">
-            <IconArrowLeft size={16} stroke={1.5} aria-hidden="true" />
-            All projects
-          </Link>
+        <aside className="d:none @lg:d:f fd:c g:8 p:st t:0 h:dvh py:10 w:80 fs:0">
+          <div className="d:f ai:c jc:sb">
+            <Link
+              href="/#projects"
+              className="d:if ai:c g:2 fs:xs td:none c:text-dim h:c:text tp:c tdu:150"
+            >
+              <IconArrowLeft size={15} stroke={1.5} aria-hidden="true" />
+              All projects
+            </Link>
+            <span className="fs:xs c:text-dim/60" style={MONO_STYLE}>
+              CH. 01–{String(BRAND_SECTIONS.length).padStart(2, "0")}
+            </span>
+          </div>
           <BrandNav />
-          <ThemeToggle />
+          <ThemeToggle minimal />
         </aside>
 
         <main id="main" className="f:1 min-w:0 max-w:180 pb:32">
