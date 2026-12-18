@@ -1,3 +1,4 @@
+import { brandExports } from "./exports.ts";
 import type { BrandGuide } from "./types.ts";
 
 const INTER = "var(--font-inter), sans-serif";
@@ -102,22 +103,11 @@ export const stylecent: BrandGuide = {
       text: "stylecentcss in commands and package names, Stylecent in prose.",
     },
   ],
-  openGraph: { image: `${DIR}/og.png`, title: "Stylecent: atomic CSS for your agent" },
+  openGraph: { image: `${DIR}/og.png` },
   screenshots: [
     { url: "https://stylecentcss.com/docs/get-started", image: `${DIR}/shots/get-started.png` },
     { url: "https://stylecentcss.com/docs/color-system", image: `${DIR}/shots/color-system.png` },
     { url: "https://stylecentcss.com/docs/field-sizing", image: `${DIR}/shots/field-sizing.png` },
   ],
-  exports: [
-    { label: "Logo, light · SVG", href: `${DIR}/stylecent-logo-on-light.svg` },
-    { label: "Logo, light · PNG", href: `${DIR}/stylecent-logo-on-light.png` },
-    { label: "Logo, dark · SVG", href: `${DIR}/stylecent-logo-on-dark.svg` },
-    { label: "Logo, dark · PNG", href: `${DIR}/stylecent-logo-on-dark.png` },
-    { label: "Mark, light · SVG", href: `${DIR}/stylecent-mark-on-light.svg` },
-    { label: "Mark, light · PNG", href: `${DIR}/stylecent-mark-on-light.png` },
-    { label: "Mark, dark · SVG", href: `${DIR}/stylecent-mark-on-dark.svg` },
-    { label: "Mark, dark · PNG", href: `${DIR}/stylecent-mark-on-dark.png` },
-    { label: "App icon · SVG", href: `${DIR}/icon.svg` },
-    { label: "Open Graph · PNG", href: `${DIR}/og.png` },
-  ],
+  exports: brandExports("stylecent"),
 };

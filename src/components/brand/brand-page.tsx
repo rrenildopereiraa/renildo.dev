@@ -421,55 +421,53 @@ export function BrandPage({ guide }: { guide: BrandGuide }) {
                 </figcaption>
               </figure>
             </Block>
-
-            <Block title="Link preview">
-              <div className="d:g @sm:gtc:2 g:4">
-                {[
-                  { scheme: "cs:l", plate: "#f3f4f7" },
-                  { scheme: "cs:d", plate: "#0b0c10" },
-                ].map((preview) => (
-                  <div
-                    key={preview.scheme}
-                    className={`${preview.scheme} p:7 br:xl`}
-                    style={{ background: preview.plate }}
-                  >
-                    <div className="br:lg o:h bw:1 bs:s bc:border bg:surface">
-                      <Image
-                        src={guide.openGraph.image}
-                        alt=""
-                        width={1200}
-                        height={630}
-                        sizes="(min-width: 64rem) 20rem, 100vw"
-                        className="d:b w:100% h:auto"
-                      />
-                      <div className="d:f fd:c g:1 px:4 py:3">
-                        <span className="fs:xs c:text-dim">{guide.site}</span>
-                        <span className="fs:sm fw:600 c:text">{guide.openGraph.title}</span>
-                        <span className="fs:xs c:text-dim lh:5">{guide.tagline}</span>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <p className={CAPTION}>
-                How a shared link unfurls in chat apps and on social sites, light and dark.
-              </p>
-            </Block>
           </Section>
 
           <Section id="exports">
             <Block title="Downloads">
-              <ul className="m:0 p:0 lst:none d:g gtc:1 @sm:gtc:2 g:3">
-                {guide.exports.map((file) => (
-                  <li key={file.href}>
-                    <a
-                      href={file.href}
-                      download
-                      className="d:f ai:c jc:sb g:3 px:4 py:3 br:lg bw:1 bs:s bc:border td:none c:text h:bg:surface-2 tp:c tdu:150"
+              <ul className="m:0 p:0 lst:none d:g gtc:2 @md:gtc:3 g:5">
+                {guide.exports.map((item) => (
+                  <li key={item.label} className="d:f fd:c g:3">
+                    <div
+                      className={`p:r d:f ai:c jc:c ar:4/3 px:8 ${TILE}`}
+                      style={item.tile === "cover" ? undefined : { background: tiles[item.tile] }}
                     >
-                      <span className="fs:sm">{file.label}</span>
-                      <IconDownload size={16} stroke={1.5} aria-hidden="true" />
-                    </a>
+                      {item.tile === "cover" ? (
+                        <Image
+                          src={item.preview}
+                          alt=""
+                          fill
+                          sizes="(min-width: 48rem) 15rem, 100vw"
+                          className="of:c op:l"
+                        />
+                      ) : (
+                        <Image
+                          src={item.preview}
+                          alt=""
+                          width={240}
+                          height={240}
+                          className={`w:auto max-w:100% ${item.preview.includes("-logo-") ? "h:8" : "h:14"}`}
+                        />
+                      )}
+                    </div>
+                    <div className="d:f fw:w ai:c jc:sb cg:3">
+                      <span className="fs:sm fw:500">{item.label}</span>
+                      <span className="d:f g:1">
+                        {item.files.map((file) => (
+                          <a
+                            key={file.href}
+                            href={file.href}
+                            download
+                            aria-label={`Download ${item.label} as ${file.label}`}
+                            className="d:if ai:c g:1 px:2 py:1 br:md fs:xs c:text-dim td:none h:bg:surface-2 h:c:text tp:c tdu:150"
+                            style={MONO_STYLE}
+                          >
+                            <IconDownload size={13} stroke={1.5} aria-hidden="true" />
+                            {file.label}
+                          </a>
+                        ))}
+                      </span>
+                    </div>
                   </li>
                 ))}
               </ul>

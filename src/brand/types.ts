@@ -28,6 +28,15 @@ export type TypeRole = { family: string; name: string; weight: number; tracking:
 /** A file to download, served from `public/`. */
 export type BrandFile = { label: string; href: string };
 
+/** One downloadable asset: a preview on its tile, and its files by format. */
+export type BrandExport = {
+  label: string;
+  preview: string;
+  /** `cover` fills the tile with the preview itself, for images such as the share image. */
+  tile: "light" | "dark" | "cover";
+  files: BrandFile[];
+};
+
 /** A screenshot of a live page, written by `tools/brand-shots.ts`. */
 export type Screenshot = { url: string; image: string };
 
@@ -66,7 +75,7 @@ export type BrandGuide = {
   typefaces: Typeface[];
   scale: { heading: TypeRole; body: TypeRole; base: number; ratio: number; sample: string };
   voice: Row[];
-  openGraph: { image: string; title: string };
+  openGraph: { image: string };
   screenshots: Screenshot[];
-  exports: BrandFile[];
+  exports: BrandExport[];
 };

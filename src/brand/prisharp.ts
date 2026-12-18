@@ -1,3 +1,4 @@
+import { brandExports } from "./exports.ts";
 import type { BrandGuide } from "./types.ts";
 
 const SERIF = "var(--font-instrument-serif), serif";
@@ -118,7 +119,7 @@ export const prisharp: BrandGuide = {
       text: "Headings in Instrument Serif, everything else in Geist Mono.",
     },
   ],
-  openGraph: { image: `${DIR}/og.png`, title: "Prisharp: see what any site is built with" },
+  openGraph: { image: `${DIR}/og.png` },
   screenshots: [
     { url: "https://www.prisharp.com/docs/technologies/", image: `${DIR}/shots/technologies.png` },
     { url: "https://www.prisharp.com/", image: `${DIR}/shots/home.png` },
@@ -127,16 +128,5 @@ export const prisharp: BrandGuide = {
       image: `${DIR}/shots/chrome-web-store.png`,
     },
   ],
-  exports: [
-    { label: "Logo, light · SVG", href: `${DIR}/prisharp-logo-on-light.svg` },
-    { label: "Logo, light · PNG", href: `${DIR}/prisharp-logo-on-light.png` },
-    { label: "Logo, dark · SVG", href: `${DIR}/prisharp-logo-on-dark.svg` },
-    { label: "Logo, dark · PNG", href: `${DIR}/prisharp-logo-on-dark.png` },
-    { label: "Mark, light · SVG", href: `${DIR}/prisharp-mark-on-light.svg` },
-    { label: "Mark, light · PNG", href: `${DIR}/prisharp-mark-on-light.png` },
-    { label: "Mark, dark · SVG", href: `${DIR}/prisharp-mark-on-dark.svg` },
-    { label: "Mark, dark · PNG", href: `${DIR}/prisharp-mark-on-dark.png` },
-    { label: "App icon · SVG", href: `${DIR}/icon.svg` },
-    { label: "Open Graph · PNG", href: `${DIR}/og.png` },
-  ],
+  exports: brandExports("prisharp"),
 };
