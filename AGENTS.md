@@ -35,6 +35,7 @@ Sessions are cleared after each solved issue and closed PR, so nothing carries o
 - Never commit to `main` directly. Every change goes through a PR.
 - Open one PR per phase of work, each on its own branch named `feat/`, `fix/` or `chore/` plus a word or two of plain English: `feat/dark-mode`, `fix/nav-overflow`, `chore/agent-rules`. No hashes, no generated suffixes, nothing long. Use this name even when the session suggests a generated branch.
 - After opening a PR, watch it right away (in Claude Code on the web, `subscribe_pr_activity`). Do not wait to be asked.
+- When a PR is merged or closed, or a task ends with no PR, end with one line: "Safe to clear" when everything is pushed, merged or written in an issue, or else what would be lost and how to keep it.
 - Handle every review comment. Fix what is asked, push to the PR branch and reply under the comment with what changed. If a suggestion is wrong or cannot be done, reply with why instead of ignoring it.
 - Handle every failed check. Read the job logs, fix the cause and push. Never skip, disable or delete a test, or loosen a lint rule, to get a check green.
 - Run `vp check`, `vp test` and `pnpm dlx stylecentcss lint` before each push, so a push does not fail a check the agent could have caught.
