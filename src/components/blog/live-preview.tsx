@@ -2,6 +2,7 @@
 
 import { Suspense, useEffect, useRef, useState } from "react";
 import { PREVIEWS, type PreviewName } from "@/previews/index.ts";
+import { SHEET } from "./sheet.ts";
 
 /** How far below the screen a preview starts to load. */
 const MARGIN = "400px";
@@ -29,7 +30,7 @@ export function LivePreview({ name }: { name: PreviewName }) {
 
   // the height is set before the preview loads, so nothing below it moves
   return (
-    <div ref={ref} className="d:f ai:c jc:c min-h:56 px:4 py:8">
+    <div ref={ref} className={`${SHEET} d:f ai:c jc:c min-h:56 px:2 py:8`}>
       {near && (
         <Suspense>
           <div className="max-w:100% tp:o tdu:300 @st:o:0 @prm:tp:none">

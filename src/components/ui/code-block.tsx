@@ -72,7 +72,8 @@ export interface CodeBlockProps {
   className?: string;
 }
 
-function Lines({
+/** The code itself, scrolling: for a block with a header of its own. */
+export function Lines({
   code,
   lines,
   highlightLines = [],

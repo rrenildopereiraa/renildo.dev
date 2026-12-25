@@ -1,36 +1,45 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import CodeBlock from "@/components/ui/code-block.tsx";
 import { highlight } from "@/lib/highlight.tsx";
 import type { PreviewName } from "@/previews/index.ts";
+import { PreviewCode } from "./preview-code.tsx";
 import { LivePreview } from "./live-preview.tsx";
 
-/** The files in a preview's folder that show as code, one per tab. */
-const TABS = [
-  { label: "Stylecent", file: "stylecent.tsx" },
-  { label: "Plain CSS", file: "plain.tsx" },
+/** The versions of each component. `path` is in the preview's folder, `name` what the reader saves it as. */
+const versions = (name: string) => [
+  { label: "Stylecent", files: [{ name: `${name}.tsx`, path: "stylecent.tsx" }] },
+  {
+    label: "CSS Modules",
+    files: [
+      { name: `${name}.tsx`, path: `modules/${name}.tsx` },
+      { name: `${name}.module.css`, path: `modules/${name}.module.css` },
+    ],
+  },
 ];
 
 /** A live component with the source it runs from under it, ready to copy. */
 export async function Preview({ name }: { name: PreviewName }) {
-  const tabs = await Promise.all(
-    TABS.map(async ({ label, file }) => {
-      const source = await readFile(join(process.cwd(), "src/previews", name, file), "utf8");
-      const code = source.trimEnd();
-      return { label, code, lines: await highlight(code) };
-    }),
+  const code = await Promise.all(
+    versions(name).map(async ({ label, files }) => ({
+      label,
+      files: await Promise.all(
+        files.map(async (file) => {
+          const source = await readFile(
+            join(process.cwd(), "src/previews", name, file.path),
+            "utf8",
+          );
+          const text = source.trimEnd();
+          const lang = file.path.endsWith(".css") ? "css" : "tsx";
+          return { name: file.name, code: text, lines: await highlight(text, lang) };
+        }),
+      ),
+    })),
   );
 
   return (
-    <div className="br:xl o:h bw:1 bs:s bc:border bg:surface">
+    <div className="p:1 br:xl bw:1 bs:s bc:border bg:surface-2">
       <LivePreview name={name} />
-      <CodeBlock
-        tabs={tabs}
-        maxLines={14}
-        shape="pill"
-        lineNumbers={false}
-        className="br:0 bw:0 bg:surface bs-o:none"
-      />
+      <PreviewCode versions={code} />
     </div>
   );
 }

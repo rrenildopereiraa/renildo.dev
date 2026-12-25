@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import esTagCss from "shiki/langs/es-tag-css.mjs";
 import { createHighlighter, type ThemeRegistration } from "shiki";
 
 /** Placeholder colors the theme hands back, and the site's class for each. */
@@ -27,11 +26,11 @@ const theme: ThemeRegistration = {
   ],
 };
 
-const highlighter = createHighlighter({ themes: [theme], langs: ["tsx", esTagCss] });
+const highlighter = createHighlighter({ themes: [theme], langs: ["tsx", "css"] });
 
-/** Highlights TSX at build time, one node per line, for `CodeBlock`. */
-export async function highlight(code: string): Promise<ReactNode[]> {
-  const { tokens } = (await highlighter).codeToTokens(code, { lang: "tsx", theme: "renildo" });
+/** Highlights code at build time, one node per line, for a code block. */
+export async function highlight(code: string, lang: "tsx" | "css"): Promise<ReactNode[]> {
+  const { tokens } = (await highlighter).codeToTokens(code, { lang, theme: "renildo" });
 
   return tokens.map((line, index) =>
     line.length === 0 ? (

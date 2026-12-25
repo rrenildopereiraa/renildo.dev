@@ -1,13 +1,13 @@
 import { AvatarStack } from "./stylecent.tsx";
 
 const PEOPLE = [
-  { name: "Ana", image: "/previews/ana.svg" },
-  { name: "Malik", image: "/previews/malik.svg" },
-  { name: "Inês", image: "/previews/ines.svg" },
-  { name: "Tiago", image: "/previews/tiago.svg" },
-  { name: "Rosa", image: "/previews/rosa.svg" },
-  { name: "Jonas" },
-  { name: "Yuki", image: "/previews/yuki.svg" },
+  { name: "Ana Costa" },
+  { name: "Malik Reid" },
+  { name: "Inês Lopes" },
+  { name: "Tiago Melo" },
+  { name: "Rosa Pinto" },
+  { name: "Jonas Falk" },
+  { name: "Yuki Abe" },
 ];
 
 export default function Preview() {
