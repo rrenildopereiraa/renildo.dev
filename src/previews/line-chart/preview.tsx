@@ -11,7 +11,7 @@ const SCRIPT: Move[] = [
 
 export default function Preview() {
   return (
-    <Demo script={SCRIPT} hint="Slide across">
+    <Demo script={SCRIPT}>
       <div className="w:min(28rem,calc(100vw-4.75rem))">
         <LineChart
           label="Visits per month"

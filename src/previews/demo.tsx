@@ -5,9 +5,6 @@ import { createContext, type ReactNode, useContext, useEffect, useRef, useState 
 /** Whether the previews inside play by themselves right now. */
 export const Playing = createContext(false);
 
-/** Whether someone has pressed something inside, so a hint has done its job. */
-export const Tried = createContext(false);
-
 /** Counts up every `ms` while the preview plays. */
 export function useTick(ms: number) {
   const playing = useContext(Playing);
@@ -52,35 +49,26 @@ const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2);
 
 type DemoProps = {
   script: Move[];
-  /** What to try, in a word or two beside the dot. */
-  hint: string;
   children: ReactNode;
 };
 
 /**
- * Shows what there is to try: a soft dot moves over the preview, and the
- * component gets the same events a real pointer sends. It starts over at the
- * end, and goes away for good once someone tries it.
+ * Uses the component as a person would: it gets the same events a real pointer
+ * sends, over and over. Paused, it stays as it is and goes on from there.
  */
-export function Demo({ script, hint, children }: DemoProps) {
-  const tried = useContext(Tried);
-  const playing = useContext(Playing) && !tried;
+export function Demo({ script, children }: DemoProps) {
+  const playing = useContext(Playing);
   const root = useRef<HTMLDivElement>(null);
-  const dot = useRef<HTMLDivElement>(null);
-  const circle = useRef<HTMLDivElement>(null);
-  const label = useRef<HTMLSpanElement>(null);
   const next = useRef(0);
 
   useEffect(() => {
     const box = root.current;
-    const pointer = dot.current;
-    const finger = circle.current;
-    if (!playing || !box || !pointer || !finger) return;
+    if (!playing || !box) return;
 
     let stopped = false;
     let over: Element | null = null;
     let held: Element | null = null;
-    // where the dot is, from the corner of the preview, so scrolling does not matter
+    // where the pointer is, from the corner of the preview, so scrolling does not matter
     let spot: Point = { x: box.offsetWidth * 0.7, y: box.offsetHeight * 0.8 };
 
     const send = (target: Element, type: string, relatedTarget: Element | null = null) => {
@@ -97,11 +85,6 @@ export function Demo({ script, hint, children }: DemoProps) {
     };
 
     const place = () => {
-      pointer.style.translate = `${spot.x}px ${spot.y}px`;
-      // on the side with more room
-      if (label.current) {
-        label.current.style.translate = spot.x > box.offsetWidth / 2 ? "-100%" : "0";
-      }
       if (held) return send(held, "pointermove");
       const { left, top } = box.getBoundingClientRect();
       const under = document.elementFromPoint(left + spot.x, top + spot.y);
@@ -140,7 +123,6 @@ export function Demo({ script, hint, children }: DemoProps) {
 
       await sleep(150);
       if (stopped) return;
-      finger.style.scale = "0.8";
       held = target;
       // the browser only captures pointers that exist
       for (let node: Element | null = target; node && node !== box; node = node.parentElement) {
@@ -154,18 +136,15 @@ export function Demo({ script, hint, children }: DemoProps) {
         await glide({ x: goal.x + x, y: goal.y + y }, 1000);
       }
       if (stopped) return;
-      await sleep(150);
+      await sleep(200);
       if (stopped) return;
       send(target, "pointerup");
       held = null;
-      finger.style.scale = "1";
       if (move.press) target.click();
     };
 
     const play = async () => {
       await sleep(400);
-      if (stopped) return;
-      pointer.style.opacity = "1";
       while (!stopped) {
         const move = script[next.current % script.length];
         next.current += 1;
@@ -178,11 +157,8 @@ export function Demo({ script, hint, children }: DemoProps) {
     const stop = () => {
       if (stopped) return;
       stopped = true;
-      pointer.style.opacity = "0";
-      finger.style.scale = "1";
       if (held) send(held, "pointercancel");
       held = null;
-      enter(null);
     };
 
     // lets go before the component hears of the real press, so the two never mix
@@ -197,26 +173,5 @@ export function Demo({ script, hint, children }: DemoProps) {
     };
   }, [playing, script]);
 
-  return (
-    <div ref={root} className="p:r">
-      {children}
-      <div
-        ref={dot}
-        aria-hidden
-        className="p:a l:-3 t:-3 zi:50 pe:none o:0"
-        style={{ transition: "opacity 300ms" }}
-      >
-        <div
-          ref={circle}
-          className="w:6 h:6 br:9999 bw:2 bs:s bc:white bg:text/40 bs-o:md tp:ot tdu:150"
-        />
-        <span
-          ref={label}
-          className="p:a l:3 t:7 px:2 py:1 br:9999 bg:text c:surface bs-o:md fs:xs fw:600 lh:1 ws:nw tp:ot tdu:300"
-        >
-          {hint}
-        </span>
-      </div>
-    </div>
-  );
+  return <div ref={root}>{children}</div>;
 }

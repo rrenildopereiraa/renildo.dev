@@ -1,9 +1,40 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { Fragment, useLayoutEffect, useRef } from "react";
 import styles from "./messages.module.css";
 
-type Message = { id: number; text: string; mine?: boolean };
+type Message = {
+  id: number;
+  text: string;
+  mine?: boolean;
+  /** Such as 18:04. */
+  time?: string;
+  /** Starts a new day above the message. */
+  day?: string;
+  /** Turns one tick into two, on your own messages. */
+  read?: boolean;
+  /** An emoji on the corner of the bubble. */
+  reaction?: string;
+};
+
+/** One tick when it is sent, two when it is read. */
+const Receipt = ({ read }: { read: boolean }) => (
+  <svg
+    role="img"
+    aria-label={read ? "Read" : "Sent"}
+    width={18}
+    height={10}
+    viewBox="0 0 18 10"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M1 5.5 4 8.5 10.5 1.5" />
+    {read && <path d="M8.5 8 9 8.5 15.5 1.5" />}
+  </svg>
+);
 
 /** Three dots that take turns. */
 const DOTS = (
@@ -32,7 +63,7 @@ type MessagesProps = {
   live?: boolean;
 };
 
-/** <Messages messages={[{ id: 1, text: "Hello!" }]} typing /> */
+/** <Messages messages={[{ id: 1, text: "Hello!", time: "18:04", reaction: "👋" }]} typing /> */
 export function Messages({ messages, typing = false, live = true }: MessagesProps) {
   const list = useRef<HTMLOListElement>(null);
   const last = useRef({ id: 0, bottom: 0 });
@@ -67,16 +98,28 @@ export function Messages({ messages, typing = false, live = true }: MessagesProp
       style={{ maskImage: "linear-gradient(transparent, black 5rem)" }}
     >
       <ol ref={list} className={styles.list}>
-        {messages.map(({ id, text, mine }) => (
-          <li
-            key={id}
-            data-id={id}
-            className={`${styles.row} ${mine ? styles.mine : styles.theirs}`}
-          >
-            <span className={`${styles.bubble} ${mine ? styles.myBubble : styles.theirBubble}`}>
-              {text}
-            </span>
-          </li>
+        {messages.map(({ id, text, mine, time, day, read = false, reaction }) => (
+          <Fragment key={id}>
+            {day && <li className={styles.day}>{day}</li>}
+            <li data-id={id} className={`${styles.row} ${mine ? styles.mine : styles.theirs}`}>
+              <span className={`${styles.bubble} ${mine ? styles.myBubble : styles.theirBubble}`}>
+                {text}
+                <span className={styles.meta}>
+                  {time && <time>{time}</time>}
+                  {mine && <Receipt read={read} />}
+                </span>
+                {reaction && (
+                  <span
+                    role="img"
+                    aria-label={`Reaction: ${reaction}`}
+                    className={`${styles.reaction} ${mine ? styles.myReaction : styles.theirReaction}`}
+                  >
+                    {reaction}
+                  </span>
+                )}
+              </span>
+            </li>
+          </Fragment>
         ))}
         {typing && (
           <li className={`${styles.row} ${styles.theirs}`}>

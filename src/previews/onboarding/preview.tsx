@@ -8,7 +8,7 @@ export default function Preview() {
   const [round, setRound] = useState(0);
 
   return (
-    <Demo script={SCRIPT} hint="Keep going">
+    <Demo script={SCRIPT}>
       <Onboarding
         key={round}
         steps={[

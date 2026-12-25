@@ -26,7 +26,7 @@ export default function Preview() {
   };
 
   return (
-    <Demo script={SCRIPT} hint="Press me">
+    <Demo script={SCRIPT}>
       <div className="d:g g:8 ji:c w:72">
         <Button size="lg" loading={state === "sending"} onClick={send}>
           {LABELS[state]}

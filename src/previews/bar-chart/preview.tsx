@@ -11,7 +11,7 @@ const SCRIPT: Move[] = [0, 1, 2, 3, 4, 5, 6].map((at) => ({
 
 export default function Preview() {
   return (
-    <Demo script={SCRIPT} hint="Slide across">
+    <Demo script={SCRIPT}>
       <div className="w:min(24rem,calc(100vw-4.75rem))">
         <BarChart
           label="Visits this week"

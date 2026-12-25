@@ -17,7 +17,7 @@ export default function Preview() {
   ]);
 
   return (
-    <Demo script={SCRIPT} hint="Drag me">
+    <Demo script={SCRIPT}>
       <div className="w:72">
         <SortableList label="Camping" items={items} onChange={setItems} />
       </div>

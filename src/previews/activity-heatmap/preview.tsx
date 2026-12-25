@@ -22,7 +22,7 @@ const SCRIPT: Move[] = [16, 40, 73, 87, 113].map((at) => ({
 
 export default function Preview() {
   return (
-    <Demo script={SCRIPT} hint="Slide over the days">
+    <Demo script={SCRIPT}>
       <ActivityHeatmap days={DAYS} unit="commits" />
     </Demo>
   );

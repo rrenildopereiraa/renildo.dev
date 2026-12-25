@@ -1,12 +1,43 @@
 "use client";
 
-import { useLayoutEffect, useRef } from "react";
+import { Fragment, useLayoutEffect, useRef } from "react";
 
 const ROW = "d:f tp:ot tdu:300 ttf:eo @st:o:0 @st:s:95 @prm:tp:none";
-const BUBBLE = "max-w:80% px:4 py:2 btr:xxl fs:sm ow:bw ws:pw";
+const BUBBLE = "p:r max-w:80% px:4 py:2 btr:xxl fs:sm ow:bw ws:pw";
 const THEIR_BUBBLE = "bg:accent/15 bbrr:xxl bblr:sm";
 
-type Message = { id: number; text: string; mine?: boolean };
+type Message = {
+  id: number;
+  text: string;
+  mine?: boolean;
+  /** Such as 18:04. */
+  time?: string;
+  /** Starts a new day above the message. */
+  day?: string;
+  /** Turns one tick into two, on your own messages. */
+  read?: boolean;
+  /** An emoji on the corner of the bubble. */
+  reaction?: string;
+};
+
+/** One tick when it is sent, two when it is read. */
+const Receipt = ({ read }: { read: boolean }) => (
+  <svg
+    role="img"
+    aria-label={read ? "Read" : "Sent"}
+    width={18}
+    height={10}
+    viewBox="0 0 18 10"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M1 5.5 4 8.5 10.5 1.5" />
+    {read && <path d="M8.5 8 9 8.5 15.5 1.5" />}
+  </svg>
+);
 
 /** Three dots that take turns. */
 const DOTS = (
@@ -35,7 +66,7 @@ type MessagesProps = {
   live?: boolean;
 };
 
-/** <Messages messages={[{ id: 1, text: "Hello!" }]} typing /> */
+/** <Messages messages={[{ id: 1, text: "Hello!", time: "18:04", reaction: "👋" }]} typing /> */
 export function Messages({ messages, typing = false, live = true }: MessagesProps) {
   const list = useRef<HTMLOListElement>(null);
   const last = useRef({ id: 0, bottom: 0 });
@@ -66,18 +97,34 @@ export function Messages({ messages, typing = false, live = true }: MessagesProp
       role="log"
       aria-live={live ? "polite" : "off"}
       aria-label="Messages"
-      className="d:f fd:c jc:fe w:100% h:80 o:h c:text"
+      className="d:f fd:c jc:fe w:100% h:96 o:h c:text"
       style={{ maskImage: "linear-gradient(transparent, black 5rem)" }}
     >
-      <ol ref={list} className="p:r d:f fd:c g:2">
-        {messages.map(({ id, text, mine }) => (
-          <li key={id} data-id={id} className={`${ROW} ${mine ? "jc:fe tor:br" : "jc:fs tor:bl"}`}>
-            <span
-              className={`${BUBBLE} ${mine ? "bg:indigo-7 bi-lg:b c:white bblr:xxl bbrr:sm" : THEIR_BUBBLE}`}
-            >
-              {text}
-            </span>
-          </li>
+      <ol ref={list} className="p:r d:f fd:c g:3">
+        {messages.map(({ id, text, mine, time, day, read = false, reaction }) => (
+          <Fragment key={id}>
+            {day && <li className="py:2 ta:c fs:xs c:text-dim">{day}</li>}
+            <li data-id={id} className={`${ROW} ${mine ? "jc:fe tor:br" : "jc:fs tor:bl"}`}>
+              <span
+                className={`${BUBBLE} ${mine ? "bg:indigo-7 bi-lg:b c:white bblr:xxl bbrr:sm" : THEIR_BUBBLE}`}
+              >
+                {text}
+                <span className="fl:r d:f ai:c g:1 ml:2 mt:calc(0.125rem) fs:xs ws:nw o:80">
+                  {time && <time>{time}</time>}
+                  {mine && <Receipt read={read} />}
+                </span>
+                {reaction && (
+                  <span
+                    role="img"
+                    aria-label={`Reaction: ${reaction}`}
+                    className={`p:a t:-3 d:f ai:c jc:c w:7 h:6 br:9999 bw:1 bs:s bc:text/15 bg:surface bs-o:sm fs:xs lh:1 tp:a tdu:300 @st:s:0 @prm:tp:none ${mine ? "l:-3" : "r:-3"}`}
+                  >
+                    {reaction}
+                  </span>
+                )}
+              </span>
+            </li>
+          </Fragment>
         ))}
         {typing && (
           <li className={`${ROW} jc:fs tor:bl`}>

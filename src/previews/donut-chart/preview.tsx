@@ -11,7 +11,7 @@ const SCRIPT: Move[] = [0, 1, 2, 3].map((at) => ({
 
 export default function Preview() {
   return (
-    <Demo script={SCRIPT} hint="Pick one">
+    <Demo script={SCRIPT}>
       <DonutChart
         label="Visits"
         parts={[
