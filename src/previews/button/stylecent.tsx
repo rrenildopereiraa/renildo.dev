@@ -3,11 +3,6 @@
 import { Button as Base } from "@base-ui/react/button";
 import { type ComponentProps, useState } from "react";
 
-// Colors to add to stylecent.config.mjs, under `theme.colors`:
-//   surface: { light: "#ffffff", dark: "#1a1d2e" }
-//   text:    { light: "#1b1e33", dark: "#e7e9f6" }
-//   accent:  { light: "#5d68cc", dark: "#bec6f2" }
-
 type Variant = "primary" | "plain" | "danger";
 type Size = "sm" | "md" | "lg";
 

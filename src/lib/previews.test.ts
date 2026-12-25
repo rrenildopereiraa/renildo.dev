@@ -21,3 +21,18 @@ describe.each(names)("%s in CSS Modules", (name) => {
     for (const key of used) expect(styles).toMatch(new RegExp(`\\.${key}[^\\w-]`));
   });
 });
+
+describe.each(names)("%s in Stylecent", (name) => {
+  const component = readFileSync(`${PREVIEWS}/${name}/stylecent.tsx`, "utf8");
+  const theme = readFileSync(`${PREVIEWS}/${name}/theme.mjs`, "utf8");
+  const site = readFileSync("stylecent.config.mjs", "utf8");
+  const colors = [...theme.matchAll(/^ +("?)([\w-]+)\1: (\{ light: .* \}),$/gm)];
+
+  it("lists colors it uses, as the site has them", () => {
+    expect(colors.length).toBeGreaterThan(0);
+    for (const [line, , color] of colors) {
+      expect(component).toMatch(new RegExp(`:${color}[^\\w-]`));
+      expect(site).toContain(line.trim());
+    }
+  });
+});

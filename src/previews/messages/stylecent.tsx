@@ -2,11 +2,6 @@
 
 import { useLayoutEffect, useRef } from "react";
 
-// Colors to add to stylecent.config.mjs, under `theme.colors`:
-//   text:       { light: "#1b1e33", dark: "#e7e9f6" }
-//   "text-dim": { light: "#6b7192", dark: "#949ac0" }
-//   accent:     { light: "#5d68cc", dark: "#bec6f2" }
-
 const ROW = "d:f tp:ot tdu:300 ttf:eo @st:o:0 @st:s:95 @prm:tp:none";
 const BUBBLE = "max-w:80% px:4 py:2 btr:xxl fs:sm ow:bw ws:pw";
 const THEIR_BUBBLE = "bg:accent/15 bbrr:xxl bblr:sm";

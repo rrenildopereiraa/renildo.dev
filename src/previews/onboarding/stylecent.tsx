@@ -2,12 +2,6 @@
 
 import { type PointerEvent, type ReactNode, useRef, useState } from "react";
 
-// Colors to add to stylecent.config.mjs, under `theme.colors`:
-//   surface:    { light: "#ffffff", dark: "#1a1d2e" }
-//   text:       { light: "#1b1e33", dark: "#e7e9f6" }
-//   "text-dim": { light: "#6b7192", dark: "#949ac0" }
-//   accent:     { light: "#5d68cc", dark: "#bec6f2" }
-
 const LINE = "h:2 br:9999 bg:slate-3";
 const ORANGE_KEY = "bg:orange-7 bc:orange-9";
 const YELLOW_KEY = "bg:yellow-6 bc:yellow-8";

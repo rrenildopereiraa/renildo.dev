@@ -2,11 +2,6 @@
 
 import { useState } from "react";
 
-// Colors to add to stylecent.config.mjs, under `theme.colors`:
-//   text:       { light: "#1b1e33", dark: "#e7e9f6" }
-//   "text-dim": { light: "#6b7192", dark: "#949ac0" }
-//   accent:     { light: "#5d68cc", dark: "#bec6f2" }
-
 type Part = { label: string; value: number };
 
 // four colors that stay apart for color-blind readers; put the rest in an "Other" part

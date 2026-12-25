@@ -31,6 +31,8 @@ export interface CodeBlockProps {
   icon?: ReactNode;
   /** Versions of the same snippet, one per tab, such as package managers. */
   tabs?: CodeBlockTab[];
+  /** A control beside Copy, which shows as its icon alone on phones to make room. */
+  action?: ReactNode;
   /** Lines to mark, counting from 1. */
   highlightLines?: number[];
   /** Numbers down the left. */
@@ -155,6 +157,7 @@ export default function CodeBlock({
   title,
   icon,
   tabs,
+  action,
   highlightLines,
   lineNumbers = true,
   maxLines = 20,
@@ -187,6 +190,7 @@ export default function CodeBlock({
   const copyButton = (
     <Button
       onClick={copy}
+      aria-label={copied ? copiedLabel : copyLabel}
       className={merge(
         outline,
         "d:f fs:0 ai:c g:1 h:7 px:2 bw:1 bg:raised bs-o:key bc:rim fw:500 us:none c:p h:bg:well",
@@ -199,7 +203,9 @@ export default function CodeBlock({
         from={<IconCopy className="w:4 h:4" />}
         to={<IconCheck className="w:4 h:4" />}
       />
-      <span className="fs:xs">{copied ? copiedLabel : copyLabel}</span>
+      <span className={action ? "d:none @sm:d:b fs:xs" : "fs:xs"}>
+        {copied ? copiedLabel : copyLabel}
+      </span>
     </Button>
   );
 
@@ -251,7 +257,14 @@ export default function CodeBlock({
               }}
             />
           </Tabs.List>
-          {copyButton}
+          {action ? (
+            <div className="d:f fs:0 ai:c g:2">
+              {action}
+              {copyButton}
+            </div>
+          ) : (
+            copyButton
+          )}
         </div>
         {tabs.map((item) => (
           <Tabs.Panel key={item.label} value={item.label}>

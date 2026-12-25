@@ -2,11 +2,6 @@
 
 import { type KeyboardEvent, type PointerEvent, useState } from "react";
 
-// Colors to add to stylecent.config.mjs, under `theme.colors`:
-//   text:       { light: "#1b1e33", dark: "#e7e9f6" }
-//   "text-dim": { light: "#6b7192", dark: "#949ac0" }
-//   accent:     { light: "#5d68cc", dark: "#bec6f2" }
-
 type Day = { date: string; count: number };
 
 const LEVELS = ["bg:text/10", "bg:accent/30", "bg:accent/55", "bg:accent/80", "bg:accent"];

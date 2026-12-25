@@ -3,12 +3,6 @@
 import { Tabs as Base } from "@base-ui/react/tabs";
 import { type PointerEvent, type ReactNode, useRef, useState } from "react";
 
-// Colors to add to stylecent.config.mjs, under `theme.colors`:
-//   text:       { light: "#1b1e33", dark: "#e7e9f6" }
-//   "text-dim": { light: "#6b7192", dark: "#949ac0" }
-//   accent:     { light: "#5d68cc", dark: "#bec6f2" }
-//   knob:       { light: "#ffffff", dark: "#3a3f5e" }
-
 type Tab = { label: string; content: ReactNode };
 
 // how far a finger goes before a press becomes a drag, in pixels

@@ -1,6 +1,3 @@
-// Colors to add to stylecent.config.mjs, under `theme.colors`:
-//   accent: { light: "#5d68cc", dark: "#bec6f2" }
-
 /** <Sparkline label="Visitors this month" values={[4, 6, 5, 9]} /> */
 export function Sparkline({ label, values }: { label: string; values: number[] }) {
   const low = Math.min(...values);

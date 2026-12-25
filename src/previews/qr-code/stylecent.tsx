@@ -1,6 +1,3 @@
-// Colors to add to stylecent.config.mjs, under `theme.colors`:
-//   border: { light: "#e2e6f7", dark: "#232741" }
-
 // Bytes a code of each size (21, 25, 29… modules) holds in all, then per block for repair.
 const TOTAL = [26, 44, 70, 100, 134, 172];
 const REPAIR = [10, 16, 26, 18, 24, 16];

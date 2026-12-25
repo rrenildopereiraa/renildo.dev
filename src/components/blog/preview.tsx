@@ -14,8 +14,9 @@ async function readTab(label: string, name: string, path: string) {
 
 /** A live component above the source it runs from. */
 export async function Preview({ name }: { name: PreviewName }) {
-  const [stylecent, component, styles] = await Promise.all([
-    readTab(`${name}.tsx`, name, "stylecent.tsx"),
+  const [component, theme, modulesComponent, modulesStyles] = await Promise.all([
+    readTab("Component", name, "stylecent.tsx"),
+    readTab("Styles", name, "theme.mjs"),
     readTab("Component", name, `modules/${name}.tsx`),
     readTab("Styles", name, `modules/${name}.module.css`),
   ]);
@@ -23,7 +24,9 @@ export async function Preview({ name }: { name: PreviewName }) {
   return (
     <div className="p:1 br:xxl bw:1 bs:s bc:border bg:surface-2">
       <LivePreview name={name} />
-      <PreviewCode stylecent={[stylecent]} modules={[component, styles]} />
+      <PreviewCode
+        files={{ stylecent: [component, theme], modules: [modulesComponent, modulesStyles] }}
+      />
     </div>
   );
 }

@@ -2,12 +2,6 @@
 
 import { type KeyboardEvent, type PointerEvent, useState } from "react";
 
-// Colors to add to stylecent.config.mjs, under `theme.colors`:
-//   surface:    { light: "#ffffff", dark: "#1a1d2e" }
-//   text:       { light: "#1b1e33", dark: "#e7e9f6" }
-//   "text-dim": { light: "#6b7192", dark: "#949ac0" }
-//   accent:     { light: "#5d68cc", dark: "#bec6f2" }
-
 type Series = { label: string; values: number[] };
 
 const COLORS = [
