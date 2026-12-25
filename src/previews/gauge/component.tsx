@@ -32,13 +32,21 @@ export function Gauge({ value, label, min = 0, max = 100, unit = "" }: GaugeProp
             strokeWidth={1.6}
             strokeLinecap="round"
             transform={`rotate(${(index / (TICKS - 1) - 0.5) * ARC} 50 50)`}
-            className={`${index < lit ? "s:accent" : "s:text/15"}`}
+            className={`tp:c tdu:200 @prm:tp:none ${index < lit ? "s:accent" : "s:text/15"}`}
           />
         ))}
       </svg>
       <div aria-hidden className="p:a i:0 d:f fd:c ai:c jc:c pt:6">
         <span className="fs:4xl fw:500 lh:1 fvn:tn">
-          {value}
+          {/* only the digits that change come into focus */}
+          {Array.from(String(value)).map((digit, index) => (
+            <span
+              key={`${index} ${digit}`}
+              className="d:ib tp:a tdu:200 ttf:out-quart @st:o:40 @st:s:95 @st:f-b:xs @prm:tp:none"
+            >
+              {digit}
+            </span>
+          ))}
           <span className="fs:lg c:text-dim">{unit}</span>
         </span>
         <span className="mt:2 fs:xs c:text-dim">{label}</span>

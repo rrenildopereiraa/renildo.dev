@@ -31,8 +31,6 @@ export interface CodeBlockProps {
   icon?: ReactNode;
   /** Versions of the same snippet, one per tab, such as package managers. */
   tabs?: CodeBlockTab[];
-  /** A control beside Copy. */
-  action?: ReactNode;
   /** Lines to mark, counting from 1. */
   highlightLines?: number[];
   /** Numbers down the left. */
@@ -159,7 +157,6 @@ export default function CodeBlock({
   title,
   icon,
   tabs,
-  action,
   highlightLines,
   lineNumbers = true,
   maxLines = 20,
@@ -259,14 +256,7 @@ export default function CodeBlock({
               }}
             />
           </Tabs.List>
-          {action ? (
-            <div className="d:f fs:0 ai:c g:2">
-              {action}
-              {copyButton}
-            </div>
-          ) : (
-            copyButton
-          )}
+          {copyButton}
         </div>
         {tabs.map((item) => (
           <Tabs.Panel key={item.label} value={item.label}>

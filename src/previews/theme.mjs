@@ -12,6 +12,9 @@ export default defineConfig({
       accent: { light: "#5d68cc", dark: "#bec6f2" },
       "on-accent": { light: "#ffffff", dark: "#151724" },
     },
+    easings: {
+      "out-quart": "cubic-bezier(0.25, 1, 0.5, 1)",
+    },
     boxShadow: {
       raised:
         "0 1px 2px light-dark(rgb(9 9 11 / .08), rgb(0 0 0 / .4)), inset 0 1px 0 light-dark(rgb(255 255 255), rgb(255 255 255 / .06))",

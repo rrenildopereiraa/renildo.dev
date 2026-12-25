@@ -15,6 +15,7 @@ const missing = (kind: "colors" | "boxShadow") =>
 describe("the shared theme", () => {
   it("is the site's own", () => {
     expect(site.theme?.colors).toMatchObject(shared.theme?.colors ?? {});
+    expect(site.theme?.easings).toMatchObject(shared.theme?.easings ?? {});
     expect(site.theme?.boxShadow).toMatchObject(shared.theme?.boxShadow ?? {});
   });
 });

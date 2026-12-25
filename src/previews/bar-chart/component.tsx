@@ -4,6 +4,9 @@ import { useState } from "react";
 
 type Bar = { label: string; value: number };
 
+// what changes comes into focus: put it on an element whose key is the text
+const SWAP = "d:ib tp:a tdu:200 ttf:out-quart @st:o:40 @st:s:95 @st:f-b:xs @prm:tp:none";
+
 /** <BarChart label="Visits" bars={[{ label: "Mon", value: 120 }]} /> */
 export function BarChart({ label, bars }: { label: string; bars: Bar[] }) {
   const [picked, setPicked] = useState<number | null>(null);
@@ -19,10 +22,14 @@ export function BarChart({ label, bars }: { label: string; bars: Bar[] }) {
       className="w:80 max-w:100% p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none"
     >
       <p aria-hidden className="fs:xs c:text-dim">
-        {shown.label}
+        <span key={shown.label} className={SWAP}>
+          {shown.label}
+        </span>
       </p>
       <p aria-hidden className="mt:1 fs:xxl fw:500 lh:2 fvn:tn">
-        {shown.value.toLocaleString("en")}
+        <span key={shown.label} className={SWAP}>
+          {shown.value.toLocaleString("en")}
+        </span>
       </p>
       <div className="d:f h:32 mt:5 bbw:1 bs:s bc:border">
         {bars.map((bar, index) => (

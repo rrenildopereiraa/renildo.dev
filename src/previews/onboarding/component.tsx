@@ -6,7 +6,10 @@ import { type PointerEvent, type ReactNode, useRef, useState } from "react";
 type Scene = (props: { on: boolean }) => ReactNode;
 type Step = { title: string; text: string; scene: Scene };
 
-const MOVE = "tp:ot tdu:500 ttf:eo @prm:tp:none";
+const MOVE = "tp:a tdu:500 ttf:out-quart @prm:tp:none";
+
+// what changes comes into focus: put it on an element whose key is the text
+const SWAP = "tp:a tdu:300 ttf:out-quart @st:o:0 @st:s:95 @st:f-b:xs @prm:tp:none";
 
 /** Three notes that fan out. */
 export const Notes: Scene = ({ on }) =>
@@ -49,7 +52,7 @@ export const Colors: Scene = ({ on }) => (
     {SHADES.map((shade, index) => (
       <span
         key={shade}
-        className={`d:f ai:c jc:c w:9 h:9 br:9999 c:on-accent ${shade} ${MOVE} ${on ? "" : "o:0 tty:3"}`}
+        className={`d:f ai:c jc:c w:9 h:9 br:9999 c:on-accent ${shade} ${MOVE} ${on ? "" : "o:0 s:50 f-b:xs"}`}
         style={{ transitionDelay: `${on ? 150 + index * 70 : 0}ms` }}
       >
         {index === 2 && <Check size={16} />}
@@ -64,12 +67,12 @@ export const Done: Scene = ({ on }) => (
     {[40, 28].map((size, index) => (
       <span
         key={size}
-        className={`p:a br:9999 bg:accent/15 ${size === 40 ? "w:40 h:40" : "w:28 h:28"} ${MOVE} ${on ? "" : "o:0 s:50"}`}
+        className={`p:a br:9999 bg:accent/15 ${size === 40 ? "w:40 h:40" : "w:28 h:28"} ${MOVE} ${on ? "" : "o:0 s:50 f-b:xs"}`}
         style={{ transitionDelay: `${on ? 250 - index * 100 : 0}ms` }}
       />
     ))}
     <span
-      className={`p:r d:f ai:c jc:c w:14 h:14 br:9999 bg:accent c:on-accent bs-o:tactile ${MOVE} ${on ? "" : "s:75"}`}
+      className={`p:r d:f ai:c jc:c w:14 h:14 br:9999 bg:accent c:on-accent bs-o:tactile ${MOVE} ${on ? "" : "o:0 s:50 f-b:xs"}`}
     >
       <Check size={24} />
     </span>
@@ -116,7 +119,7 @@ export function Onboarding({ steps, onDone }: OnboardingProps) {
           </div>
         ))}
       </div>
-      <div key={index} className="mt:5 ta:c tp:o tdu:300 @st:o:0 @prm:tp:none">
+      <div key={index} className={`mt:5 ta:c ${SWAP}`}>
         <h3 className="fs:md fw:500">{steps[index].title}</h3>
         <p className="mt:1 fs:sm c:text-dim">{steps[index].text}</p>
       </div>
@@ -138,14 +141,18 @@ export function Onboarding({ steps, onDone }: OnboardingProps) {
           onClick={() => (index ? setIndex(index - 1) : onDone())}
           className={`${BUTTON} bg:surface bc:border c:text bs-o:raised`}
         >
-          {index ? "Back" : "Skip"}
+          <span key={index ? "Back" : "Skip"} className={`d:b ${SWAP}`}>
+            {index ? "Back" : "Skip"}
+          </span>
         </button>
         <button
           type="button"
           onClick={() => (last ? onDone() : setIndex(index + 1))}
           className={`${BUTTON} bg:accent bc:black/15 c:on-accent bs-o:tactile`}
         >
-          {last ? "Get started" : "Continue"}
+          <span key={last ? "Get started" : "Continue"} className={`d:b ${SWAP}`}>
+            {last ? "Get started" : "Continue"}
+          </span>
         </button>
       </div>
     </section>

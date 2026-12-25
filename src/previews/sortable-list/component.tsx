@@ -72,7 +72,7 @@ export function SortableList({ label, items, onChange }: SortableListProps) {
           return (
             <li
               key={item.id}
-              className={`p:r d:f ai:c h:10 pr:4 br:lg bw:1 bs:s bg:surface fs:sm ${held ? "zi:10 bs-o:md bc:accent" : "bc:border bs-o:raised"} ${drag && (!held || drag.dropped) ? "tp:ot tdu:150 ttf:eo @prm:tp:none" : ""}`}
+              className={`p:r d:f ai:c h:10 pr:4 br:lg bw:1 bs:s bg:surface fs:sm ${held ? "zi:10 bs-o:md bc:accent" : "bc:border bs-o:raised"} ${drag && (!held || drag.dropped) ? "tp:a tdu:200 ttf:out-quart @prm:tp:none" : "tp:bs tdu:200 ttf:out-quart @prm:tp:none"}`}
               style={{ translate: `0 ${offset(index)}px` }}
             >
               <button

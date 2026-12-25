@@ -2,7 +2,7 @@
 
 import { Fragment, useLayoutEffect, useRef } from "react";
 
-const ROW = "d:f tp:ot tdu:300 ttf:eo @st:o:0 @st:s:95 @prm:tp:none";
+const ROW = "d:f tp:a tdu:300 ttf:out-quart @st:o:0 @st:s:95 @st:f-b:xs @prm:tp:none";
 const BUBBLE = "p:r max-w:80% px:3 py:2 btr:xl fs:sm ow:bw ws:pw";
 const THEIR_BUBBLE = "bg:accent/15 bbrr:xl bblr:xs";
 
@@ -25,6 +25,7 @@ const Receipt = ({ read }: { read: boolean }) => (
   <svg
     role="img"
     aria-label={read ? "Read" : "Sent"}
+    className="tp:a tdu:200 ttf:out-quart @st:o:0 @st:s:75 @st:f-b:xs @prm:tp:none"
     width={18}
     height={10}
     viewBox="0 0 18 10"
@@ -113,13 +114,13 @@ export function Messages({ messages, typing = false, live = true }: MessagesProp
                 {text}
                 <span className="fl:r d:f ai:c g:1 ml:2 mt:calc(0.125rem) fs:xs ws:nw o:80">
                   {time && <time>{time}</time>}
-                  {mine && <Receipt read={read} />}
+                  {mine && <Receipt key={read ? "read" : "sent"} read={read} />}
                 </span>
                 {reaction && (
                   <span
                     role="img"
                     aria-label={`Reaction: ${reaction}`}
-                    className={`p:a t:-3 d:f ai:c jc:c w:7 h:6 br:9999 bw:1 bs:s bc:border bg:surface bs-o:raised fs:xs lh:1 tp:a tdu:300 @st:s:0 @prm:tp:none ${mine ? "l:-3" : "r:-3"}`}
+                    className={`p:a t:-3 d:f ai:c jc:c w:7 h:6 br:9999 bw:1 bs:s bc:border bg:surface bs-o:raised fs:xs lh:1 tp:a tdu:300 ttf:out-quart @st:o:0 @st:s:25 @st:f-b:xs @prm:tp:none ${mine ? "l:-3" : "r:-3"}`}
                   >
                     {reaction}
                   </span>

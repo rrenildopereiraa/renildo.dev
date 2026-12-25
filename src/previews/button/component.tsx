@@ -18,6 +18,11 @@ const SIZES: Record<Size, string> = {
   lg: "h:11 px:5 fs:sm",
 };
 
+// the label and the spinner trade places, one going out of focus as the other comes in
+const SWAP = "tp:a tdu:200 ttf:out-quart @prm:tp:o";
+const IN = "o:100 s:100 f-b:none";
+const OUT = "o:0 s:50 f-b:xs";
+
 type ButtonProps = Omit<ComponentProps<typeof Base>, "className"> & {
   variant?: Variant;
   size?: Size;
@@ -53,31 +58,29 @@ export function Button({
       className={`p:r d:if ai:c jc:c br:lg bw:1 bs:s fw:500 us:none ta:m tp:a tdu:150 ttf:eo @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:accent ${look} ${SIZES[size]} ${pressed || loading ? "tty:px bs-o:pressed" : up}`}
     >
       {/* the label keeps its room, so the button keeps its width */}
-      <span className={loading ? "o:0" : ""}>{children}</span>
-      {loading && (
-        <svg
-          aria-hidden
-          width={16}
-          height={16}
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={2}
-          strokeLinecap="round"
-          className="p:a"
-        >
-          <path d="M8 2a6 6 0 1 0 6 6">
-            <animateTransform
-              attributeName="transform"
-              type="rotate"
-              from="0 8 8"
-              to="360 8 8"
-              dur="0.8s"
-              repeatCount="indefinite"
-            />
-          </path>
-        </svg>
-      )}
+      <span className={`${SWAP} ${loading ? OUT : IN}`}>{children}</span>
+      <svg
+        aria-hidden
+        width={16}
+        height={16}
+        viewBox="0 0 16 16"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        strokeLinecap="round"
+        className={`p:a ${SWAP} ${loading ? IN : OUT}`}
+      >
+        <path d="M8 2a6 6 0 1 0 6 6">
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            from="0 8 8"
+            to="360 8 8"
+            dur="0.8s"
+            repeatCount="indefinite"
+          />
+        </path>
+      </svg>
     </Base>
   );
 }

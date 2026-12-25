@@ -14,6 +14,9 @@ const COLORS = [
 
 const GAP = 1.5;
 
+// what changes comes into focus: put it on an element whose key is the text
+const SWAP = "d:ib tp:a tdu:200 ttf:out-quart @st:o:40 @st:s:95 @st:f-b:xs @prm:tp:none";
+
 /** <DonutChart label="Browsers" parts={[{ label: "Safari", value: 62 }]} /> */
 export function DonutChart({ label, parts }: { label: string; parts: Part[] }) {
   const [picked, setPicked] = useState<number | null>(null);
@@ -39,10 +42,14 @@ export function DonutChart({ label, parts }: { label: string; parts: Part[] }) {
       className="w:80 max-w:100% p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none"
     >
       <p aria-hidden className="fs:xs c:text-dim">
-        {shown.label}
+        <span key={shown.label} className={SWAP}>
+          {shown.label}
+        </span>
       </p>
       <p aria-hidden className="mt:1 fs:xxl fw:500 lh:2 fvn:tn">
-        {shown.value.toLocaleString("en")}
+        <span key={shown.label} className={SWAP}>
+          {shown.value.toLocaleString("en")}
+        </span>
       </p>
       <div className="d:f ai:c g:5 mt:5">
         <svg aria-hidden viewBox="0 0 100 100" className="fs:0 w:28 h:28">
@@ -71,7 +78,7 @@ export function DonutChart({ label, parts }: { label: string; parts: Part[] }) {
               aria-label={`${part.label}: ${part.value.toLocaleString("en")}, ${Math.round(part.size)}%`}
               onFocus={() => setPicked(index)}
               onBlur={() => setPicked(null)}
-              className={`d:f ai:c g:2 w:100% h:7 px:2 br:md fs:xs ta:l fv:os:s fv:ow:2 fv:oc:accent ${picked === index ? "bg:surface-2" : ""}`}
+              className={`d:f ai:c g:2 w:100% h:7 px:2 br:md fs:xs ta:l tp:c tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oc:accent ${picked === index ? "bg:surface-2" : ""}`}
               {...pick(index)}
             >
               <span className={`w:2 h:2 br:xs ${part.fill}`} />

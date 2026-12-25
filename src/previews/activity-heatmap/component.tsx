@@ -14,6 +14,9 @@ const KEYS: Record<string, number> = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1
 const format = (date: string, options: Intl.DateTimeFormatOptions) =>
   new Date(date).toLocaleDateString("en", { ...options, timeZone: "UTC" });
 
+// what changes comes into focus: put it on an element whose key is the text
+const SWAP = "d:ib tp:a tdu:200 ttf:out-quart @st:o:40 @st:s:95 @st:f-b:xs @prm:tp:none";
+
 /** <ActivityHeatmap label="Commits" days={[{ date: "2026-03-01", count: 4 }]} /> */
 export function ActivityHeatmap({ label, days }: { label: string; days: Day[] }) {
   const [picked, setPicked] = useState<number | null>(null);
@@ -48,10 +51,14 @@ export function ActivityHeatmap({ label, days }: { label: string; days: Day[] })
     <div className="w:80 max-w:100% p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none">
       <div aria-live={live ? "polite" : "off"}>
         <p className="fs:xs c:text-dim">
-          {day ? format(day.date, { weekday: "long", day: "numeric", month: "long" }) : label}
+          <span key={day?.date} className={SWAP}>
+            {day ? format(day.date, { weekday: "long", day: "numeric", month: "long" }) : label}
+          </span>
         </p>
         <p className="mt:1 fs:xxl fw:500 lh:2 fvn:tn">
-          {(day ? day.count : total).toLocaleString("en")}
+          <span key={day ? day.count : "total"} className={SWAP}>
+            {(day ? day.count : total).toLocaleString("en")}
+          </span>
         </p>
       </div>
       {/* scrolls where the card is narrower than the days, with room for the outlines */}

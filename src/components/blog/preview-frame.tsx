@@ -1,8 +1,9 @@
 "use client";
 
+import { Button } from "@base-ui/react/button";
 import { IconPlayerPauseFilled, IconPlayerPlayFilled } from "@tabler/icons-react";
 import { type SyntheticEvent, Suspense, useEffect, useRef, useState } from "react";
-import Button from "@/components/ui/button.tsx";
+import { FOCUS, Swap } from "@/components/ui/style.tsx";
 import CodeBlock, { type CodeBlockTab } from "@/components/ui/code-block.tsx";
 import { Playing } from "@/previews/demo.tsx";
 import { PREVIEWS, type PreviewName, STILL } from "@/previews/index.ts";
@@ -55,12 +56,16 @@ export function PreviewFrame({ name, files }: { name: PreviewName; files: CodeBl
   };
 
   const Preview = PREVIEWS[name];
-  const Icon = on ? IconPlayerPauseFilled : IconPlayerPlayFilled;
+
+  const plays = !STILL.includes(name);
 
   return (
     <div className="p:1 br:xxl bw:1 bs:s bc:border bg:surface-2">
       {/* the height is held before the preview loads, so the page barely moves when it does */}
-      <div ref={ref} className="d:f ai:c jc:c min-h:88 px:1 py:10">
+      <div
+        ref={ref}
+        className={`p:r d:f ai:c jc:c min-h:48 px:1 pb:5 ${plays ? "pt:11 @sm:pt:5" : "pt:5"}`}
+      >
         {near && (
           <Suspense>
             <Playing value={on && visible}>
@@ -74,6 +79,20 @@ export function PreviewFrame({ name, files }: { name: PreviewName; files: CodeBl
             </Playing>
           </Suspense>
         )}
+        {/* above the component on phones, and in the empty corner beside it from there up */}
+        {plays && (
+          <Button
+            aria-label={on ? "Pause" : "Play"}
+            onClick={() => setOn(!on)}
+            className={`p:a t:1 r:1 d:f ai:c jc:c w:9 h:9 br:9999 c:text-dim h:c:text tp:c tdu:150 @prm:tp:none ${FOCUS}`}
+          >
+            <Swap
+              swapped={!on}
+              from={<IconPlayerPauseFilled className="w:5 h:5" />}
+              to={<IconPlayerPlayFilled className="w:5 h:5" />}
+            />
+          </Button>
+        )}
       </div>
       <CodeBlock
         tabs={files}
@@ -82,21 +101,6 @@ export function PreviewFrame({ name, files }: { name: PreviewName; files: CodeBl
         lineNumbers={false}
         maxLines={14}
         copyIconOnly
-        action={
-          !STILL.includes(name) && (
-            <Button
-              variant="secondary"
-              size="sm"
-              shape="pill"
-              className="w:7 h:7"
-              iconOnly
-              icon={<Icon aria-hidden className="w:4 h:4" />}
-              onClick={() => setOn(!on)}
-            >
-              {on ? "Pause" : "Play"}
-            </Button>
-          )
-        }
       />
     </div>
   );
