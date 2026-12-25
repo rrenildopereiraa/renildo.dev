@@ -1,12 +1,27 @@
 /* Dark mode follows `color-scheme: light dark` on your page. */
-.stack {
+.root {
   --surface: light-dark(#ffffff, #1a1d2e);
   --surface-2: light-dark(#eef0fb, #1f2237);
   --text: light-dark(#1b1e33, #e7e9f6);
   --focus: oklch(0.585 0.204 277);
+  --gap: 3px;
+  --ring: color-mix(in srgb, var(--text) 20%, transparent);
+  --ring-width: 1px;
+  --ring-offset: 0px;
 
   display: flex;
   align-items: center;
+}
+
+.root[data-ring="color"] {
+  --gap: 2px;
+  --ring-width: 2px;
+}
+
+.root[data-ring="inside"] {
+  --gap: 2px;
+  --ring-width: 2px;
+  --ring-offset: -4px;
 }
 
 .list {
@@ -42,8 +57,10 @@
   width: 3rem;
   height: 3rem;
   padding: 0;
-  border: 3px solid var(--surface);
+  border: var(--gap) solid var(--surface);
   border-radius: 9999px;
+  outline: var(--ring-width) solid var(--ring);
+  outline-offset: var(--ring-offset);
   background-color: var(--tone);
   background-image: linear-gradient(to bottom, oklch(1 0 0 / 0.18), oklch(0 0 0 / 0.14));
   color: white;
@@ -81,6 +98,14 @@
 
 .person:nth-child(7n) {
   --tone: oklch(0.513 0.173 142);
+}
+
+.root[data-ring="color"] .person {
+  --ring: var(--tone);
+}
+
+.root[data-ring="inside"] .person {
+  --ring: rgb(255 255 255 / 40%);
 }
 
 .more {

@@ -11,5 +11,11 @@ const PEOPLE = [
 ];
 
 export default function Preview() {
-  return <AvatarStack people={PEOPLE} max={4} />;
+  return (
+    <div className="d:g g:8 ji:c">
+      <AvatarStack people={PEOPLE} max={4} ring="line" />
+      <AvatarStack people={PEOPLE} max={4} ring="color" />
+      <AvatarStack people={PEOPLE} max={4} ring="inside" />
+    </div>
+  );
 }

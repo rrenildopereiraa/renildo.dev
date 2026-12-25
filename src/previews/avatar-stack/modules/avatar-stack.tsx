@@ -5,6 +5,8 @@ import styles from "./avatar-stack.module.css";
 
 type Person = { name: string; image?: string };
 
+type Ring = "line" | "color" | "inside";
+
 const initials = (name: string) =>
   name
     .split(" ")
@@ -12,13 +14,21 @@ const initials = (name: string) =>
     .slice(0, 2)
     .join("");
 
-/** <AvatarStack people={[{ name: "Ana Costa" }]} max={4} /> */
-export function AvatarStack({ people, max = 4 }: { people: Person[]; max?: number }) {
+/** <AvatarStack people={[{ name: "Ana Costa" }]} max={4} ring="line" /> */
+export function AvatarStack({
+  people,
+  max = 4,
+  ring = "line",
+}: {
+  people: Person[];
+  max?: number;
+  ring?: Ring;
+}) {
   const [open, setOpen] = useState(false);
   const extra = people.length - max;
 
   return (
-    <div className={styles.stack}>
+    <div className={styles.root} data-ring={ring}>
       <ul className={styles.list}>
         {people.map((person, index) => (
           <li key={person.name} inert={index >= max && !open} className={styles.person}>
