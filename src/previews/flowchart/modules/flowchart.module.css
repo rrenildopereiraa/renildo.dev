@@ -1,0 +1,121 @@
+/* Dark mode follows `color-scheme: light dark` on your page. */
+:where(.root, .root *) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+:where(.root) :where(button, input) {
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:where(.root) :where(svg, img) {
+  display: block;
+  max-width: 100%;
+}
+
+.root {
+  --surface: light-dark(#ffffff, #1a1d2e);
+  --text: light-dark(#1b1e33, #e7e9f6);
+  --text-dim: light-dark(#6b7192, #949ac0);
+  --accent: light-dark(#5d68cc, #bec6f2);
+  line-height: 1.5;
+
+  position: relative;
+  color: var(--text);
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.line {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-duration: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .line {
+    transition-property: none;
+  }
+}
+
+.quiet {
+  stroke: color-mix(in oklch, var(--text-dim) 50%, transparent);
+}
+
+.active {
+  stroke: var(--accent);
+}
+
+.label {
+  position: absolute;
+  padding-inline: 0.25rem;
+  background-color: var(--surface);
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  line-height: 1;
+  translate: -50% -50%;
+}
+
+.node {
+  color: var(--text);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.75rem;
+  border-width: 1px;
+  box-shadow:
+    0 1px 3px #0000001a,
+    0 1px 2px -1px #0000001a;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  line-height: 1.25;
+  user-select: none;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-duration: 200ms;
+}
+
+.node:focus-visible {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: 2px;
+  outline-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node {
+    transition-property: none;
+  }
+}
+
+.step {
+  border-radius: 0.5rem;
+  background-color: var(--surface);
+}
+
+.choice {
+  border-radius: 0.5rem;
+  background-color: color-mix(in oklch, var(--accent) 15%, transparent);
+}
+
+.end {
+  border-radius: 9999px;
+  background-color: var(--surface);
+}
+
+.idle {
+  border-color: color-mix(in oklch, var(--text) 20%, transparent);
+}
+
+.picked {
+  border-color: var(--accent);
+}

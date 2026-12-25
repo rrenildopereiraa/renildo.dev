@@ -1,0 +1,107 @@
+/* Dark mode follows `color-scheme: light dark` on your page. */
+:where(.root, .root *) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+.root {
+  --text: light-dark(#1b1e33, #e7e9f6);
+  --text-dim: light-dark(#6b7192, #949ac0);
+  --accent: light-dark(#5d68cc, #bec6f2);
+  line-height: 1.5;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  color: var(--text);
+}
+
+.summary {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.months {
+  position: relative;
+  height: 1rem;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--text-dim);
+}
+
+.month {
+  position: absolute;
+  top: 0;
+}
+
+.grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  border-radius: 0.25rem;
+  touch-action: pan-y;
+}
+
+.grid:focus-visible {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: 4px;
+  outline-color: var(--accent);
+}
+
+.day {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 0.25rem;
+}
+
+.picked {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-color: var(--text);
+}
+
+.none {
+  background-color: color-mix(in oklch, var(--text) 10%, transparent);
+}
+
+.low {
+  background-color: color-mix(in oklch, var(--accent) 30%, transparent);
+}
+
+.medium {
+  background-color: color-mix(in oklch, var(--accent) 55%, transparent);
+}
+
+.high {
+  background-color: color-mix(in oklch, var(--accent) 80%, transparent);
+}
+
+.top {
+  background-color: var(--accent);
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.less {
+  margin-right: 0.25rem;
+}
+
+.more {
+  margin-left: 0.25rem;
+}

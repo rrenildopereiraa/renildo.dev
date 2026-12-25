@@ -1,0 +1,227 @@
+/* Dark mode follows `color-scheme: light dark` on your page. */
+:where(.root, .root *) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+:where(.root) :where(button, input) {
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:where(.root) :where(svg, img) {
+  display: block;
+  max-width: 100%;
+}
+
+:where(.root) :where(h2, h3, h4) {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.root {
+  --surface: light-dark(#ffffff, #1a1d2e);
+  --text: light-dark(#1b1e33, #e7e9f6);
+  --text-dim: light-dark(#6b7192, #949ac0);
+  --accent: light-dark(#5d68cc, #bec6f2);
+  line-height: 1.5;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 22rem;
+  min-height: 22.5rem;
+  padding: 1.5rem;
+  border-radius: 1rem;
+  border-width: 1px;
+  border-color: color-mix(in oklch, var(--text) 15%, transparent);
+  background-color: var(--surface);
+  box-shadow:
+    0 4px 6px -1px #0000001a,
+    0 2px 4px -2px #0000001a;
+  color: var(--text);
+}
+
+.progress {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.bar {
+  flex: 1;
+  height: 0.25rem;
+  border-radius: 9999px;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-duration: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition-property: none;
+  }
+}
+
+.reached {
+  background-color: var(--accent);
+}
+
+.ahead {
+  background-color: color-mix(in oklch, var(--text) 10%, transparent);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  transition-property: opacity, transform, translate, scale, rotate;
+  transition-duration: 300ms;
+  transition-timing-function: ease-out;
+}
+
+@starting-style {
+  .step {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step {
+    transition-property: none;
+  }
+}
+
+.title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.text {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--text-dim);
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 0.5rem;
+  border-width: 1px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-duration: 150ms;
+}
+
+.picked {
+  border-color: var(--accent);
+  background-color: color-mix(in oklch, var(--accent) 10%, transparent);
+}
+
+.idle {
+  border-color: color-mix(in oklch, var(--text) 15%, transparent);
+}
+
+@media (hover: hover) {
+  .idle:hover {
+    background-color: color-mix(in oklch, var(--accent) 10%, transparent);
+  }
+}
+
+.radio {
+  width: 1rem;
+  height: 1rem;
+  accent-color: oklch(0.525 0.204 277);
+}
+
+.radio:focus-visible {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: 2px;
+  outline-color: var(--accent);
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+}
+
+.back {
+  margin-left: -1rem;
+  height: 2.5rem;
+  padding-inline: 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.back:focus-visible {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-color: var(--accent);
+}
+
+@media (hover: hover) {
+  .back:hover {
+    color: var(--text);
+  }
+}
+
+.next {
+  height: 2.5rem;
+  padding-inline: 1.25rem;
+  margin-left: auto;
+  border-radius: 0.5rem;
+  background-color: oklch(0.525 0.204 277);
+  background-image: linear-gradient(to bottom, oklch(1 0 0 / 0.18), oklch(0 0 0 / 0.14));
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.next:disabled {
+  opacity: 0.4;
+}
+
+.next:active {
+  scale: 0.97;
+}
+
+.next:focus-visible {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: 2px;
+  outline-color: var(--accent);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 1rem;
+  border-radius: 9999px;
+  background-color: oklch(0.525 0.204 277);
+  background-image: linear-gradient(to bottom, oklch(1 0 0 / 0.18), oklch(0 0 0 / 0.14));
+  color: #ffffff;
+}

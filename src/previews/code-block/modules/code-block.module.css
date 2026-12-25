@@ -1,0 +1,141 @@
+/* Dark mode follows `color-scheme: light dark` on your page. */
+:where(.root, .root *) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+:where(.root) :where(button, input) {
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root {
+  --surface: light-dark(#ffffff, #1a1d2e);
+  --text: light-dark(#1b1e33, #e7e9f6);
+  --text-dim: light-dark(#6b7192, #949ac0);
+  --accent: light-dark(#5d68cc, #bec6f2);
+  line-height: 1.5;
+
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  border-width: 1px;
+  border-color: color-mix(in oklch, var(--text) 15%, transparent);
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding-left: 1rem;
+  padding-right: 0.25rem;
+  border-bottom-width: 1px;
+  border-color: color-mix(in oklch, var(--text) 15%, transparent);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.copy {
+  height: 2rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.5rem;
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  font-weight: 500;
+  user-select: none;
+}
+
+.copy:focus-visible {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: -2px;
+  outline-color: var(--accent);
+}
+
+@media (hover: hover) {
+  .copy:hover {
+    color: var(--text);
+  }
+}
+
+.scroll {
+  overflow-x: auto;
+  padding-block: 0.75rem;
+  font-family:
+    ui-monospace,
+    Cascadia Code,
+    Source Code Pro,
+    Menlo,
+    Roboto Mono,
+    Ubuntu Mono,
+    Consolas,
+    Liberation Mono,
+    Courier New,
+    monospace;
+  font-size: 0.75rem;
+  line-height: 1.625;
+  outline-width: 0;
+}
+
+.scroll:focus-visible {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-offset: -2px;
+  outline-color: var(--accent);
+}
+
+.lines {
+  display: block;
+  width: fit-content;
+  min-width: 100%;
+  font-family:
+    ui-monospace,
+    Cascadia Code,
+    Source Code Pro,
+    Menlo,
+    Roboto Mono,
+    Ubuntu Mono,
+    Consolas,
+    Liberation Mono,
+    Courier New,
+    monospace;
+}
+
+.line {
+  display: block;
+  padding-right: 1rem;
+  white-space: pre;
+}
+
+.marked {
+  background-color: color-mix(in oklch, var(--accent) 15%, transparent);
+}
+
+.keyword {
+  font-weight: 700;
+}
+
+.string {
+  color: var(--accent);
+}
+
+.comment {
+  color: var(--text-dim);
+}
+
+.number {
+  display: inline-block;
+  width: 2.5rem;
+  padding-right: 1rem;
+  text-align: right;
+  color: var(--text-dim);
+  user-select: none;
+}

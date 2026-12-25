@@ -1,0 +1,68 @@
+/* Dark mode follows `color-scheme: light dark` on your page. */
+:where(.root, .root *) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+.root {
+  --text: light-dark(#1b1e33, #e7e9f6);
+  --text-dim: light-dark(#6b7192, #949ac0);
+  --accent: light-dark(#5d68cc, #bec6f2);
+  line-height: 1.5;
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 80%;
+  color: var(--text);
+}
+
+.theirs {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.mine {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.name {
+  padding-inline: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-dim);
+}
+
+.bubble {
+  padding-inline: 1rem;
+  padding-block: 0.5rem;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  font-size: 0.875rem;
+  overflow-wrap: break-word;
+  white-space: pre-wrap;
+}
+
+.theirBubble {
+  background-color: color-mix(in oklch, var(--accent) 15%, transparent);
+  border-bottom-right-radius: 1rem;
+  border-bottom-left-radius: 0.25rem;
+}
+
+.myBubble {
+  background-color: oklch(0.525 0.204 277);
+  border-bottom-left-radius: 1rem;
+  background-image: linear-gradient(to bottom, oklch(1 0 0 / 0.18), oklch(0 0 0 / 0.14));
+  color: #ffffff;
+  border-bottom-right-radius: 0.25rem;
+}
+
+.time {
+  padding-inline: 0.75rem;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+}

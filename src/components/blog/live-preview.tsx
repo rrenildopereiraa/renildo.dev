@@ -27,7 +27,7 @@ export function LivePreview({ name }: { name: PreviewName }) {
 
   const Preview = PREVIEWS[name];
 
-  // the height is set before the preview loads, so nothing below it moves
+  // the height is held before the preview loads, so the page barely moves when it does
   return (
     <div ref={ref} className="d:f ai:c jc:c min-h:88 px:2 py:8">
       {near && (

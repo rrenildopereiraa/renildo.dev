@@ -1,0 +1,46 @@
+/* Dark mode follows `color-scheme: light dark` on your page. */
+:where(.root, .root *) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+:where(.root) :where(svg, img) {
+  display: block;
+  max-width: 100%;
+}
+
+.root {
+  --accent: light-dark(#5d68cc, #bec6f2);
+  line-height: 1.5;
+
+  position: relative;
+  display: inline-block;
+  width: 6rem;
+  height: 2rem;
+}
+
+.svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.area {
+  fill: color-mix(in oklch, var(--accent) 10%, transparent);
+}
+
+.line {
+  stroke: var(--accent);
+}
+
+.dot {
+  position: absolute;
+  right: -0.25rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-bottom: -0.25rem;
+  border-radius: 9999px;
+  background-color: var(--accent);
+}

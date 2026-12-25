@@ -1,0 +1,131 @@
+/* Dark mode follows `color-scheme: light dark` on your page. */
+:where(.root, .root *) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+:where(.root) :where(button, input) {
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.root {
+  --surface: light-dark(#ffffff, #1a1d2e);
+  --text: light-dark(#1b1e33, #e7e9f6);
+  --text-dim: light-dark(#6b7192, #949ac0);
+  --accent: light-dark(#5d68cc, #bec6f2);
+  line-height: 1.5;
+
+  width: 100%;
+  color: var(--text);
+}
+
+.plot {
+  position: relative;
+  height: 12rem;
+  margin-left: 2rem;
+}
+
+.rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: color-mix(in oklch, var(--text) 10%, transparent);
+}
+
+.tick {
+  position: absolute;
+  right: 100%;
+  margin-right: 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--text-dim);
+  font-variant-numeric: tabular-nums;
+  transform: translateY(-50%);
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+}
+
+.column {
+  color: var(--text);
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  border-radius: 0.25rem;
+}
+
+.column:focus-visible {
+  outline-style: solid;
+  outline-width: 2px;
+  outline-color: var(--accent);
+}
+
+.bar {
+  width: 50%;
+  max-width: 1.5rem;
+  border-top-left-radius: 0.25rem;
+  border-top-right-radius: 0.25rem;
+  background-color: var(--accent);
+  transform-origin: bottom;
+  transition-property: opacity, transform, translate, scale, rotate;
+  transition-duration: 500ms;
+  transition-timing-function: ease-out;
+}
+
+@starting-style {
+  .bar {
+    scale: 1 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    transition-property: none;
+  }
+}
+
+.faded {
+  opacity: 0.4;
+}
+
+.value {
+  padding-inline: 0.25rem;
+  background-color: var(--surface);
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.labels {
+  display: flex;
+  margin-left: 2rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.label {
+  flex: 1;
+  min-width: 0;
+}
