@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Layout } from "@/components/layout.tsx";
+import { formatDate } from "@/lib/date.ts";
 import { DISPLAY_STYLE, MONO_STYLE } from "@/lib/fonts.ts";
 import { OG_IMAGE } from "@/lib/metadata.ts";
-import { getPost, POSTS, postDate } from "@/lib/posts.ts";
+import { getPost, POSTS } from "@/lib/posts.ts";
 import { site } from "@/site.config.ts";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -50,7 +51,7 @@ export default async function PostPage({ params }: Params) {
             className="d:b mt:5 fs:xs lh:4 c:text-dim"
             style={MONO_STYLE}
           >
-            {postDate(post.createdAt)}
+            {formatDate(post.createdAt)}
           </time>
         </header>
         <post.Content />

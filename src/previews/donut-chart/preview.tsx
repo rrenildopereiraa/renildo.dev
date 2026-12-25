@@ -1,5 +1,5 @@
 import { Demo, type Move } from "../demo.tsx";
-import { DonutChart } from "./stylecent.tsx";
+import { DonutChart } from "./component.tsx";
 
 const SCRIPT: Move[] = [0, 1, 2, 3].map((at) => ({
   to: "button",

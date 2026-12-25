@@ -4,6 +4,7 @@ import {
   IconBrandX,
   IconGeometry,
   IconMail,
+  IconPencil,
   IconPhoneCall,
   IconRoute,
 } from "@tabler/icons-react";
@@ -11,6 +12,7 @@ import { CvButton } from "@/components/cv-button.tsx";
 import { ExperienceList } from "@/components/experience-list.tsx";
 import { JsonLd } from "@/components/json-ld.tsx";
 import { Layout, SectionHeading } from "@/components/layout.tsx";
+import { PostList } from "@/components/post-list.tsx";
 import { ProjectList } from "@/components/project-list.tsx";
 import { DISPLAY_STYLE } from "@/lib/fonts.ts";
 import { LINK_ACCENT } from "@/lib/links.ts";
@@ -63,32 +65,42 @@ export default function Home() {
         </p>
       </header>
 
-      <section id="projects" className="pt:12 smt:8 @sm:pt:18">
-        <SectionHeading
-          title="Projects"
-          icon={IconGeometry}
-          index={1}
-          description="Where I've been spending my time."
-        />
-        <ProjectList />
-      </section>
-
-      <section id="experience" className="pt:18 smt:8">
+      <section id="experience" className="pt:12 smt:8 @sm:pt:18">
         <SectionHeading
           title="Experience"
           icon={IconRoute}
-          index={2}
+          index={1}
           description="Where I've worked, and what I learned there."
           action={<CvButton />}
         />
         <ExperienceList />
       </section>
 
+      <section id="projects" className="pt:18 smt:8">
+        <SectionHeading
+          title="Projects"
+          icon={IconGeometry}
+          index={2}
+          description="Where I've been spending my time."
+        />
+        <ProjectList />
+      </section>
+
+      <section id="blog" className="pt:18 smt:8">
+        <SectionHeading
+          title="Blog"
+          icon={IconPencil}
+          index={3}
+          description="What I've been writing."
+        />
+        <PostList />
+      </section>
+
       <section id="contact" className="pt:18 smt:8">
         <SectionHeading
           title="Reach out"
           icon={IconPhoneCall}
-          index={3}
+          index={4}
           description="Let's talk! I'm open to collaborations and happy to answer questions."
         />
         <div className="max-w:150 fs:md lh:5 tw:p c:text-dim">

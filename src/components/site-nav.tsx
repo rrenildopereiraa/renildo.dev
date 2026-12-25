@@ -10,10 +10,10 @@ import Button from "./ui/button.tsx";
 const HIDE_ON_PHONE = "d:none @sm:d:if";
 
 const NAV = [
-  { label: "Projects", href: "/#projects" },
   { label: "Experience", href: "/#experience", wide: true },
-  { label: "Reach out", href: "/#contact", wide: true },
+  { label: "Projects", href: "/#projects" },
   { label: "Blog", href: "/blog" },
+  { label: "Reach out", href: "/#contact", wide: true },
 ];
 
 const X_URL = site.socials.find((social) => social.label === "Twitter")?.href;

@@ -3,29 +3,19 @@
 import { Button as Base } from "@base-ui/react/button";
 import { type ComponentProps, useState } from "react";
 
-type Variant = "primary" | "plain" | "danger";
+type Variant = "primary" | "secondary" | "danger";
 type Size = "sm" | "md" | "lg";
 
-const VARIANTS: Record<Variant, string> = {
-  primary: "bg:indigo-7 bc:indigo-9 c:white",
-  plain: `bg:surface bc:text/15 c:text btw:1 bxw:1`,
-  danger: "bg:red-8 bc:red-10 c:white",
+const VARIANTS: Record<Variant, { look: string; up: string }> = {
+  primary: { look: "bg:accent bc:black/15 c:on-accent", up: "bs-o:tactile" },
+  secondary: { look: "bg:surface bc:border c:text", up: "bs-o:raised" },
+  danger: { look: "bg:red-8 bc:black/15 c:white", up: "bs-o:tactile" },
 };
 
-// down, the key loses its edge and sinks by as much, so nothing around it moves
-const SIZES: Record<Size, { up: string; down: string }> = {
-  sm: {
-    up: "h:9 px:3 br:lg fs:xs bbw:3",
-    down: "h:calc(2.25rem-2px) mt:calc(2px) px:3 br:lg fs:xs bbw:1",
-  },
-  md: {
-    up: "h:11 px:5 br:xl fs:sm bbw:4",
-    down: "h:calc(2.75rem-3px) mt:calc(3px) px:5 br:xl fs:sm bbw:1",
-  },
-  lg: {
-    up: "h:14 px:7 br:xl fs:md bbw:4",
-    down: "h:calc(3.5rem-3px) mt:calc(3px) px:7 br:xl fs:md bbw:1",
-  },
+const SIZES: Record<Size, string> = {
+  sm: "h:8 px:3 fs:xs",
+  md: "h:9 px:4 fs:sm",
+  lg: "h:11 px:5 fs:sm",
 };
 
 type ButtonProps = Omit<ComponentProps<typeof Base>, "className"> & {
@@ -44,8 +34,8 @@ export function Button({
 }: ButtonProps) {
   // tracked here because `:active` is late on a phone, and never comes from the keyboard's Enter
   const [pressed, setPressed] = useState(false);
-  const down = pressed || loading;
   const release = () => setPressed(false);
+  const { look, up } = VARIANTS[variant];
 
   return (
     <Base
@@ -60,8 +50,10 @@ export function Button({
       onKeyDown={(event) => setPressed(event.key === "Enter" || event.key === " ")}
       onKeyUp={release}
       onBlur={release}
-      className={`d:if ai:c jc:c g:2 bi-lg:b fw:600 us:none ta:m tp:a tdu:100 ttf:eo @prm:tp:none d:o:60 fv:os:s fv:ow:2 fv:oo:3 fv:oc:accent ${VARIANTS[variant]} ${down ? SIZES[size].down : SIZES[size].up}`}
+      className={`p:r d:if ai:c jc:c br:lg bw:1 bs:s fw:500 us:none ta:m tp:a tdu:150 ttf:eo @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:accent ${look} ${SIZES[size]} ${pressed || loading ? "tty:px bs-o:pressed" : up}`}
     >
+      {/* the label keeps its room, so the button keeps its width */}
+      <span className={loading ? "o:0" : ""}>{children}</span>
       {loading && (
         <svg
           aria-hidden
@@ -72,6 +64,7 @@ export function Button({
           stroke="currentColor"
           strokeWidth={2}
           strokeLinecap="round"
+          className="p:a"
         >
           <path d="M8 2a6 6 0 1 0 6 6">
             <animateTransform
@@ -85,7 +78,6 @@ export function Button({
           </path>
         </svg>
       )}
-      {children}
     </Base>
   );
 }

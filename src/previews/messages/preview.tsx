@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { Playing, useTick } from "../demo.tsx";
-import { Messages } from "./stylecent.tsx";
+import { Messages } from "./component.tsx";
 
 // the last line leads back to the first, so the chat never ends
 const CHAT = [
@@ -33,12 +33,10 @@ export default function Preview() {
   });
 
   return (
-    <div className="w:min(22rem,calc(100vw-4.75rem))">
-      <Messages
-        messages={messages}
-        typing={playing && settled && !CHAT[sent % CHAT.length].mine}
-        live={false}
-      />
-    </div>
+    <Messages
+      messages={messages}
+      typing={playing && settled && !CHAT[sent % CHAT.length].mine}
+      live={false}
+    />
   );
 }

@@ -26,10 +26,10 @@ const theme: ThemeRegistration = {
   ],
 };
 
-const highlighter = createHighlighter({ themes: [theme], langs: ["tsx", "css"] });
+const highlighter = createHighlighter({ themes: [theme], langs: ["tsx"] });
 
 /** Highlights code at build time, one node per line, for a code block. */
-export async function highlight(code: string, lang: "tsx" | "css"): Promise<ReactNode[]> {
+export async function highlight(code: string, lang: "tsx"): Promise<ReactNode[]> {
   const { tokens } = (await highlighter).codeToTokens(code, { lang, theme: "renildo" });
 
   return tokens.map((line, index) =>

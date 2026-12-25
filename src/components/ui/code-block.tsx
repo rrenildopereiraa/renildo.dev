@@ -31,7 +31,7 @@ export interface CodeBlockProps {
   icon?: ReactNode;
   /** Versions of the same snippet, one per tab, such as package managers. */
   tabs?: CodeBlockTab[];
-  /** A control beside Copy, which shows as its icon alone on phones to make room. */
+  /** A control beside Copy. */
   action?: ReactNode;
   /** Lines to mark, counting from 1. */
   highlightLines?: number[];
@@ -51,6 +51,8 @@ export interface CodeBlockProps {
    * them shown; reduced motion does the same.
    */
   animated?: boolean;
+  /** Draws the copy button as its icon alone. The label stays its accessible name. */
+  copyIconOnly?: boolean;
   /** What the copy button says. */
   copyLabel?: string;
   /** What the copy button says for a moment once it has copied. */
@@ -163,6 +165,7 @@ export default function CodeBlock({
   maxLines = 20,
   fill = false,
   animated = true,
+  copyIconOnly = false,
   copyLabel = "Copy",
   copiedLabel = "Copied",
   shape: shapeProp,
@@ -193,7 +196,8 @@ export default function CodeBlock({
       aria-label={copied ? copiedLabel : copyLabel}
       className={merge(
         outline,
-        "d:f fs:0 ai:c g:1 h:7 px:2 bw:1 bg:raised bs-o:key bc:rim fw:500 us:none c:p h:bg:well",
+        "d:f fs:0 ai:c jc:c g:1 h:7 bw:1 bg:raised bs-o:key bc:rim fw:500 us:none c:p h:bg:well",
+        copyIconOnly ? "w:7" : "px:2",
         copied ? "c:green-7" : "c:label",
         RADIUS.item[shape],
       )}
@@ -203,9 +207,7 @@ export default function CodeBlock({
         from={<IconCopy className="w:4 h:4" />}
         to={<IconCheck className="w:4 h:4" />}
       />
-      <span className={action ? "d:none @sm:d:b fs:xs" : "fs:xs"}>
-        {copied ? copiedLabel : copyLabel}
-      </span>
+      {!copyIconOnly && <span className="fs:xs">{copied ? copiedLabel : copyLabel}</span>}
     </Button>
   );
 

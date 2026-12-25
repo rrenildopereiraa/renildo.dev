@@ -4,7 +4,7 @@ import { type KeyboardEvent, type PointerEvent, useState } from "react";
 
 type Day = { date: string; count: number };
 
-const LEVELS = ["bg:text/10", "bg:accent/30", "bg:accent/55", "bg:accent/80", "bg:accent"];
+const LEVELS = ["bg:text/10", "bg:accent/25", "bg:accent/50", "bg:accent/75", "bg:accent"];
 
 // a day's square and the gap after it, in pixels
 const STEP = 16;
@@ -14,8 +14,8 @@ const KEYS: Record<string, number> = { ArrowLeft: -7, ArrowRight: 7, ArrowUp: -1
 const format = (date: string, options: Intl.DateTimeFormatOptions) =>
   new Date(date).toLocaleDateString("en", { ...options, timeZone: "UTC" });
 
-/** <ActivityHeatmap days={[{ date: "2026-03-01", count: 4 }]} unit="commits" /> */
-export function ActivityHeatmap({ days, unit }: { days: Day[]; unit: string }) {
+/** <ActivityHeatmap label="Commits" days={[{ date: "2026-03-01", count: 4 }]} /> */
+export function ActivityHeatmap({ label, days }: { label: string; days: Day[] }) {
   const [picked, setPicked] = useState<number | null>(null);
 
   // read out for the keyboard only, or it would talk over every move of the pointer
@@ -45,17 +45,18 @@ export function ActivityHeatmap({ days, unit }: { days: Day[]; unit: string }) {
   };
 
   return (
-    <div className="d:f fd:c g:3 c:text us:none">
-      <p aria-live={live ? "polite" : "off"} className="fs:xs c:text-dim">
-        <span className="c:text fw:600">
-          {day ? day.count : total} {unit}
-        </span>{" "}
-        {day
-          ? format(day.date, { weekday: "long", day: "numeric", month: "long" })
-          : `in ${days.length} days`}
-      </p>
-      <div>
-        <div aria-hidden className="p:r h:4 fs:xs lh:1 c:text-dim">
+    <div className="w:80 max-w:100% p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none">
+      <div aria-live={live ? "polite" : "off"}>
+        <p className="fs:xs c:text-dim">
+          {day ? format(day.date, { weekday: "long", day: "numeric", month: "long" }) : label}
+        </p>
+        <p className="mt:1 fs:xxl fw:500 lh:2 fvn:tn">
+          {(day ? day.count : total).toLocaleString("en")}
+        </p>
+      </div>
+      {/* scrolls where the card is narrower than the days, with room for the outlines */}
+      <div className="mt:4 mx:-1 mb:-1 p:1 ox:auto">
+        <div aria-hidden className="p:r h:5 fs:xs lh:1 c:text-dim">
           {months.map(({ date, left }) => (
             <span key={date} className="p:a t:0" style={{ left }}>
               {format(date, { month: "short" })}
@@ -64,31 +65,24 @@ export function ActivityHeatmap({ days, unit }: { days: Day[]; unit: string }) {
         </div>
         <div
           role="group"
-          aria-label={`${unit} per day. Use the arrow keys to read each day.`}
+          aria-label={`${label} per day. Use the arrow keys to read each day.`}
           tabIndex={0}
           onPointerDown={point}
           onPointerMove={point}
           onPointerLeave={(event) => event.pointerType === "mouse" && setPicked(null)}
           onKeyDown={move}
           onBlur={() => setPicked(null)}
-          className="d:g gaf:c gtr:7 g:1 br:sm ta:py fv:os:s fv:ow:2 fv:oo:4 fv:oc:accent"
+          className="d:g gaf:c gtr:7 jc:fs g:1 br:sm ta:py fv:os:s fv:ow:2 fv:oo:4 fv:oc:accent"
         >
           {days.map(({ date, count }, index) => (
             <span
               key={date}
               data-index={index}
-              className={`w:3 h:3 br:sm ${LEVELS[Math.ceil((count / most) * 4)]} ${index === picked ? "os:s ow:2 oc:text" : ""}`}
+              className={`w:3 h:3 br:xs ${LEVELS[Math.ceil((count / most) * 4)]} ${index === picked ? "os:s ow:2 oo:1 oc:accent" : ""}`}
               style={index === 0 ? { gridRowStart: offset + 1 } : undefined}
             />
           ))}
         </div>
-      </div>
-      <div aria-hidden className="d:f ai:c jc:fe g:1 fs:xs c:text-dim">
-        <span className="mr:1">Less</span>
-        {LEVELS.map((level) => (
-          <span key={level} className={`w:3 h:3 br:sm ${level}`} />
-        ))}
-        <span className="ml:1">More</span>
       </div>
     </div>
   );

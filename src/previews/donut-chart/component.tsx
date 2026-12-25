@@ -1,0 +1,86 @@
+"use client";
+
+import { useState } from "react";
+
+type Part = { label: string; value: number };
+
+// one color in four steps, from the biggest part down; put the rest in an "Other" part
+const COLORS = [
+  { stroke: "s:accent", fill: "bg:accent" },
+  { stroke: "s:accent/65", fill: "bg:accent/65" },
+  { stroke: "s:accent/40", fill: "bg:accent/40" },
+  { stroke: "s:accent/20", fill: "bg:accent/20" },
+];
+
+const GAP = 1.5;
+
+/** <DonutChart label="Browsers" parts={[{ label: "Safari", value: 62 }]} /> */
+export function DonutChart({ label, parts }: { label: string; parts: Part[] }) {
+  const [picked, setPicked] = useState<number | null>(null);
+
+  const total = parts.reduce((sum, part) => sum + part.value, 0);
+  const shares = parts.map((part, index) => ({
+    ...part,
+    ...COLORS[index % COLORS.length],
+    size: (part.value / total) * 100,
+    start: (parts.slice(0, index).reduce((sum, { value }) => sum + value, 0) / total) * 100,
+  }));
+  const shown = picked === null ? { label, value: total } : parts[picked];
+
+  const pick = (index: number) => ({
+    onPointerEnter: () => setPicked(index),
+    onPointerLeave: () => setPicked(null),
+  });
+
+  return (
+    <div
+      role="group"
+      aria-label={label}
+      className="w:80 max-w:100% p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none"
+    >
+      <p aria-hidden className="fs:xs c:text-dim">
+        {shown.label}
+      </p>
+      <p aria-hidden className="mt:1 fs:xxl fw:500 lh:2 fvn:tn">
+        {shown.value.toLocaleString("en")}
+      </p>
+      <div className="d:f ai:c g:5 mt:5">
+        <svg aria-hidden viewBox="0 0 100 100" className="fs:0 w:28 h:28">
+          {shares.map((part, index) => (
+            <circle
+              key={part.label}
+              cx={50}
+              cy={50}
+              r={43}
+              fill="none"
+              transform="rotate(-90 50 50)"
+              strokeWidth={14}
+              pathLength={100}
+              strokeDasharray={`${part.size - GAP} 100`}
+              strokeDashoffset={-part.start}
+              className={`tp:o tdu:150 @prm:tp:none ${part.stroke} ${picked === null || picked === index ? "" : "o:50"}`}
+              {...pick(index)}
+            />
+          ))}
+        </svg>
+        <div className="f:1 min-w:0">
+          {shares.map((part, index) => (
+            <button
+              key={part.label}
+              type="button"
+              aria-label={`${part.label}: ${part.value.toLocaleString("en")}, ${Math.round(part.size)}%`}
+              onFocus={() => setPicked(index)}
+              onBlur={() => setPicked(null)}
+              className={`d:f ai:c g:2 w:100% h:7 px:2 br:md fs:xs ta:l fv:os:s fv:ow:2 fv:oc:accent ${picked === index ? "bg:surface-2" : ""}`}
+              {...pick(index)}
+            >
+              <span className={`w:2 h:2 br:xs ${part.fill}`} />
+              <span className="f:1 c:text-dim">{part.label}</span>
+              <span className="c:text fvn:tn">{Math.round(part.size)}%</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}

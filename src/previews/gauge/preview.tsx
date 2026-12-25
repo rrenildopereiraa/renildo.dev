@@ -1,5 +1,5 @@
 import { useTick } from "../demo.tsx";
-import { Gauge } from "./stylecent.tsx";
+import { Gauge } from "./component.tsx";
 
 export default function Preview() {
   const tick = useTick(60);

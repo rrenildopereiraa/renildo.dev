@@ -21,12 +21,3 @@ export const POSTS: Post[] = [
 export function getPost(slug: string): Post | undefined {
   return POSTS.find((post) => post.slug === slug);
 }
-
-export function postDate(iso: string): string {
-  return new Date(iso).toLocaleDateString("en", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}

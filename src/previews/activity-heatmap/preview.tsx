@@ -1,5 +1,5 @@
 import { Demo, type Move } from "../demo.tsx";
-import { ActivityHeatmap } from "./stylecent.tsx";
+import { ActivityHeatmap } from "./component.tsx";
 
 const FIRST = Date.UTC(2026, 7, 2);
 
@@ -23,7 +23,7 @@ const SCRIPT: Move[] = [16, 40, 73, 87, 113].map((at) => ({
 export default function Preview() {
   return (
     <Demo script={SCRIPT}>
-      <ActivityHeatmap days={DAYS} unit="commits" />
+      <ActivityHeatmap label="Commits" days={DAYS} />
     </Demo>
   );
 }

@@ -1,33 +1,23 @@
 "use client";
 
-import { Avatar as Base } from "@base-ui/react/avatar";
+import { Avatar } from "@base-ui/react/avatar";
 import { useState } from "react";
-import styles from "./avatar-stack.module.css";
 
 type Status = "online" | "away" | "busy";
-type Ring = "line" | "color" | "inside";
 type Person = { name: string; image?: string; status?: Status };
 
 const STATUSES: Record<Status, string> = {
-  online: styles.online,
-  away: styles.away,
-  busy: styles.busy,
-};
-
-const RINGS: Record<Ring, string> = {
-  line: styles.line,
-  color: styles.color,
-  inside: styles.inside,
+  online: "bg:green-6",
+  away: "bg:yellow-6",
+  busy: "bg:red-6",
 };
 
 const TONES = [
-  { fill: styles.indigo, ring: styles.indigoRing },
-  { fill: styles.pink, ring: styles.pinkRing },
-  { fill: styles.cyan, ring: styles.cyanRing },
-  { fill: styles.violet, ring: styles.violetRing },
-  { fill: styles.orange, ring: styles.orangeRing },
-  { fill: styles.sky, ring: styles.skyRing },
-  { fill: styles.green, ring: styles.greenRing },
+  { fill: "bg:indigo-7", ring: "oc:indigo-7" },
+  { fill: "bg:violet-7", ring: "oc:violet-7" },
+  { fill: "bg:blue-7", ring: "oc:blue-7" },
+  { fill: "bg:indigo-9", ring: "oc:indigo-9" },
+  { fill: "bg:sky-8", ring: "oc:sky-8" },
 ];
 
 const initials = (name: string) =>
@@ -39,7 +29,7 @@ const initials = (name: string) =>
 
 const label = ({ name, status }: Person) => (status ? `${name} (${status})` : name);
 
-type AvatarStackProps = { people: readonly Person[]; max?: number; ring?: Ring };
+type AvatarStackProps = { people: readonly Person[]; max?: number; ring?: "line" | "color" };
 
 /**
  * Press it to see everyone. It keeps room for them all, so nothing moves:
@@ -56,25 +46,31 @@ export function AvatarStack({ people, max = 4, ring = "line" }: AvatarStackProps
       <span
         key={name}
         aria-hidden
-        className={`${styles.person} ${RINGS[ring]} ${ring === "color" ? tone.ring : ""} ${index < max || open ? "" : styles.hidden}`}
+        className={`p:r w:12 h:12 ml:-3 fc:ml:0 br:9999 bw:2 bs:s bc:surface os:s fs:xs ${ring === "color" ? `ow:2 ${tone.ring}` : "ow:1 oc:text/15"} ${index < max || open ? "" : "v:h"}`}
         // over the next one, which would cover the status
         style={{ zIndex: people.length - index }}
       >
         {/* a photo, or the initials when there is none or it does not load */}
-        <Base.Root className={styles.face}>
-          {image && <Base.Image src={image} alt="" className={styles.photo} />}
-          <Base.Fallback className={`${styles.circle} ${tone.fill}`}>
+        <Avatar.Root className="d:b w:100% h:100%">
+          {image && <Avatar.Image src={image} alt="" className="d:b w:100% h:100% br:9999 of:c" />}
+          <Avatar.Fallback
+            className={`d:f ai:c jc:c w:100% h:100% br:9999 bi-lg:b c:white fw:500 ${tone.fill}`}
+          >
             {initials(name)}
-          </Base.Fallback>
-        </Base.Root>
-        {status && <span className={`${styles.dot} ${STATUSES[status]}`} />}
+          </Avatar.Fallback>
+        </Avatar.Root>
+        {status && (
+          <span
+            className={`p:a b:-1 r:-1 w:3 h:3 br:9999 bw:2 bs:s bc:surface ${STATUSES[status]}`}
+          />
+        )}
       </span>
     );
   });
 
   if (extra <= 0) {
     return (
-      <div role="img" aria-label={names.join(", ")} className={styles.root}>
+      <div role="img" aria-label={names.join(", ")} className="p:r is:i d:f us:none">
         {faces}
       </div>
     );
@@ -86,12 +82,16 @@ export function AvatarStack({ people, max = 4, ring = "line" }: AvatarStackProps
       aria-expanded={open}
       aria-label={open ? names.join(", ") : `${names.slice(0, max).join(", ")} and ${extra} more`}
       onClick={() => setOpen(!open)}
-      className={`${styles.root} ${styles.toggle}`}
+      className="p:r is:i d:f br:9999 us:none fv:os:s fv:ow:2 fv:oo:4 fv:oc:accent"
     >
       {faces}
       {!open && (
         // each face is 3rem wide and covers 0.75rem of the one before
-        <span aria-hidden className={styles.more} style={{ left: `${max * 2.25}rem` }}>
+        <span
+          aria-hidden
+          className="p:a t:0 d:f ai:c jc:c w:12 h:12 br:9999 bw:2 bs:s bc:surface os:s ow:1 oc:text/15 bg:surface-2 c:text-dim fs:xs fw:500"
+          style={{ left: `${max * 2.25}rem` }}
+        >
           +{extra}
         </span>
       )}

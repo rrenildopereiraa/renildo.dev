@@ -3,8 +3,8 @@
 import { Fragment, useLayoutEffect, useRef } from "react";
 
 const ROW = "d:f tp:ot tdu:300 ttf:eo @st:o:0 @st:s:95 @prm:tp:none";
-const BUBBLE = "p:r max-w:80% px:4 py:2 btr:xxl fs:sm ow:bw ws:pw";
-const THEIR_BUBBLE = "bg:accent/15 bbrr:xxl bblr:sm";
+const BUBBLE = "p:r max-w:80% px:3 py:2 btr:xl fs:sm ow:bw ws:pw";
+const THEIR_BUBBLE = "bg:accent/15 bbrr:xl bblr:xs";
 
 type Message = {
   id: number;
@@ -58,6 +58,9 @@ const DOTS = (
   </span>
 );
 
+/** The older messages fade out under the top of the card. */
+const FADE = { maskImage: "linear-gradient(black 25%, transparent)" };
+
 type MessagesProps = {
   messages: Message[];
   /** Shows the other person typing. */
@@ -97,8 +100,7 @@ export function Messages({ messages, typing = false, live = true }: MessagesProp
       role="log"
       aria-live={live ? "polite" : "off"}
       aria-label="Messages"
-      className="d:f fd:c jc:fe w:100% h:96 o:h c:text"
-      style={{ maskImage: "linear-gradient(transparent, black 5rem)" }}
+      className="d:f fd:c jc:fe p:r w:80 max-w:100% h:96 px:4 pb:4 o:h br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text"
     >
       <ol ref={list} className="p:r d:f fd:c g:3">
         {messages.map(({ id, text, mine, time, day, read = false, reaction }) => (
@@ -106,7 +108,7 @@ export function Messages({ messages, typing = false, live = true }: MessagesProp
             {day && <li className="py:2 ta:c fs:xs c:text-dim">{day}</li>}
             <li data-id={id} className={`${ROW} ${mine ? "jc:fe tor:br" : "jc:fs tor:bl"}`}>
               <span
-                className={`${BUBBLE} ${mine ? "bg:indigo-7 bi-lg:b c:white bblr:xxl bbrr:sm" : THEIR_BUBBLE}`}
+                className={`${BUBBLE} ${mine ? "bg:accent c:on-accent bblr:xl bbrr:xs" : THEIR_BUBBLE}`}
               >
                 {text}
                 <span className="fl:r d:f ai:c g:1 ml:2 mt:calc(0.125rem) fs:xs ws:nw o:80">
@@ -117,7 +119,7 @@ export function Messages({ messages, typing = false, live = true }: MessagesProp
                   <span
                     role="img"
                     aria-label={`Reaction: ${reaction}`}
-                    className={`p:a t:-3 d:f ai:c jc:c w:7 h:6 br:9999 bw:1 bs:s bc:text/15 bg:surface bs-o:sm fs:xs lh:1 tp:a tdu:300 @st:s:0 @prm:tp:none ${mine ? "l:-3" : "r:-3"}`}
+                    className={`p:a t:-3 d:f ai:c jc:c w:7 h:6 br:9999 bw:1 bs:s bc:border bg:surface bs-o:raised fs:xs lh:1 tp:a tdu:300 @st:s:0 @prm:tp:none ${mine ? "l:-3" : "r:-3"}`}
                   >
                     {reaction}
                   </span>
@@ -132,6 +134,7 @@ export function Messages({ messages, typing = false, live = true }: MessagesProp
           </li>
         )}
       </ol>
+      <span aria-hidden className="p:a t:0 l:0 r:0 h:16 bg:surface" style={FADE} />
     </div>
   );
 }

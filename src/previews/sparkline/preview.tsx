@@ -1,4 +1,4 @@
-import { Sparkline } from "./stylecent.tsx";
+import { Sparkline } from "./component.tsx";
 
 const ROWS = [
   { label: "Visitors", values: [210, 240, 225, 260, 250, 290, 275, 310, 340, 325, 360, 402] },
@@ -8,12 +8,15 @@ const ROWS = [
 
 export default function Preview() {
   return (
-    <div className="d:g g:6 w:72">
+    <div className="w:80 max-w:100% px:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised">
       {ROWS.map(({ label, values }) => (
-        <div key={label} className="d:f ai:c g:4 fs:sm us:none">
+        <div
+          key={label}
+          className="d:f ai:c g:4 h:16 fs:sm us:none btw:1 bs:s bc:border fc:bc:transparent"
+        >
           <span className="f:1 c:text-dim">{label}</span>
           <Sparkline label={label} values={values} />
-          <span className="w:14 ta:r fw:600 fvn:tn">{values.at(-1)}</span>
+          <span className="w:10 ta:r fw:500 fvn:tn">{values.at(-1)}</span>
         </div>
       ))}
     </div>

@@ -1,40 +1,42 @@
 import { useEffect, useRef, useState } from "react";
 import { Demo, type Move } from "../demo.tsx";
-import { Button } from "./stylecent.tsx";
-
-const LABELS = { idle: "Send message", sending: "Sending", sent: "Sent" };
+import { Button } from "./component.tsx";
 
 const SCRIPT: Move[] = [
-  { to: "button", at: 0, press: true, wait: 2400 },
+  { to: "button", at: 0, press: true, wait: 2000 },
   { to: "button", at: 1, press: true, wait: 500 },
   { to: "button", at: 2, press: true, wait: 500 },
-  { to: "button", at: 3, press: true, wait: 500 },
 ];
 
 export default function Preview() {
-  const [state, setState] = useState<keyof typeof LABELS>("idle");
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const [sending, setSending] = useState(false);
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
-  useEffect(() => () => timers.current.forEach(clearTimeout), []);
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   const send = () => {
-    setState("sending");
-    timers.current = [
-      setTimeout(() => setState("sent"), 1400),
-      setTimeout(() => setState("idle"), 3000),
-    ];
+    setSending(true);
+    timer.current = setTimeout(() => setSending(false), 1500);
   };
 
   return (
     <Demo script={SCRIPT}>
-      <div className="d:g g:8 ji:c w:72">
-        <Button size="lg" loading={state === "sending"} onClick={send}>
-          {LABELS[state]}
-        </Button>
-        <div className="d:f ai:c g:3">
-          <Button variant="plain">Cancel</Button>
+      <div className="d:g g:5 ji:c w:80 max-w:100% p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised">
+        <div className="d:f g:2">
+          <Button loading={sending} onClick={send}>
+            Send
+          </Button>
+          <Button variant="secondary">Cancel</Button>
           <Button variant="danger">Delete</Button>
-          <Button size="sm">Save</Button>
+        </div>
+        <div className="d:f ai:c g:2">
+          <Button variant="secondary" size="sm">
+            Small
+          </Button>
+          <Button variant="secondary">Medium</Button>
+          <Button variant="secondary" size="lg">
+            Large
+          </Button>
         </div>
       </div>
     </Demo>

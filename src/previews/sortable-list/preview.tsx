@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Demo, type Move } from "../demo.tsx";
-import { SortableList } from "./stylecent.tsx";
+import { SortableList } from "./component.tsx";
 
 const SCRIPT: Move[] = [
-  { to: "li button", at: 0, drag: { y: 112 }, wait: 900 },
-  { to: "li button", at: 3, drag: { y: -112 }, wait: 900 },
-  { to: "li button", at: 1, drag: { y: 56 }, wait: 900 },
+  { to: "li button", at: 0, drag: { y: 96 }, wait: 900 },
+  { to: "li button", at: 3, drag: { y: -96 }, wait: 900 },
+  { to: "li button", at: 1, drag: { y: 48 }, wait: 900 },
 ];
 
 export default function Preview() {
@@ -18,9 +18,7 @@ export default function Preview() {
 
   return (
     <Demo script={SCRIPT}>
-      <div className="w:72">
-        <SortableList label="Camping" items={items} onChange={setItems} />
-      </div>
+      <SortableList label="Camping" items={items} onChange={setItems} />
     </Demo>
   );
 }
