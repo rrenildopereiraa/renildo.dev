@@ -12,7 +12,11 @@ const VARIANTS: Record<Variant, { look: string; up: string }> = {
   danger: { look: "bg:red-8 bc:black/15 c:white", up: "bs-o:tactile" },
 };
 
-const FAILED = { look: "bg:red-8 bc:black/15 c:white", up: "bs-o:tactile" };
+// a result steps back from the variant's color, so the icon can speak in its own
+const RESULTS = {
+  success: { look: "bg:surface bc:border c:green-7", up: "bs-o:raised" },
+  error: { look: "bg:surface bc:border c:red-6", up: "bs-o:raised" },
+};
 
 // what a screen reader hears
 const NEWS: Record<Status, string> = {
@@ -54,7 +58,8 @@ export function Button({
   const [pressed, setPressed] = useState(false);
   const release = () => setPressed(false);
   const loading = status === "loading";
-  const { look, up } = status === "error" ? FAILED : VARIANTS[variant];
+  const { look, up } =
+    status === "success" || status === "error" ? RESULTS[status] : VARIANTS[variant];
 
   const box = useRef<HTMLSpanElement>(null);
   useEffect(() => {
