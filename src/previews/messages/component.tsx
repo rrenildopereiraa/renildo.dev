@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useLayoutEffect, useRef } from "react";
+import { Fragment, type ReactNode, useLayoutEffect, useRef } from "react";
 
 const ROW = "d:f tp:a tdu:300 ttf:out-quart @st:o:0 @st:s:95 @st:f-b:xs @prm:tp:none";
 const BUBBLE = "p:r max-w:80% px:3 py:2 btr:xl fs:sm ow:bw ws:pw";
@@ -101,7 +101,7 @@ export function Messages({ messages, typing = false, live = true }: MessagesProp
       role="log"
       aria-live={live ? "polite" : "off"}
       aria-label="Messages"
-      className="d:f fd:c jc:fe p:r w:80 max-w:100% h:96 px:4 pb:4 o:h br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text"
+      className="p:r d:f fd:c jc:fe f:1 min-h:0 px:4 pb:4 o:h bg:surface c:text"
     >
       <ol ref={list} className="p:r d:f fd:c g:3">
         {messages.map(({ id, text, mine, time, day, read = false, reaction }) => (
@@ -136,6 +136,51 @@ export function Messages({ messages, typing = false, live = true }: MessagesProp
         )}
       </ol>
       <span aria-hidden className="p:a t:0 l:0 r:0 h:16 bg:surface" style={FADE} />
+    </div>
+  );
+}
+
+/** The signal, the network and the battery. */
+const STATUS = (
+  <svg aria-hidden width={58} height={12} viewBox="0 0 58 12" fill="currentColor">
+    {[4, 6.5, 9, 12].map((height, bar) => (
+      <rect key={height} x={bar * 4} y={12 - height} width={2.8} height={height} rx={0.8} />
+    ))}
+    <path d="M27 11.5 20 4a10 10 0 0 1 14 0Z" />
+    <rect x={38.5} y={0.5} width={16} height={11} rx={3} fill="none" stroke="currentColor" />
+    <rect x={40.5} y={2.5} width={10} height={7} rx={1.3} />
+    <rect x={55.8} y={4} width={1.6} height={4} rx={0.8} />
+  </svg>
+);
+
+const KEY = "p:a w:1 bg:zinc-7";
+
+type PhoneProps = { title: string; time: string; children: ReactNode };
+
+/** The top of a phone, to stand on the edge below it. It is as tall as its container lets it. */
+export function Phone({ title, time, children }: PhoneProps) {
+  return (
+    <div className="p:r w:80 max-w:100% h:112 us:none">
+      <span aria-hidden className={`${KEY} t:28 l:calc(-3px) h:12 bblr:sm btlr:sm`} />
+      <span aria-hidden className={`${KEY} t:44 l:calc(-3px) h:12 bblr:sm btlr:sm`} />
+      <span aria-hidden className={`${KEY} t:36 r:calc(-3px) h:16 bbrr:sm btrr:sm`} />
+      {/* the metal edge, then the black glass, then the screen */}
+      <div className="p:r h:100% pt:calc(3px) px:calc(3px) btr:calc(3.25rem) bg:zinc-6 bi-lg:b">
+        <div className="h:100% pt:2 px:2 btr:calc(3.0625rem) bg:black">
+          <div className="p:r d:f fd:c h:100% o:h btr:calc(2.5625rem) bg:surface c:text">
+            <span
+              aria-hidden
+              className="p:a t:3 l:50% w:3 h:3 ml:calc(-0.375rem) br:9999 bg:black"
+            />
+            <div aria-hidden className="d:f ai:c jc:sb px:7 pt:3 fs:xs fw:600 fvn:tn">
+              {time}
+              {STATUS}
+            </div>
+            <div className="py:3 bbw:1 bs:s bc:border ta:c fs:sm fw:600">{title}</div>
+            {children}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

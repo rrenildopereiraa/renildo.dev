@@ -18,10 +18,10 @@ export function Gauge({ value, label, min = 0, max = 100, unit = "" }: GaugeProp
       value={value}
       min={min}
       max={max}
-      className="p:r w:80 max-w:100% p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none"
+      className="p:r w:100% c:text us:none"
     >
       {/* the bottom of the circle is empty, so the box ends before it */}
-      <svg aria-hidden viewBox="0 0 100 78" className="d:b w:56 mx:auto">
+      <svg aria-hidden viewBox="0 0 100 78" className="d:b w:100% max-w:80 mx:auto">
         {Array.from({ length: TICKS }, (_, index) => (
           <line
             key={index}
@@ -37,7 +37,7 @@ export function Gauge({ value, label, min = 0, max = 100, unit = "" }: GaugeProp
         ))}
       </svg>
       <div aria-hidden className="p:a i:0 d:f fd:c ai:c jc:c pt:6">
-        <span className="fs:4xl fw:500 lh:1 fvn:tn">
+        <span className="fs:5xl @sm:fs:6xl fw:500 lh:1 fvn:tn">
           {/* only the digits that change come into focus */}
           {Array.from(String(value)).map((digit, index) => (
             <span
@@ -47,9 +47,9 @@ export function Gauge({ value, label, min = 0, max = 100, unit = "" }: GaugeProp
               {digit}
             </span>
           ))}
-          <span className="fs:lg c:text-dim">{unit}</span>
+          <span className="fs:xxl c:text-dim">{unit}</span>
         </span>
-        <span className="mt:2 fs:xs c:text-dim">{label}</span>
+        <span className="mt:2 fs:sm c:text-dim">{label}</span>
       </div>
     </Meter.Root>
   );

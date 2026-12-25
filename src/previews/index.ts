@@ -17,5 +17,8 @@ export const PREVIEWS = {
 
 export type PreviewName = keyof typeof PREVIEWS;
 
+/** The previews as wide as a card, which reach under the pause button on a phone. */
+export const CARDS: PreviewName[] = ["messages", "sortable-list", "onboarding"];
+
 /** The previews that hold still, so they need no pause button. */
 export const STILL: PreviewName[] = ["avatar-stack", "sparkline"];

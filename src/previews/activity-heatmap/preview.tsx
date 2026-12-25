@@ -4,7 +4,7 @@ import { ActivityHeatmap } from "./component.tsx";
 const FIRST = Date.UTC(2026, 7, 2);
 
 // made up, but the same on every visit: busy weeks, quiet weekends
-const DAYS = Array.from({ length: 119 }, (_, index) => {
+const DAYS = Array.from({ length: 140 }, (_, index) => {
   const weekend = index % 7 === 0 || index % 7 === 6;
   const wave = 5 + 5 * Math.sin(index / 9) + ((index * 7919) % 5) - 2;
   return {

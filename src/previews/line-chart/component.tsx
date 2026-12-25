@@ -52,7 +52,7 @@ export function LineChart({ label, points, now, before }: LineChartProps) {
   };
 
   return (
-    <div className="w:80 max-w:100% p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none">
+    <div className="w:100% c:text us:none">
       <div aria-live={live ? "polite" : "off"}>
         <p className="fs:xs c:text-dim">
           {label},{" "}
@@ -60,7 +60,7 @@ export function LineChart({ label, points, now, before }: LineChartProps) {
             {points[shown]} {now.label}
           </span>
         </p>
-        <p className="d:f ai:b g:2 mt:1 fs:xxl fw:500 lh:2 fvn:tn">
+        <p className="d:f ai:b g:2 mt:1 fs:3xl fw:500 lh:2 fvn:tn">
           <span key={shown} className={SWAP}>
             {now.values[shown].toLocaleString("en")}
           </span>
@@ -80,7 +80,7 @@ export function LineChart({ label, points, now, before }: LineChartProps) {
         onPointerLeave={() => setPicked(null)}
         onKeyDown={move}
         onBlur={() => setPicked(null)}
-        className="p:r h:32 mt:5 bbw:1 bs:s bc:border ta:py fv:os:s fv:ow:2 fv:oo:4 fv:oc:accent"
+        className="p:r h:36 @sm:h:48 mt:5 bbw:1 bs:s bc:text/10 ta:py fv:os:s fv:ow:2 fv:oo:4 fv:oc:accent"
       >
         <svg
           aria-hidden

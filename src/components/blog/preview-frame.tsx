@@ -6,7 +6,7 @@ import { type SyntheticEvent, Suspense, useEffect, useRef, useState } from "reac
 import { FOCUS, Swap } from "@/components/ui/style.tsx";
 import CodeBlock, { type CodeBlockTab } from "@/components/ui/code-block.tsx";
 import { Playing } from "@/previews/demo.tsx";
-import { PREVIEWS, type PreviewName, STILL } from "@/previews/index.ts";
+import { CARDS, PREVIEWS, type PreviewName, STILL } from "@/previews/index.ts";
 
 /** How far below the screen a preview starts to load. */
 const MARGIN = "400px";
@@ -64,7 +64,7 @@ export function PreviewFrame({ name, files }: { name: PreviewName; files: CodeBl
       {/* the height is held before the preview loads, so the page barely moves when it does */}
       <div
         ref={ref}
-        className={`p:r d:f ai:c jc:c min-h:48 px:1 pb:5 ${plays ? "pt:11 @sm:pt:5" : "pt:5"}`}
+        className={`p:r d:f ai:c jc:c min-h:40 ${name === "messages" ? "" : "pb:5"} ${CARDS.includes(name) ? "px:1 pt:11 @sm:pt:5" : "px:4 @sm:px:6 pt:5"}`}
       >
         {near && (
           <Suspense>
@@ -72,14 +72,14 @@ export function PreviewFrame({ name, files }: { name: PreviewName; files: CodeBl
               <div
                 onPointerDown={use}
                 onKeyDown={(event) => event.key !== "Tab" && use(event)}
-                className="max-w:100% tp:o tdu:300 @st:o:0 @prm:tp:none"
+                className="d:f jc:c w:100% tp:o tdu:300 @st:o:0 @prm:tp:none"
               >
                 <Preview />
               </div>
             </Playing>
           </Suspense>
         )}
-        {/* above the component on phones, and in the empty corner beside it from there up */}
+        {/* in the empty corner; a card takes all the width of a phone, so there it goes above */}
         {plays && (
           <Button
             aria-label={on ? "Pause" : "Play"}

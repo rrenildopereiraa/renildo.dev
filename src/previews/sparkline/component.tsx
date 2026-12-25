@@ -12,7 +12,7 @@ export function Sparkline({ label, values }: { label: string; values: number[] }
     <span
       role="img"
       aria-label={`${label}, from ${values[0]} to ${last}`}
-      className="p:r d:ib w:24 h:8 us:none"
+      className="p:r d:b w:100% h:8 us:none"
     >
       <svg
         aria-hidden

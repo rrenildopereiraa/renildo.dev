@@ -65,7 +65,7 @@ export function SortableList({ label, items, onChange }: SortableListProps) {
   };
 
   return (
-    <div className="w:80 max-w:100% p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none">
+    <div className="w:80 max-w:100% c:text us:none">
       <ul aria-label={label} className="d:f fd:c g:2">
         {items.map((item, index) => {
           const held = drag?.from === index;

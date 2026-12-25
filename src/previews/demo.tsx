@@ -173,5 +173,9 @@ export function Demo({ script, children }: DemoProps) {
     };
   }, [playing, script]);
 
-  return <div ref={root}>{children}</div>;
+  return (
+    <div ref={root} className="d:f jc:c w:100%">
+      {children}
+    </div>
+  );
 }

@@ -16,22 +16,18 @@ export function BarChart({ label, bars }: { label: string; bars: Bar[] }) {
   const shown = picked === null ? { label, value: total } : bars[picked];
 
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className="w:80 max-w:100% p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none"
-    >
+    <div role="group" aria-label={label} className="w:100% c:text us:none">
       <p aria-hidden className="fs:xs c:text-dim">
         <span key={shown.label} className={SWAP}>
           {shown.label}
         </span>
       </p>
-      <p aria-hidden className="mt:1 fs:xxl fw:500 lh:2 fvn:tn">
+      <p aria-hidden className="mt:1 fs:3xl fw:500 lh:2 fvn:tn">
         <span key={shown.label} className={SWAP}>
           {shown.value.toLocaleString("en")}
         </span>
       </p>
-      <div className="d:f h:32 mt:5 bbw:1 bs:s bc:border">
+      <div className="d:f h:36 @sm:h:48 mt:5 bbw:1 bs:s bc:text/10">
         {bars.map((bar, index) => (
           <button
             key={bar.label}
@@ -41,7 +37,7 @@ export function BarChart({ label, bars }: { label: string; bars: Bar[] }) {
             onPointerLeave={(event) => event.pointerType === "mouse" && setPicked(null)}
             onFocus={() => setPicked(index)}
             onBlur={() => setPicked(null)}
-            className="d:f ai:fe f:1 min-w:0 h:100% px:1 br:sm fv:os:s fv:ow:2 fv:oc:accent"
+            className="d:f ai:fe f:1 min-w:0 h:100% px:1 @sm:px:2 br:sm fv:os:s fv:ow:2 fv:oc:accent"
           >
             <span
               className={`d:b w:100% btr:sm tp:c tdu:150 @prm:tp:none ${picked === null || picked === index ? "bg:accent" : "bg:accent/25"}`}

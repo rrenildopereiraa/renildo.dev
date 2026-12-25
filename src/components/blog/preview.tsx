@@ -13,7 +13,7 @@ async function readTab(label: string, path: string) {
 /** A live component above the source it runs from, and the theme they all share. */
 export async function Preview({ name }: { name: PreviewName }) {
   const files = await Promise.all([
-    readTab("Component", `${name}/component.tsx`),
+    readTab("Code", `${name}/component.tsx`),
     readTab("Styles", "theme.mjs"),
   ]);
 

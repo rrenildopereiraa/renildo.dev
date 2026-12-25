@@ -4,18 +4,11 @@ import { Button as Base } from "@base-ui/react/button";
 import { type ComponentProps, useState } from "react";
 
 type Variant = "primary" | "secondary" | "danger";
-type Size = "sm" | "md" | "lg";
 
 const VARIANTS: Record<Variant, { look: string; up: string }> = {
   primary: { look: "bg:accent bc:black/15 c:on-accent", up: "bs-o:tactile" },
   secondary: { look: "bg:surface bc:border c:text", up: "bs-o:raised" },
   danger: { look: "bg:red-8 bc:black/15 c:white", up: "bs-o:tactile" },
-};
-
-const SIZES: Record<Size, string> = {
-  sm: "h:8 px:3 fs:xs",
-  md: "h:9 px:4 fs:sm",
-  lg: "h:11 px:5 fs:sm",
 };
 
 // the label and the spinner trade places, one going out of focus as the other comes in
@@ -25,14 +18,15 @@ const OUT = "o:0 s:50 f-b:xs";
 
 type ButtonProps = Omit<ComponentProps<typeof Base>, "className"> & {
   variant?: Variant;
-  size?: Size;
+  /** A square around one icon. Name it with `aria-label`. */
+  iconOnly?: boolean;
   loading?: boolean;
 };
 
-/** <Button variant="primary" size="md" onClick={save}>Save</Button> */
+/** <Button variant="primary" onClick={save}>Save</Button> */
 export function Button({
   variant = "primary",
-  size = "md",
+  iconOnly = false,
   loading = false,
   children,
   ...props
@@ -55,10 +49,10 @@ export function Button({
       onKeyDown={(event) => setPressed(event.key === "Enter" || event.key === " ")}
       onKeyUp={release}
       onBlur={release}
-      className={`p:r d:if ai:c jc:c br:lg bw:1 bs:s fw:500 us:none ta:m tp:a tdu:150 ttf:eo @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:accent ${look} ${SIZES[size]} ${pressed || loading ? "tty:px bs-o:pressed" : up}`}
+      className={`p:r d:if ai:c jc:c h:9 br:lg bw:1 bs:s fs:sm fw:500 us:none ta:m tp:a tdu:150 ttf:eo @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:accent ${look} ${iconOnly ? "w:9" : "px:4"} ${pressed || loading ? "tty:px bs-o:pressed" : up}`}
     >
       {/* the label keeps its room, so the button keeps its width */}
-      <span className={`${SWAP} ${loading ? OUT : IN}`}>{children}</span>
+      <span className={`d:f ai:c g:2 ${SWAP} ${loading ? OUT : IN}`}>{children}</span>
       <svg
         aria-hidden
         width={16}

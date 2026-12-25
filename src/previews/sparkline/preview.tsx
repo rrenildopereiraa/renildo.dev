@@ -8,15 +8,15 @@ const ROWS = [
 
 export default function Preview() {
   return (
-    <div className="w:80 max-w:100% px:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised">
+    <div className="w:100%">
       {ROWS.map(({ label, values }) => (
         <div
           key={label}
-          className="d:f ai:c g:4 h:16 fs:sm us:none btw:1 bs:s bc:border fc:bc:transparent"
+          className="d:f ai:c g:4 h:16 fs:sm us:none btw:1 bs:s bc:text/10 fc:bc:transparent"
         >
-          <span className="f:1 c:text-dim">{label}</span>
+          <span className="w:20 fs:0 c:text-dim">{label}</span>
           <Sparkline label={label} values={values} />
-          <span className="w:10 ta:r fw:500 fvn:tn">{values.at(-1)}</span>
+          <span className="w:8 fs:0 ta:r fw:500 fvn:tn">{values.at(-1)}</span>
         </div>
       ))}
     </div>
