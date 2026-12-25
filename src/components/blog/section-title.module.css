@@ -1,0 +1,9 @@
+/* The number at the end of each heading: no Stylecent utility counts. */
+
+.title {
+  counter-increment: section;
+}
+
+.title::after {
+  content: counter(section, decimal-leading-zero) / "";
+}

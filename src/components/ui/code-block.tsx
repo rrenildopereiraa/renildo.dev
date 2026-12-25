@@ -112,7 +112,7 @@ function Lines({
         }}
       >
         <pre className="m:0 py:3">
-          <code className="d:b w:fc min-w:100% ff:m fs:xs lh:5">
+          <code className="d:b w:fc min-w:100% ff:var(--font-geist-mono) fs:xs lh:5">
             {rows.map((line, index) => {
               const marked = highlightLines.includes(index + 1);
               return (

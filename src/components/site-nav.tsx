@@ -13,6 +13,7 @@ const NAV = [
   { label: "Projects", href: "/#projects" },
   { label: "Experience", href: "/#experience", wide: true },
   { label: "Reach out", href: "/#contact", wide: true },
+  { label: "Blog", href: "/blog" },
 ];
 
 const X_URL = site.socials.find((social) => social.label === "Twitter")?.href;

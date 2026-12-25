@@ -1,7 +1,7 @@
 import { defineConfig } from "stylecentcss";
 
 export default defineConfig({
-  source: ["./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}"],
+  source: ["./app/**/*.{ts,tsx}", "./src/**/*.{ts,tsx}", "!./src/previews/**/plain.tsx"],
   safelist: ["cs:l", "cs:d", "cs:ld"],
   theme: {
     colors: {

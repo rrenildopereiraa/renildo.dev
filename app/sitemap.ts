@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getProjects } from "@/lib/projects.ts";
+import { POSTS } from "@/lib/posts.ts";
 import { site } from "@/site.config.ts";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -18,6 +19,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${site.url}/project/${project.slug}`,
       lastModified: new Date(project.createdAt),
       changeFrequency: "yearly" as const,
+      priority: 0.8,
+    })),
+    { url: `${site.url}/blog`, lastModified: new Date(POSTS[0].createdAt), priority: 0.8 },
+    ...POSTS.map((post) => ({
+      url: `${site.url}/blog/${post.slug}`,
+      lastModified: new Date(post.createdAt),
       priority: 0.8,
     })),
   ];
