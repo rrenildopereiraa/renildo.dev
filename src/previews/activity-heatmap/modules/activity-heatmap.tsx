@@ -19,6 +19,9 @@ const format = (date: string, options: Intl.DateTimeFormatOptions) =>
 export function ActivityHeatmap({ days, unit }: { days: Day[]; unit: string }) {
   const [picked, setPicked] = useState<number | null>(null);
 
+  // read out for the keyboard only, or it would talk over every move of the pointer
+  const [live, setLive] = useState(false);
+
   const most = Math.max(1, ...days.map((day) => day.count));
   const total = days.reduce((sum, day) => sum + day.count, 0);
   const offset = new Date(days[0].date).getUTCDay();
@@ -29,6 +32,7 @@ export function ActivityHeatmap({ days, unit }: { days: Day[]; unit: string }) {
   );
 
   const point = (event: PointerEvent<HTMLElement>) => {
+    setLive(false);
     const index = (event.target as HTMLElement).dataset.index;
     if (index) setPicked(Number(index));
   };
@@ -37,12 +41,13 @@ export function ActivityHeatmap({ days, unit }: { days: Day[]; unit: string }) {
     const step = KEYS[event.key];
     if (!step) return;
     event.preventDefault();
+    setLive(true);
     setPicked(Math.min(days.length - 1, Math.max(0, (picked ?? days.length - 1 - step) + step)));
   };
 
   return (
     <div className={styles.root}>
-      <p aria-live="polite" className={styles.summary}>
+      <p aria-live={live ? "polite" : "off"} className={styles.summary}>
         <span className={styles.strong}>
           {day ? day.count : total} {unit}
         </span>{" "}

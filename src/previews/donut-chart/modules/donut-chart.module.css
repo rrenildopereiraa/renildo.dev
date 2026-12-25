@@ -30,6 +30,8 @@
   justify-content: center;
   gap: 1.5rem;
   color: var(--text);
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .ring {

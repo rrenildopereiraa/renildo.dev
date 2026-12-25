@@ -1,60 +1,29 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { highlight } from "@/lib/highlight.tsx";
-import { plainComponent, plainStyles } from "@/lib/plain-css.ts";
 import type { PreviewName } from "@/previews/index.ts";
 import { LivePreview } from "./live-preview.tsx";
-import { PreviewPanel } from "./preview-panel.tsx";
+import { PreviewCode } from "./preview-code.tsx";
 
-type Source = { name: string; code: string };
-
-/** Each version of a component, as the files a reader saves. */
-async function readVersions(name: string): Promise<{ label: string; files: Source[] }[]> {
-  const read = async (path: string) =>
-    (await readFile(join(process.cwd(), "src/previews", name, path), "utf8")).trimEnd();
-
-  const [stylecent, component, styles] = await Promise.all([
-    read("stylecent.tsx"),
-    read(`modules/${name}.tsx`),
-    read(`modules/${name}.module.css`),
-  ]);
-
-  return [
-    { label: "Stylecent", files: [{ name: `${name}.tsx`, code: stylecent }] },
-    {
-      label: "CSS",
-      files: [
-        { name: `${name}.tsx`, code: plainComponent(component, name) },
-        { name: `${name}.css`, code: plainStyles(styles, name) },
-      ],
-    },
-    {
-      label: "CSS Modules",
-      files: [
-        { name: `${name}.tsx`, code: component },
-        { name: `${name}.module.css`, code: styles },
-      ],
-    },
-  ];
+/** A file as the reader saves it, highlighted. */
+async function readTab(label: string, name: string, path: string) {
+  const file = join(process.cwd(), "src/previews", name, path);
+  const code = (await readFile(file, "utf8")).trimEnd();
+  return { label, code, lines: await highlight(code, path.endsWith(".css") ? "css" : "tsx") };
 }
 
-/** A live component and the source it runs from, ready to copy. */
+/** A live component above the source it runs from. */
 export async function Preview({ name }: { name: PreviewName }) {
-  const versions = await Promise.all(
-    (await readVersions(name)).map(async ({ label, files }) => ({
-      label,
-      files: await Promise.all(
-        files.map(async (file) => ({
-          ...file,
-          lines: await highlight(file.code, file.name.endsWith(".css") ? "css" : "tsx"),
-        })),
-      ),
-    })),
-  );
+  const [stylecent, component, styles] = await Promise.all([
+    readTab(`${name}.tsx`, name, "stylecent.tsx"),
+    readTab("Component", name, `modules/${name}.tsx`),
+    readTab("Styles", name, `modules/${name}.module.css`),
+  ]);
 
   return (
-    <PreviewPanel versions={versions}>
+    <div className="p:1 br:xxl bw:1 bs:s bc:border bg:surface-2">
       <LivePreview name={name} />
-    </PreviewPanel>
+      <PreviewCode stylecent={[stylecent]} modules={[component, styles]} />
+    </div>
   );
 }

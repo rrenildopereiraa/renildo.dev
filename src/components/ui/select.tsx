@@ -151,8 +151,6 @@ export interface SelectProps {
    * back fails WCAG 2.4.7.
    */
   focus?: boolean | string;
-  /** Which edge of the trigger the popup lines up with. */
-  align?: "start" | "center" | "end";
   /** The accessible name, for a select with no visible label. */
   ariaLabel?: string;
 }
@@ -180,7 +178,6 @@ export default function SelectBase({
   className,
   focus = true,
   container,
-  align = "center",
   ariaLabel,
 }: SelectProps) {
   const shape = useShape(shapeProp);
@@ -289,7 +286,6 @@ export default function SelectBase({
         </Select.Trigger>
         <Select.Portal container={container}>
           <Select.Positioner
-            align={align}
             sideOffset={8}
             alignItemWithTrigger={false}
             className="zi:50 p:0 ow:0 us:none"

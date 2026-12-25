@@ -24,6 +24,9 @@ type LineChartProps = { label: string; points: string[]; series: Series[] };
 export function LineChart({ label, points, series }: LineChartProps) {
   const [picked, setPicked] = useState<number | null>(null);
 
+  // read out for the keyboard only, or it would talk over every move of the pointer
+  const [live, setLive] = useState(false);
+
   const last = points.length - 1;
   const top = ceiling(Math.max(...series.flatMap((line) => line.values)));
   const x = (index: number) => (index / last) * 100;
@@ -31,6 +34,7 @@ export function LineChart({ label, points, series }: LineChartProps) {
 
   const point = (event: PointerEvent<HTMLElement>) => {
     const { left, width } = event.currentTarget.getBoundingClientRect();
+    setLive(false);
     const index = Math.round(((event.clientX - left) / width) * last);
     setPicked(Math.min(last, Math.max(0, index)));
   };
@@ -39,6 +43,7 @@ export function LineChart({ label, points, series }: LineChartProps) {
     const step = KEYS[event.key];
     if (!step) return;
     event.preventDefault();
+    setLive(true);
     setPicked(Math.min(last, Math.max(0, shown + step)));
   };
 
@@ -98,7 +103,7 @@ export function LineChart({ label, points, series }: LineChartProps) {
         {picked !== null && (
           // slides from its left edge to its right one, so it never leaves the chart
           <div
-            role="status"
+            aria-live={live ? "polite" : "off"}
             className={styles.tip}
             style={{ left: `${x(picked)}%`, translate: `${-x(picked)}%` }}
           >

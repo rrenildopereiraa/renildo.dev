@@ -1,23 +1,38 @@
-import { Onboarding } from "./stylecent.tsx";
+import { useState } from "react";
+import { Demo, type Move } from "../demo.tsx";
+import { Colors, Notes, Onboarding, Party } from "./stylecent.tsx";
+
+const SCRIPT: Move[] = [{ to: "section > div button", at: 0, press: true, wait: 2200 }];
 
 export default function Preview() {
+  const [round, setRound] = useState(0);
+
   return (
-    <div className="w:min(22rem,calc(100vw-4.75rem))">
+    <Demo script={SCRIPT} hint="Keep going">
       <Onboarding
+        key={round}
         steps={[
           {
-            title: "What brings you here?",
-            text: "We use it to set up your first page.",
-            choices: ["A personal site", "A shop", "Just looking"],
+            title: "All your notes, together",
+            text: "Lists, photos and ideas in one place.",
+            scene: Notes,
+            tone: "indigo",
           },
           {
-            title: "Who will use it?",
-            text: "You can invite people later.",
-            choices: ["Only me", "A small team", "A whole company"],
+            title: "Make it yours",
+            text: "Pick a color for every notebook.",
+            scene: Colors,
+            tone: "pink",
+          },
+          {
+            title: "You're all set",
+            text: "Your first notebook is waiting.",
+            scene: Party,
+            tone: "green",
           },
         ]}
-        end={{ title: "You're all set", text: "Your first page is ready." }}
+        onDone={() => setRound(round + 1)}
       />
-    </div>
+    </Demo>
   );
 }

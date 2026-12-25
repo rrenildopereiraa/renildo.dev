@@ -31,7 +31,7 @@ export function SortableList({ label, items, onChange }: SortableListProps) {
   const clamp = (index: number) => Math.min(items.length - 1, Math.max(0, index));
 
   const start = (event: PointerEvent<HTMLElement>, index: number) => {
-    if (drag || event.button !== 0) return;
+    if (event.button !== 0 || !event.isPrimary) return;
     event.currentTarget.setPointerCapture(event.pointerId);
     setDrag({ from: index, to: index, startY: event.clientY, y: 0, dropped: false });
   };
@@ -71,7 +71,7 @@ export function SortableList({ label, items, onChange }: SortableListProps) {
   };
 
   return (
-    <div className="w:100% c:text">
+    <div className="w:100% c:text us:none">
       <ul aria-label={label} className="d:f fd:c g:2">
         {items.map((item, index) => {
           const held = drag?.from === index;
@@ -87,7 +87,7 @@ export function SortableList({ label, items, onChange }: SortableListProps) {
                 onPointerDown={(event) => start(event, index)}
                 onPointerMove={follow}
                 onPointerUp={drop}
-                onPointerCancel={drop}
+                onPointerCancel={() => setDrag(null)}
                 onKeyDown={(event) => nudge(event, index)}
                 className="d:f ai:c jc:c w:11 h:100% br:xl c:g c:text-dim ta:none us:none h:c:text a:c:gr fv:os:s fv:ow:2 fv:oo:-2 fv:oc:accent"
               >

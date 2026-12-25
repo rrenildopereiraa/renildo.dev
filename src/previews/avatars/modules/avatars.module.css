@@ -1,0 +1,272 @@
+/* Dark mode follows `color-scheme: light dark` on your page. */
+:where(.root, .stack, .root *, .stack *) {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0 solid;
+}
+
+:where(.root, .stack) :where(button, input) {
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+:where(.root, .stack) :where(ul, ol),
+:where(ul.stack, ol.stack) {
+  list-style: none;
+}
+
+:where(.root, .stack) :where(svg, img) {
+  display: block;
+  max-width: 100%;
+}
+
+.root,
+.stack {
+  --surface: light-dark(#ffffff, #1a1d2e);
+  --surface-2: light-dark(#eef0fb, #1f2237);
+  --text: light-dark(#1b1e33, #e7e9f6);
+  --accent: light-dark(#5d68cc, #bec6f2);
+  line-height: 1.5;
+}
+
+.root {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.sm {
+  width: 2rem;
+  height: 2rem;
+  font-size: 0.75rem;
+}
+
+.md {
+  width: 3rem;
+  height: 3rem;
+  font-size: 0.875rem;
+}
+
+.lg {
+  width: 4rem;
+  height: 4rem;
+  font-size: 1.125rem;
+}
+
+.face {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background-image: linear-gradient(to bottom, oklch(1 0 0 / 0.18), oklch(0 0 0 / 0.14));
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
+.rim {
+  outline-style: solid;
+  outline-width: 1px;
+  outline-offset: 2px;
+  outline-color: color-mix(in oklch, var(--text) 20%, transparent);
+}
+
+.indigo {
+  background-color: oklch(0.525 0.204 277);
+}
+
+.pink {
+  background-color: oklch(0.583 0.212 354);
+}
+
+.cyan {
+  background-color: oklch(0.54 0.092 205);
+}
+
+.violet {
+  background-color: oklch(0.541 0.219 293);
+}
+
+.orange {
+  background-color: oklch(0.543 0.173 39);
+}
+
+.sky {
+  background-color: oklch(0.51 0.111 237);
+}
+
+.green {
+  background-color: oklch(0.513 0.173 142);
+}
+
+.dot {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: calc(25% + 2px);
+  height: calc(25% + 2px);
+  border-radius: 9999px;
+  border-width: 2px;
+  border-color: var(--surface);
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-duration: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition-property: none;
+  }
+}
+
+.online {
+  background-color: oklch(0.712 0.2 142);
+}
+
+.away {
+  background-color: oklch(0.851 0.142 80);
+}
+
+.busy {
+  background-color: oklch(0.672 0.208 22);
+}
+
+.stack {
+  display: flex;
+  align-items: center;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.people {
+  display: flex;
+}
+
+.person {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  border-style: solid;
+  border-color: var(--surface);
+  outline-style: solid;
+  font-size: 0.75rem;
+  transition-property: all;
+  transition-duration: 300ms;
+  transition-timing-function: ease-out;
+}
+
+@media (hover: hover) {
+  .person:hover {
+    transform: translateY(-0.25rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .person {
+    transition-property: none;
+  }
+}
+
+.shown {
+  margin-left: -0.75rem;
+}
+
+.shown:first-child {
+  margin-left: 0;
+}
+
+.hidden {
+  margin-left: -3rem;
+  opacity: 0;
+}
+
+.line {
+  border-width: 3px;
+  outline-width: 1px;
+  outline-color: color-mix(in oklch, var(--text) 20%, transparent);
+}
+
+.color {
+  border-width: 2px;
+  outline-width: 2px;
+}
+
+.inside {
+  border-width: 2px;
+  outline-width: 2px;
+  outline-offset: -4px;
+  outline-color: color-mix(in oklch, #ffffff 40%, transparent);
+}
+
+.indigoRing {
+  outline-color: oklch(0.525 0.204 277);
+}
+
+.pinkRing {
+  outline-color: oklch(0.583 0.212 354);
+}
+
+.cyanRing {
+  outline-color: oklch(0.54 0.092 205);
+}
+
+.violetRing {
+  outline-color: oklch(0.541 0.219 293);
+}
+
+.orangeRing {
+  outline-color: oklch(0.543 0.173 39);
+}
+
+.skyRing {
+  outline-color: oklch(0.51 0.111 237);
+}
+
+.greenRing {
+  outline-color: oklch(0.513 0.173 142);
+}
+
+.more {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  margin-left: -0.75rem;
+  border-radius: 9999px;
+  border-width: 3px;
+  border-color: var(--surface);
+  outline-style: solid;
+  outline-width: 1px;
+  outline-color: color-mix(in oklch, var(--text) 20%, transparent);
+  background-color: var(--surface-2);
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.more:focus-visible {
+  outline-width: 2px;
+  outline-color: var(--accent);
+}

@@ -154,9 +154,15 @@ export function QRCode({ value, size = 192 }: { value: string; size?: number }) 
       >
         {grid.flatMap((row, y) =>
           row.map((dark, x) =>
-            dark && !inEye(x, y) ? (
-              <circle key={`${x}-${y}`} cx={x + 0.5} cy={y + 0.5} r={0.46} />
-            ) : null,
+            inEye(x, y) ? null : (
+              <circle
+                key={`${x}-${y}`}
+                cx={x + 0.5}
+                cy={y + 0.5}
+                r={0.46}
+                className={`${styles.dot} ${dark ? styles.on : styles.off}`}
+              />
+            ),
           ),
         )}
         {eyes.map(([x, y]) => (

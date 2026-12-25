@@ -6,6 +6,13 @@
   border: 0 solid;
 }
 
+:where(.root) :where(button, input) {
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
 :where(.root) :where(svg, img) {
   display: block;
   max-width: 100%;
@@ -21,6 +28,8 @@
   width: 12rem;
   height: 12rem;
   color: var(--text);
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .svg {
@@ -35,7 +44,7 @@
 .fill {
   stroke: var(--accent);
   transition-property: all;
-  transition-duration: 500ms;
+  transition-duration: 200ms;
   transition-timing-function: ease-out;
 }
 

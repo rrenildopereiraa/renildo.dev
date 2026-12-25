@@ -19,6 +19,8 @@
   display: inline-block;
   width: 6rem;
   height: 2rem;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .svg {

@@ -22,6 +22,8 @@
 
   width: 100%;
   color: var(--text);
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .plot {

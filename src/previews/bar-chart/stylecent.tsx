@@ -26,7 +26,7 @@ export function BarChart({ label, bars }: { label: string; bars: Bar[] }) {
   const shown = picked ?? bars.findIndex((bar) => bar.value === highest);
 
   return (
-    <div role="group" aria-label={label} className="w:100% c:text">
+    <div role="group" aria-label={label} className="w:100% c:text us:none">
       <div className="p:r h:48 ml:8">
         {[0, 0.5, 1].map((part) => (
           <div key={part} aria-hidden>

@@ -32,6 +32,8 @@
 
   width: 100%;
   color: var(--text);
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .list {
@@ -90,6 +92,7 @@
   cursor: grab;
   color: var(--text-dim);
   touch-action: none;
+  -webkit-user-select: none;
   user-select: none;
 }
 

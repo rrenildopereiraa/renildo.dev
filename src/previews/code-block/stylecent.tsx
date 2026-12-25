@@ -1,5 +1,6 @@
 "use client";
 
+import { Tabs } from "@base-ui/react/tabs";
 import { type ReactNode, useState } from "react";
 
 // Colors to add to stylecent.config.mjs, under `theme.colors`:
@@ -7,6 +8,8 @@ import { type ReactNode, useState } from "react";
 //   text:       { light: "#1b1e33", dark: "#e7e9f6" }
 //   "text-dim": { light: "#6b7192", dark: "#949ac0" }
 //   accent:     { light: "#5d68cc", dark: "#bec6f2" }
+
+type File = { name: string; code: string; highlight?: number[] };
 
 // comments, strings and keywords, in that order; the rest stays plain
 const TOKENS =
@@ -28,49 +31,83 @@ function paint(line: string) {
   return [...parts, line.slice(end)];
 }
 
-type CodeBlockProps = { code: string; title: string; highlight?: number[] };
+const Icon = ({ path }: { path: string }) => (
+  <svg
+    aria-hidden
+    width={14}
+    height={14}
+    viewBox="0 0 16 16"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.5}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d={path} />
+  </svg>
+);
 
-/** <CodeBlock title="hello.ts" code={source} highlight={[2]} /> */
-export function CodeBlock({ code, title, highlight = [] }: CodeBlockProps) {
+/** <CodeBlock files={[{ name: "hello.ts", code: source, highlight: [2] }]} /> */
+export function CodeBlock({ files }: { files: File[] }) {
+  const [name, setName] = useState(files[0].name);
   const [copied, setCopied] = useState(false);
+  const file = files.find((item) => item.name === name) ?? files[0];
 
   const copy = async () => {
-    await navigator.clipboard.writeText(code);
+    await navigator.clipboard.writeText(file.code);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   return (
-    <div className="w:100% o:h br:xl bw:1 bc:text/15 bg:surface c:text">
-      <div className="d:f ai:c jc:sb g:2 h:10 pl:4 pr:1 bbw:1 bc:text/15 fs:xs fw:500">
-        <span>{title}</span>
+    <Tabs.Root
+      value={name}
+      onValueChange={setName}
+      className="w:100% o:h br:xl bw:1 bc:text/15 bg:surface bs-o:sm c:text"
+    >
+      <div className="d:f ai:fe jc:sb g:2 pt:2 px:2 bg:accent/15">
+        <Tabs.List className="d:f g:1 min-w:0">
+          {files.map((item) => (
+            <Tabs.Tab
+              key={item.name}
+              value={item.name}
+              className={`d:f ai:c g:2 h:9 px:3 btr:lg fs:xs fw:500 us:none tp:c tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oo:-2 fv:oc:accent ${item === file ? "bg:surface c:text" : "c:text-dim h:c:text"}`}
+            >
+              <Icon path="M9 2H4v12h8V5zM9 2v3h3" />
+              {item.name}
+            </Tabs.Tab>
+          ))}
+        </Tabs.List>
         <button
           type="button"
           onClick={copy}
-          className="h:8 px:3 br:lg c:text-dim fs:xs fw:500 us:none h:c:text fv:os:s fv:ow:2 fv:oo:-2 fv:oc:accent"
+          className="d:f ai:c g:1 h:7 px:2 mb:2 br:lg bw:1 bc:text/15 bg:surface bs-o:sm c:text fs:xs fw:500 us:none a:s:97 fv:os:s fv:ow:2 fv:oo:2 fv:oc:accent"
         >
+          <Icon path={copied ? "M3 8.5l3.5 3.5L13 4.5" : "M6 6h7v7H6zM10 6V3H3v7h3"} />
           <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </button>
       </div>
-      <pre
+      {/* without this, an iPhone enlarges the text of long lines */}
+      <Tabs.Panel
+        value={file.name}
         tabIndex={0}
-        aria-label={title}
         className="ox:auto py:3 ff:m fs:xs lh:5 ow:0 fv:os:s fv:ow:2 fv:oo:-2 fv:oc:accent"
+        style={{ WebkitTextSizeAdjust: "100%" }}
       >
-        <code className="d:b w:fc min-w:100% ff:m">
-          {code.split("\n").map((line, index) => (
+        <pre className="d:b w:fc min-w:100% ff:m">
+          {file.code.split("\n").map((line, at) => (
             <span
-              key={index}
-              className={`d:b pr:4 ws:p ${highlight.includes(index + 1) ? "bg:accent/15" : ""}`}
+              key={at}
+              className={`d:b pr:4 ws:p tp:c tdu:200 @prm:tp:none ${file.highlight?.includes(at + 1) ? "bg:accent/15" : ""}`}
             >
               <span aria-hidden className="d:ib w:10 pr:4 ta:r c:text-dim us:none">
-                {index + 1}
+                {at + 1}
               </span>
               {line ? paint(line) : " "}
             </span>
           ))}
-        </code>
-      </pre>
-    </div>
+        </pre>
+      </Tabs.Panel>
+    </Tabs.Root>
   );
 }

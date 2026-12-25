@@ -38,7 +38,7 @@ export function DonutChart({ label, parts }: { label: string; parts: Part[] }) {
   });
 
   return (
-    <div role="group" aria-label={label} className="d:f fw:w ai:c jc:c g:6 c:text">
+    <div role="group" aria-label={label} className="d:f fw:w ai:c jc:c g:6 c:text us:none">
       <div className="p:r w:36 h:36">
         <svg aria-hidden viewBox="0 0 100 100" className="w:100% h:100%">
           {shares.map((part, index) => (

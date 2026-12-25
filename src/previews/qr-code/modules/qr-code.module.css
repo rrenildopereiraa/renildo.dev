@@ -28,6 +28,25 @@
   fill: oklch(0.22 0.041 257);
 }
 
+.dot {
+  transition-property: opacity;
+  transition-duration: 300ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot {
+    transition-property: none;
+  }
+}
+
+.on {
+  opacity: 1;
+}
+
+.off {
+  opacity: 0;
+}
+
 .eye {
   stroke: oklch(0.22 0.041 257);
 }

@@ -1,3 +1,5 @@
+import { Meter } from "@base-ui/react/meter";
+
 // Colors to add to stylecent.config.mjs, under `theme.colors`:
 //   text:       { light: "#1b1e33", dark: "#e7e9f6" }
 //   "text-dim": { light: "#6b7192", dark: "#949ac0" }
@@ -22,14 +24,13 @@ export function Gauge({ value, label, min = 0, max = 100, unit = "" }: GaugeProp
   };
 
   return (
-    <div
-      role="meter"
+    <Meter.Root
       aria-label={label}
-      aria-valuenow={value}
-      aria-valuemin={min}
-      aria-valuemax={max}
       aria-valuetext={`${value}${unit}`}
-      className="p:r w:48 h:48 c:text"
+      value={value}
+      min={min}
+      max={max}
+      className="p:r w:48 h:48 c:text us:none"
     >
       <svg aria-hidden viewBox="0 0 100 100" className="w:100% h:100%">
         <circle
@@ -44,7 +45,7 @@ export function Gauge({ value, label, min = 0, max = 100, unit = "" }: GaugeProp
           transform="rotate(135 50 50)"
           strokeDasharray={`${ARC * share} 100`}
           strokeOpacity={share ? 1 : 0}
-          className="s:accent tp:a tdu:500 ttf:eo @prm:tp:none"
+          className="s:accent tp:a tdu:200 ttf:eo @prm:tp:none"
         />
       </svg>
       <div aria-hidden className="p:a i:0 d:f fd:c ai:c jc:c">
@@ -54,6 +55,6 @@ export function Gauge({ value, label, min = 0, max = 100, unit = "" }: GaugeProp
         </span>
         <span className="mt:2 fs:xs c:text-dim">{label}</span>
       </div>
-    </div>
+    </Meter.Root>
   );
 }

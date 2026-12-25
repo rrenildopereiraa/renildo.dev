@@ -1,3 +1,4 @@
+import { Meter } from "@base-ui/react/meter";
 import styles from "./gauge.module.css";
 
 type GaugeProps = { value: number; label: string; min?: number; max?: number; unit?: string };
@@ -19,13 +20,12 @@ export function Gauge({ value, label, min = 0, max = 100, unit = "" }: GaugeProp
   };
 
   return (
-    <div
-      role="meter"
+    <Meter.Root
       aria-label={label}
-      aria-valuenow={value}
-      aria-valuemin={min}
-      aria-valuemax={max}
       aria-valuetext={`${value}${unit}`}
+      value={value}
+      min={min}
+      max={max}
       className={styles.root}
     >
       <svg aria-hidden viewBox="0 0 100 100" className={styles.svg}>
@@ -51,6 +51,6 @@ export function Gauge({ value, label, min = 0, max = 100, unit = "" }: GaugeProp
         </span>
         <span className={styles.label}>{label}</span>
       </div>
-    </div>
+    </Meter.Root>
   );
 }
