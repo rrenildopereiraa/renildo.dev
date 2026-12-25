@@ -18,7 +18,7 @@ export function Gauge({ value, label, min = 0, max = 100, unit = "" }: GaugeProp
       value={value}
       min={min}
       max={max}
-      className="p:r w:100% c:text us:none"
+      className="p:r w:100% p:4 @sm:p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none"
     >
       {/* the bottom of the circle is empty, so the box ends before it */}
       <svg aria-hidden viewBox="0 0 100 78" className="d:b w:100% max-w:80 mx:auto">

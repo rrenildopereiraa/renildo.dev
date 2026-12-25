@@ -30,6 +30,8 @@ export type Move = {
   press?: boolean;
   /** Picks the element up and puts it down this many pixels away. */
   drag?: { x?: number; y?: number };
+  /** Picks it up and puts it down on the element this selects. */
+  dragTo?: string;
   /** How long the way there takes, and the rest after it. */
   time?: number;
   wait?: number;
@@ -119,7 +121,7 @@ export function Demo({ script, children }: DemoProps) {
         y: area.top - top + area.height * down,
       };
       await glide(goal, move.time ?? 700);
-      if (stopped || (!move.press && !move.drag)) return;
+      if (stopped || (!move.press && !move.drag && !move.dragTo)) return;
 
       await sleep(150);
       if (stopped) return;
@@ -134,6 +136,14 @@ export function Demo({ script, children }: DemoProps) {
         if (stopped) return;
         const { x = 0, y = 0 } = move.drag;
         await glide({ x: goal.x + x, y: goal.y + y }, 1000);
+      }
+      const aim = move.dragTo && box.querySelector(move.dragTo)?.getBoundingClientRect();
+      if (aim) {
+        const { left, top } = box.getBoundingClientRect();
+        await glide(
+          { x: aim.left - left + aim.width / 2, y: aim.top - top + aim.height / 2 },
+          1000,
+        );
       }
       if (stopped) return;
       await sleep(200);

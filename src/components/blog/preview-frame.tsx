@@ -6,7 +6,7 @@ import { type SyntheticEvent, Suspense, useEffect, useRef, useState } from "reac
 import { FOCUS, Swap } from "@/components/ui/style.tsx";
 import CodeBlock, { type CodeBlockTab } from "@/components/ui/code-block.tsx";
 import { Playing } from "@/previews/demo.tsx";
-import { CARDS, PREVIEWS, type PreviewName, STILL } from "@/previews/index.ts";
+import { PLACE, PREVIEWS, type PreviewName, STILL } from "@/previews/index.ts";
 
 /** How far below the screen a preview starts to load. */
 const MARGIN = "400px";
@@ -57,15 +57,13 @@ export function PreviewFrame({ name, files }: { name: PreviewName; files: CodeBl
 
   const Preview = PREVIEWS[name];
 
+  const { room, button } = PLACE[name] ?? { room: "px:4 py:5", button: "t:1 r:1" };
   const plays = !STILL.includes(name);
 
   return (
     <div className="p:1 br:xxl bw:1 bs:s bc:border bg:surface-2">
       {/* the height is held before the preview loads, so the page barely moves when it does */}
-      <div
-        ref={ref}
-        className={`p:r d:f ai:c jc:c min-h:40 ${name === "messages" ? "" : "pb:5"} ${CARDS.includes(name) ? "px:1 pt:11 @sm:pt:5" : "px:4 @sm:px:6 pt:5"}`}
-      >
+      <div ref={ref} className={`p:r d:f ai:c jc:c min-h:40 ${room}`}>
         {near && (
           <Suspense>
             <Playing value={on && visible}>
@@ -79,12 +77,11 @@ export function PreviewFrame({ name, files }: { name: PreviewName; files: CodeBl
             </Playing>
           </Suspense>
         )}
-        {/* in the empty corner; a card takes all the width of a phone, so there it goes above */}
         {plays && (
           <Button
             aria-label={on ? "Pause" : "Play"}
             onClick={() => setOn(!on)}
-            className={`p:a t:1 r:1 d:f ai:c jc:c w:9 h:9 br:9999 c:text-dim h:c:text tp:c tdu:150 @prm:tp:none ${FOCUS}`}
+            className={`p:a ${button} d:f ai:c jc:c w:9 h:9 br:9999 c:text-dim h:c:text tp:c tdu:150 @prm:tp:none ${FOCUS}`}
           >
             <Swap
               swapped={!on}

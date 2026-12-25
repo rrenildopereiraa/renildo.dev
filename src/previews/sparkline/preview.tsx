@@ -8,7 +8,7 @@ const ROWS = [
 
 export default function Preview() {
   return (
-    <div className="w:100%">
+    <div className="w:100% px:4 @sm:px:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised">
       {ROWS.map(({ label, values }) => (
         <div
           key={label}

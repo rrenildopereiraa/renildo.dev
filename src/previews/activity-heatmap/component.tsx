@@ -46,7 +46,7 @@ export function ActivityHeatmap({ label, days }: { label: string; days: Day[] })
   };
 
   return (
-    <div className="w:100% c:text us:none">
+    <div className="w:100% p:4 @sm:p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none">
       <div aria-live={live ? "polite" : "off"}>
         <p className="fs:xs c:text-dim">
           <span key={day?.date} className={SWAP}>

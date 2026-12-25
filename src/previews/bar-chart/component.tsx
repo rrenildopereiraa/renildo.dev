@@ -16,7 +16,11 @@ export function BarChart({ label, bars }: { label: string; bars: Bar[] }) {
   const shown = picked === null ? { label, value: total } : bars[picked];
 
   return (
-    <div role="group" aria-label={label} className="w:100% c:text us:none">
+    <div
+      role="group"
+      aria-label={label}
+      className="w:100% p:4 @sm:p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none"
+    >
       <p aria-hidden className="fs:xs c:text-dim">
         <span key={shown.label} className={SWAP}>
           {shown.label}

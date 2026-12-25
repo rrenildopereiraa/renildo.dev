@@ -1,6 +1,6 @@
 import { useContext } from "react";
 import { Playing, useTick } from "../demo.tsx";
-import { Messages, Phone } from "./component.tsx";
+import { Messages } from "./component.tsx";
 
 // the last line leads back to the first, so the chat never ends
 const CHAT = [
@@ -33,12 +33,10 @@ export default function Preview() {
   });
 
   return (
-    <Phone title="Ana Costa" time={messages[SHOWN - 1].time}>
-      <Messages
-        messages={messages}
-        typing={playing && settled && !CHAT[sent % CHAT.length].mine}
-        live={false}
-      />
-    </Phone>
+    <Messages
+      messages={messages}
+      typing={playing && settled && !CHAT[sent % CHAT.length].mine}
+      live={false}
+    />
   );
 }
