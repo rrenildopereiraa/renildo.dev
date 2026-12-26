@@ -12,7 +12,6 @@ import {
 type Size = "small" | "wide" | "tall" | "large";
 
 export type Tile = { id: string; size: Size } & (
-  | { kind: "title"; text: string }
   | { kind: "link"; title: string; href: string; icon?: ReactNode }
   | { kind: "media"; src: string; alt: string }
   | { kind: "text"; text: string }
@@ -61,8 +60,6 @@ const MAP = (
 
 function Content({ tile }: { tile: Tile }) {
   switch (tile.kind) {
-    case "title":
-      return <h3 className="d:f ai:c h:100% p:4 fs:xxl fw:600 lh:2">{tile.text}</h3>;
     case "link":
       return (
         <div className="d:f fd:c jc:sb h:100% p:4">
@@ -141,13 +138,13 @@ const boxOf = (node: HTMLElement): Box => ({
   h: node.offsetHeight,
 });
 
-type BentoGridProps = { label: string; tiles: Tile[]; onChange: (tiles: Tile[]) => void };
+type BentoGridProps = { title: string; tiles: Tile[]; onChange: (tiles: Tile[]) => void };
 
 /**
  * Drag a tile to move it, or use the arrow keys. Its toolbar changes its size.
- * <BentoGrid label="My page" tiles={tiles} onChange={setTiles} />
+ * <BentoGrid title="My page" tiles={tiles} onChange={setTiles} />
  */
-export function BentoGrid({ label, tiles, onChange }: BentoGridProps) {
+export function BentoGrid({ title, tiles, onChange }: BentoGridProps) {
   const grid = useRef<HTMLDivElement>(null);
   const boxes = useRef(new Map<string, Box>());
   const press = useRef<{ id: string; x: number; y: number; left: number; top: number }>(null);
@@ -246,7 +243,8 @@ export function BentoGrid({ label, tiles, onChange }: BentoGridProps) {
   };
 
   return (
-    <div role="group" aria-label={label} className="w:100% c:text us:none">
+    <div role="group" aria-label={title} className="w:100% c:text us:none">
+      <h3 className="px:4 pt:2 pb:3 fs:lg fw:600 lh:4">{title}</h3>
       <div
         ref={grid}
         className="p:r d:g gaf:rd g:3"
@@ -279,7 +277,7 @@ export function BentoGrid({ label, tiles, onChange }: BentoGridProps) {
             style={{ gridArea: SIZES[tile.size].area }}
           >
             <div
-              className={`h:100% o:h br:xl tp:a tdu:200 ttf:out-quart @prm:tp:none ${tile.kind === "title" ? "" : "bw:1 bs:s bc:border bg:surface"} ${drag?.id === tile.id ? "s:105 bs-o:lg" : tile.kind === "title" ? "" : "bs-o:raised"}`}
+              className={`h:100% o:h br:xl tp:a tdu:200 ttf:out-quart @prm:tp:none bw:1 bs:s bc:border bg:surface ${drag?.id === tile.id ? "s:105 bs-o:lg" : "bs-o:raised"}`}
             >
               <Content tile={tile} />
             </div>

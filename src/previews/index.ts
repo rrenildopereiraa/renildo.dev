@@ -30,7 +30,7 @@ export const PLACE: Partial<Record<PreviewName, { room: string; button: string }
   gauge: CARD,
   "line-chart": CARD,
   sparkline: CARD,
-  // the title is as wide as a phone, with room beside it
-  "bento-grid": { room: "pb:4 @sm:pt:11", button: "t:1 r:1" },
+  // the title has a row of its own, with the button at its end
+  "bento-grid": { room: "pb:4", button: "t:1 r:1" },
   onboarding: { room: "px:1 pt:11 @sm:pt:5 pb:5", button: "t:1 r:1" },
 };
