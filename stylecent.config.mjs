@@ -70,6 +70,13 @@ export default defineConfig({
     },
 
     boxShadow: {
+      // the blog's components
+      raised:
+        "0 1px 2px light-dark(rgb(9 9 11 / .08), rgb(0 0 0 / .4)), inset 0 1px 0 light-dark(rgb(255 255 255), rgb(255 255 255 / .06))",
+      tactile:
+        "0 2px 4px rgb(0 0 0 / .16), inset 0 1px 0 rgb(255 255 255 / .4), inset 0 0 6px 1px rgb(255 255 255 / .24)",
+      pressed: "inset 0 1px 3px rgb(0 0 0 / .24)",
+
       key: "inset 0 1px 0 light-dark(oklch(1 0 0), oklch(1 0 0 / .11)), 0 1px 0 light-dark(oklch(0.18 0.008 286 / .1), oklch(0 0 0 / .45)), 0 2px 4px -1px light-dark(oklch(0.18 0.008 286 / .08), oklch(0 0 0 / .4))",
       "key-fill":
         "inset 0 1px 0 light-dark(oklch(1 0 0 / .14), oklch(1 0 0 / .7)), 0 1px 0 light-dark(oklch(0.18 0.008 286 / .25), oklch(0 0 0 / 0)), 0 2px 4px -1px light-dark(oklch(0.18 0.008 286 / .2), oklch(0 0 0 / .35))",

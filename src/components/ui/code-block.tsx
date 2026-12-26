@@ -49,6 +49,8 @@ export interface CodeBlockProps {
    * them shown; reduced motion does the same.
    */
   animated?: boolean;
+  /** Draws the copy button as its icon alone. The label stays its accessible name. */
+  copyIconOnly?: boolean;
   /** What the copy button says. */
   copyLabel?: string;
   /** What the copy button says for a moment once it has copied. */
@@ -112,7 +114,7 @@ function Lines({
         }}
       >
         <pre className="m:0 py:3">
-          <code className="d:b w:fc min-w:100% ff:m fs:xs lh:5">
+          <code className="d:b w:fc min-w:100% ff:var(--font-geist-mono) fs:xs lh:5">
             {rows.map((line, index) => {
               const marked = highlightLines.includes(index + 1);
               return (
@@ -160,6 +162,7 @@ export default function CodeBlock({
   maxLines = 20,
   fill = false,
   animated = true,
+  copyIconOnly = false,
   copyLabel = "Copy",
   copiedLabel = "Copied",
   shape: shapeProp,
@@ -187,9 +190,11 @@ export default function CodeBlock({
   const copyButton = (
     <Button
       onClick={copy}
+      aria-label={copied ? copiedLabel : copyLabel}
       className={merge(
         outline,
-        "d:f fs:0 ai:c g:1 h:7 px:2 bw:1 bg:raised bs-o:key bc:rim fw:500 us:none c:p h:bg:well",
+        "d:f fs:0 ai:c jc:c g:1 h:7 bw:1 bg:raised bs-o:key bc:rim fw:500 us:none c:p h:bg:well",
+        copyIconOnly ? "w:7" : "px:2",
         copied ? "c:green-7" : "c:label",
         RADIUS.item[shape],
       )}
@@ -199,7 +204,7 @@ export default function CodeBlock({
         from={<IconCopy className="w:4 h:4" />}
         to={<IconCheck className="w:4 h:4" />}
       />
-      <span className="fs:xs">{copied ? copiedLabel : copyLabel}</span>
+      {!copyIconOnly && <span className="fs:xs">{copied ? copiedLabel : copyLabel}</span>}
     </Button>
   );
 
