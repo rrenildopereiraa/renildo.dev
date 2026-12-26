@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Layout } from "@/components/layout.tsx";
 import { formatDate } from "@/lib/date.ts";
 import { DISPLAY_STYLE, MONO_STYLE } from "@/lib/fonts.ts";
-import { OG_IMAGE } from "@/lib/metadata.ts";
+import { postOgImage } from "@/lib/metadata.ts";
 import { getPost, POSTS } from "@/lib/posts.ts";
 import { site } from "@/site.config.ts";
 
@@ -20,18 +20,26 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!post) return {};
 
   const url = `/blog/${post.slug}`;
+  const images = [postOgImage(post)];
   return {
     title: post.title,
+    description: post.description,
     alternates: { canonical: url },
     openGraph: {
       type: "article",
       url,
       title: post.title,
+      description: post.description,
       publishedTime: post.createdAt,
       authors: [site.name],
-      images: [OG_IMAGE],
+      images,
     },
-    twitter: { card: "summary_large_image", title: post.title, images: [OG_IMAGE] },
+    twitter: {
+      card: "summary_large_image",
+      title: post.title,
+      description: post.description,
+      images,
+    },
   };
 }
 
