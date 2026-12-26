@@ -11,7 +11,6 @@ export const PREVIEWS = {
   "line-chart": lazy(() => import("./line-chart/preview.tsx")),
   sparkline: lazy(() => import("./sparkline/preview.tsx")),
   messages: lazy(() => import("./messages/preview.tsx")),
-  "bento-grid": lazy(() => import("./bento-grid/preview.tsx")),
   onboarding: lazy(() => import("./onboarding/preview.tsx")),
 } satisfies Record<string, ComponentType>;
 
@@ -30,7 +29,5 @@ export const PLACE: Partial<Record<PreviewName, { room: string; button: string }
   gauge: CARD,
   "line-chart": CARD,
   sparkline: CARD,
-  // the title has a row of its own, with the button at its end
-  "bento-grid": { room: "pb:4", button: "t:1 r:1" },
   onboarding: { room: "px:1 pt:11 @sm:pt:5 pb:5", button: "t:1 r:1" },
 };
