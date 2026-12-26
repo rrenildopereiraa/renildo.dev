@@ -19,6 +19,8 @@ export function BarChart({ label, bars }: { label: string; bars: Bar[] }) {
     <div
       role="group"
       aria-label={label}
+      // moving on to another bar is not leaving
+      onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setPicked(null)}
       className="w:100% p:4 @sm:p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none"
     >
       <p aria-hidden className="fs:xs c:text-dim">
@@ -40,7 +42,6 @@ export function BarChart({ label, bars }: { label: string; bars: Bar[] }) {
             onPointerEnter={() => setPicked(index)}
             onPointerLeave={(event) => event.pointerType === "mouse" && setPicked(null)}
             onFocus={() => setPicked(index)}
-            onBlur={() => setPicked(null)}
             className="d:f ai:fe f:1 min-w:0 h:100% px:1 @sm:px:2 br:sm fv:os:s fv:ow:2 fv:oc:accent"
           >
             <span
