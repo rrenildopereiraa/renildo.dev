@@ -5,12 +5,13 @@ import { Colors, Done, Notes, Onboarding } from "./component.tsx";
 const SCRIPT: Move[] = [{ to: "section > div button", at: 1, press: true, wait: 2200 }];
 
 export default function Preview() {
-  const [round, setRound] = useState(0);
+  const [step, setStep] = useState(0);
 
   return (
     <Demo script={SCRIPT}>
       <Onboarding
-        key={round}
+        step={step}
+        onStep={setStep}
         steps={[
           {
             title: "All your notes, together",
@@ -28,7 +29,7 @@ export default function Preview() {
             scene: Done,
           },
         ]}
-        onDone={() => setRound(round + 1)}
+        onDone={() => setStep(0)}
       />
     </Demo>
   );

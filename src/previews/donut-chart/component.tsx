@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { type PointerEvent, useState } from "react";
 
 type Part = { label: string; value: number };
 
@@ -32,13 +32,16 @@ export function DonutChart({ label, parts }: { label: string; parts: Part[] }) {
 
   const pick = (index: number) => ({
     onPointerEnter: () => setPicked(index),
-    onPointerLeave: () => setPicked(null),
+    // a finger leaves as it lifts, so what it picked stays
+    onPointerLeave: (event: PointerEvent) => event.pointerType === "mouse" && setPicked(null),
   });
 
   return (
     <div
       role="group"
       aria-label={label}
+      // moving on to another part is not leaving
+      onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setPicked(null)}
       className="w:100% p:4 @sm:p:5 br:xl bw:1 bs:s bc:border bg:surface bs-o:raised c:text us:none"
     >
       <p aria-hidden className="fs:xs c:text-dim">
@@ -77,7 +80,6 @@ export function DonutChart({ label, parts }: { label: string; parts: Part[] }) {
               type="button"
               aria-label={`${part.label}: ${part.value.toLocaleString("en")}, ${Math.round(part.size)}%`}
               onFocus={() => setPicked(index)}
-              onBlur={() => setPicked(null)}
               className={`d:f ai:c g:2 w:100% h:8 @sm:h:10 px:2 br:md fs:xs @sm:fs:sm ta:l tp:c tdu:150 @prm:tp:none fv:os:s fv:ow:2 fv:oc:accent ${picked === index ? "bg:text/5" : ""}`}
               {...pick(index)}
             >

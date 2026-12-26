@@ -1,6 +1,6 @@
 "use client";
 
-import { type PointerEvent, type ReactNode, useRef, useState } from "react";
+import { type PointerEvent, type ReactNode, useRef } from "react";
 
 /** Each picture gets `on` while its step shows, and moves into place. */
 type Scene = (props: { on: boolean }) => ReactNode;
@@ -83,20 +83,33 @@ export const Done: Scene = ({ on }) => (
 const SWIPE = 40;
 
 const BUTTON =
-  "f:1 h:9 br:lg bw:1 bs:s fs:sm fw:500 tp:a tdu:150 ttf:eo @prm:tp:none a:tty:px a:bs-o:pressed fv:os:s fv:ow:2 fv:oo:2 fv:oc:accent";
+  "f:1 h:9 br:lg bw:1 bs:s fs:sm fw:500 tp:a tdu:150 ttf:eo @prm:tp:none fv:os:s fv:ow:2 fv:oo:2 fv:oc:accent";
+const PRESS = "a:tty:px a:bs-o:pressed";
 
-type OnboardingProps = { steps: Step[]; onDone: () => void };
+type OnboardingProps = {
+  steps: Step[];
+  /** The step on screen, from 0. */
+  step: number;
+  onStep: (step: number) => void;
+  /** The button on the last step. */
+  onDone: () => void;
+};
 
-/** <Onboarding steps={[{ title: "Hello", text: "Welcome.", scene: Notes }]} onDone={close} /> */
-export function Onboarding({ steps, onDone }: OnboardingProps) {
-  const [index, setIndex] = useState(0);
+/** <Onboarding step={step} onStep={setStep} onDone={close} steps={[{ title: "Hello", text: "Welcome.", scene: Notes }]} /> */
+export function Onboarding({ steps, step: index, onStep, onDone }: OnboardingProps) {
   const start = useRef(0);
+  const first = index === 0;
   const last = index === steps.length - 1;
+
+  // there is nothing before the first step, or after the last
+  const go = (to: number) => {
+    if (to >= 0 && to < steps.length) onStep(to);
+  };
 
   const swipe = (event: PointerEvent) => {
     const moved = event.clientX - start.current;
     if (Math.abs(moved) < SWIPE) return;
-    setIndex(Math.min(steps.length - 1, Math.max(0, index - Math.sign(moved))));
+    go(index - Math.sign(moved));
   };
 
   return (
@@ -138,17 +151,19 @@ export function Onboarding({ steps, onDone }: OnboardingProps) {
       <div className="d:f g:2">
         <button
           type="button"
-          onClick={() => (index ? setIndex(index - 1) : onDone())}
-          className={`${BUTTON} bg:surface bc:border c:text bs-o:raised`}
+          // not `disabled`, which would take the keyboard's focus away
+          aria-disabled={first}
+          onClick={() => go(index - 1)}
+          className={`${BUTTON} ${first ? "" : PRESS} bg:surface bc:border c:text bs-o:raised`}
         >
-          <span key={index ? "Back" : "Skip"} className={`d:b ${SWAP}`}>
-            {index ? "Back" : "Skip"}
+          <span className={`d:b tp:o tdu:150 ttf:eo @prm:tp:none ${first ? "o:40" : ""}`}>
+            Back
           </span>
         </button>
         <button
           type="button"
-          onClick={() => (last ? onDone() : setIndex(index + 1))}
-          className={`${BUTTON} bg:accent bc:black/15 c:on-accent bs-o:tactile`}
+          onClick={() => (last ? onDone() : go(index + 1))}
+          className={`${BUTTON} ${PRESS} bg:accent bc:black/15 c:on-accent bs-o:tactile`}
         >
           <span key={last ? "Get started" : "Continue"} className={`d:b ${SWAP}`}>
             {last ? "Get started" : "Continue"}

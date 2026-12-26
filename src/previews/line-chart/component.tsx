@@ -77,7 +77,7 @@ export function LineChart({ label, points, now, before }: LineChartProps) {
         tabIndex={0}
         onPointerDown={point}
         onPointerMove={point}
-        onPointerLeave={() => setPicked(null)}
+        onPointerLeave={(event) => event.pointerType === "mouse" && setPicked(null)}
         onKeyDown={move}
         onBlur={() => setPicked(null)}
         className="p:r h:36 @sm:h:48 mt:5 bbw:1 bs:s bc:text/10 ta:py fv:os:s fv:ow:2 fv:oo:4 fv:oc:accent"
